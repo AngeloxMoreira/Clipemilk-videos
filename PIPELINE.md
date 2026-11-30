@@ -64,7 +64,7 @@ Até 08/12 às 08:00, use só o grupo **Fixos** (regras antigas). A partir de **
 
 ## Passos
 1. **Fila:** `getScheduledPosts` de hoje até daqui a 8 dias. A meta é **2 posts por dia, às 08:00 e às 20:00** (desde 30/11/2026, plano Starter). Liste os horários vagos dos próximos 7 dias. Se não houver nenhum, pare.
-2. **Escolher a live:** a mais recente de GTA VI que ainda não está no registro (ou com momentos bons ainda não usados).
+2. **Escolher a live (frescor primeiro, regra do dono de 30/11/2026):** em toda execução, liste primeiro as **lives mais recentes de cada criador (últimas 24 a 48 h)**, inclusive a de ontem à noite e a que estiver no ar (use a parte já gravada). Conteúdo fresco tem prioridade sobre lives antigas, porque é o que o público está procurando agora. Só volte ao acervo antigo (seção "Já analisado") se as lives recentes não tiverem momentos bons. O corte precisa ser divertido e seguir o padrão deste manual.
 3. **Áudio:** `yt-dlp -f Audio_Only`, depois converter para wav 16 kHz mono. Calcular os ~26 maiores picos e transcrever as janelas (-50 s / +30 s) com tiny.
 4. **Escolher momentos.** Procure: momentos engraçados, reações inesperadas ou explosivas, bugs, descobertas e easter eggs, sustos, perseguições policiais, tiroteio com a polícia, brigas, missões importantes (inclusive cenas com personagens mortos) e momentos épicos. O clipe precisa fazer sentido sozinho.
    - **Foco do dono (30/11/2026, vale para todos os criadores e horários, desde já):** priorize o **conteúdo do jogo em si**, que gera valor e visualização: missões importantes, tiroteio com a polícia, perseguições, brigas e cenas com personagens mortos, além de reações fortes. Prefira o trecho em que a ação aparece na tela, e não só o streamer falando.
