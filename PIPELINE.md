@@ -26,13 +26,32 @@ Manual que a tarefa agendada segue. Cada execução começa do zero: clone este 
 - JonVlogs: o canal kick.com/jonvlogs só tem IRL, sem GTA.
 - Se algum desses aparecer com lives públicas de GTA na Twitch ou na Kick, avise o dono antes de usar.
 
-## Divisão dos horários (a partir de 08/12/2026 às 20:00)
-Até 08/12 às 08:00, use só o grupo **Fixos** (regras antigas). A partir de **08/12 às 20:00**:
-- **1 post por dia é garantido para os Fixos** (Alanzoka, Paulinho, Bistecone ou Coringa).
-- **O outro post do dia vai para os Novos**, ranqueados por audiência média nas lives (levantamento de 30/11): 1) Cellbit (~8 mil na Twitch), 2) Facada (~3,1 mil), 3) Super Xandão (~0,7 a 1,3 mil na Kick), 4) Samira Close (~0,75 mil). Por semana (7 horários dos Novos): **Cellbit 3, Facada 2, Super Xandão 1, Samira Close 1**. Se um Novo não tiver material bom, passe para o próximo do ranking (ou para um Fixo).
-- **Como usar os clipes públicos (Cellbit e Samira Close):** liste com `yt-dlp --flat-playlist --print "%(id)s|%(webpage_url)s" "https://www.twitch.tv/<canal>/clips?filter=clips&range=7d"` (ou `range=30d`). Confira com `yt-dlp --skip-download --print "%(title)s|%(duration)s|%(categories)s|%(upload_date)s" <url>` e use só os de "Grand Theft Auto VI" (ou "Grand Theft Auto V", contando como RP). Baixe com `yt-dlp -f b -o arquivo.mp4 <url>` (1080p). Esses clipes têm de 5 a 60 s: aceite a partir de **15 s**, sem cortar o começo da reação. Ignore clipes marcados como #publi e clipes de outros jogos ou de react. Mapeie a facecam num quadro antes de renderizar.
-- **Proporção GTA VI x GTA RP: 1 de RP para cada 3 de GTA VI** (de cada 4 posts, 1 é de RP; cerca de 3 a 4 por semana). RP pode vir de qualquer criador da lista (Facada é a fonte principal). Confira o jogo nos capítulos da Twitch ("Grand Theft Auto V") ou no título da live na Kick.
+## Grade de publicação por rede (desde 30/11/2026)
+Cada vídeo vira **3 agendamentos separados** (um `createScheduledPost` por rede, com `providers` só daquela rede), cada um no horário de pico daquela rede. Fonte: `getBestTimeToPostByNetwork` (01–07/12), com os 3 melhores horários do dia e **pelo menos 2 h entre um vídeo e outro** na mesma rede. **V1 é o clipe mais forte do dia**, V2 o segundo e V3 o terceiro.
+
+| Dia | Instagram V1/V2/V3 | TikTok V1/V2/V3 | YouTube V1/V2/V3 |
+|---|---|---|---|
+| Seg | 10h / 12h / 18h | 18h / 10h / 12h | 16h / 14h / 10h |
+| Ter | 10h / 18h / 12h | 10h / 18h / 12h | 16h / 14h / 10h |
+| Qua | 10h / 12h / 18h | 10h / 18h / 12h | 16h / 14h / 10h |
+| Qui | 10h / 12h / 18h | 10h / 18h / 12h | 16h / 10h / 14h |
+| Sex | 10h / 12h / 17h | 10h / 12h / 18h | 16h / 10h / 14h |
+| Sáb | 10h / 12h / 18h | 10h / 12h / 18h | 16h / 10h / 12h |
+| Dom | 10h / 12h / 18h | 10h / 12h / 18h | 16h / 18h / 10h |
+
+Regras da grade:
+- **No máximo 1 vídeo por criador por dia** (nunca repita criador no mesmo dia).
+- Se um dia já tiver vídeos, descubra quais posições (V1/V2/V3) estão livres em cada rede e preencha só essas.
+- A cada 2 a 4 semanas, rode de novo `getBestTimeToPostByNetwork` (e use o relatório de desempenho) para atualizar a grade.
+- Textos: o mesmo texto do post nas 3 redes. No TikTok, `tiktokData.title` é obrigatório; no YouTube, `youtubeData` completo; no Instagram, `instagramData` `REEL`.
+
+## Divisão dos criadores
+- **Até 07/12/2026:** só Fixos (Alanzoka, Paulinho o Loko, Bistecone, Coringa), 3 criadores diferentes por dia.
+- **08/12/2026:** 2 Fixos + 1 Novo.
+- **A partir de 09/12/2026:** por dia, **1 Fixo garantido + 2 Novos**. Os Novos seguem o ranking de audiência (levantamento de 30/11): 1) Cellbit (~8 mil de média na Twitch), 2) Facada (~3,1 mil), 3) Super Xandão (~0,7 a 1,3 mil na Kick), 4) Samira Close (~0,75 mil). Por semana (14 vídeos dos Novos): **Cellbit 6, Facada 4, Super Xandão 2, Samira Close 2**. Se um Novo não tiver material bom, passe para o próximo do ranking (ou para um Fixo).
+- **Proporção GTA VI x GTA RP (a partir de 08/12): 1 de RP para cada 3 de GTA VI** (cerca de 5 por semana). RP pode vir de qualquer criador da lista (Facada é a fonte principal). Confira o jogo nos capítulos da Twitch ("Grand Theft Auto V") ou no título da live na Kick.
 - Em post de **GTA RP**, não diga "GTA 6" no título. Use `#GTARP #GTAV` no lugar de `#GTA6 #GTAVI` e cite o servidor se aparecer na live.
+- **Como usar os clipes públicos (Cellbit e Samira Close):** liste com `yt-dlp --flat-playlist --print "%(id)s|%(webpage_url)s" "https://www.twitch.tv/<canal>/clips?filter=clips&range=7d"` (ou `range=30d`). Confira com `yt-dlp --skip-download --print "%(title)s|%(duration)s|%(categories)s|%(upload_date)s" <url>` e use só os de "Grand Theft Auto VI" (ou "Grand Theft Auto V", contando como RP). Baixe com `yt-dlp -f b -o arquivo.mp4 <url>` (1080p). Esses clipes têm de 5 a 60 s: aceite a partir de **15 s**, sem cortar o começo da reação. Ignore clipes marcados como #publi e clipes de outros jogos ou de react. Mapeie a facecam num quadro antes de renderizar.
 
 **Rodízio:** alterne os criadores dia a dia (não repita o mesmo criador em dias seguidos se houver material bom de outro).
 
@@ -63,7 +82,7 @@ Até 08/12 às 08:00, use só o grupo **Fixos** (regras antigas). A partir de **
 - Sempre confira um quadro antes. A facecam pode mudar de lugar.
 
 ## Passos
-1. **Fila:** `getScheduledPosts` de hoje até daqui a 4 dias. A meta é **2 posts por dia, às 08:00 e às 20:00**, com a fila cheia só para os **próximos 3 dias** (regra do dono de 30/11/2026: fila curta para os cortes saírem frescos, em 1 a 3 dias depois da live). Liste os horários vagos dentro desses 3 dias. Se não houver nenhum, pare. Não agende além de 3 dias à frente.
+1. **Fila:** `getScheduledPosts` de hoje até daqui a 4 dias. A meta é **3 vídeos por dia**, cada um publicado **separadamente em cada rede**, no horário de pico daquela rede (grade abaixo). A fila fica cheia só para os **próximos 3 dias**, para os cortes saírem frescos. Um dia está completo quando tem 3 vídeos diferentes e cada um deles está agendado nas 3 redes. Liste os horários vagos dentro desses 3 dias; se não houver nenhum, pare.
 2. **Escolher a live (frescor primeiro, regra do dono de 30/11/2026):** em toda execução, liste primeiro as **lives mais recentes de cada criador (últimas 24 a 48 h)**, inclusive a de ontem à noite e a que estiver no ar (use a parte já gravada). Conteúdo fresco tem prioridade sobre lives antigas, porque é o que o público está procurando agora. Só volte ao acervo antigo (seção "Já analisado") se as lives recentes não tiverem momentos bons. O corte precisa ser divertido e seguir o padrão deste manual.
 3. **Áudio:** `yt-dlp -f Audio_Only`, depois converter para wav 16 kHz mono. Calcular os ~26 maiores picos e transcrever as janelas (-50 s / +30 s) com tiny.
 4. **Escolher momentos.** Procure: momentos engraçados, reações inesperadas ou explosivas, bugs, descobertas e easter eggs, sustos, perseguições policiais, tiroteio com a polícia, brigas, missões importantes (inclusive cenas com personagens mortos) e momentos épicos. O clipe precisa fazer sentido sozinho.
@@ -76,7 +95,7 @@ Até 08/12 às 08:00, use só o grupo **Fixos** (regras antigas). A partir de **
 8. **Render** e conferência de 3 quadros.
 9. **Proibido:** clipes cuja imagem seja dominada por logo ou arte oficial da Rockstar (ex.: tela de contagem do lançamento).
 10. **Publicar:** copiar para `videos/AAAA-MM-DD_HHh_<criador>_<tema>.mp4`, commit e `git -c push.negotiate=true push origin main`. Conferir se a URL raw responde 200.
-11. **Agendar** com `createScheduledPost` nos horários vagos (08:00 ou 20:00), começando pelo mais próximo, com no máximo 4 por execução. Não poste Stories:
+11. **Agendar** com `createScheduledPost`, **um agendamento por rede**, nos horários da grade acima (V1 = clipe mais forte), começando pelo dia mais próximo, com no máximo 6 clipes por execução. Não poste Stories:
     - providers: youtube, instagram, tiktok
     - text: `TÍTULO EM CAIXA ALTA + emoji #GTA6` + linha em branco + 1 a 2 frases descontraídas + linha em branco + `🎥 Live do @alanzoka` (para o Paulinho: `🎥 Live do Paulinho o Loko`, sem @, porque o perfil não foi confirmado; hashtag #PaulinhoOLoko) + linha em branco + 3 a 6 hashtags
     - youtubeData: `{"title": TÍTULO, "type": "short", "privacy": "public", "madeForKids": false, "category": "GAMING", "tags": [...]}`
