@@ -25,7 +25,7 @@ Manual que a tarefa agendada segue. Cada execução começa do zero: clone este 
 
 ## Ferramentas
 `pip install --break-system-packages yt-dlp faster-whisper` (ffmpeg já existe). Scripts em `pipeline/`:
-- `loudness.py`: volume por segundo (gera `loud.npy`). Os picos são calculados contra a mediana de 5 min, ignorando trechos mudos (< -60 dB, que são mutes da Twitch).
+- `loudness.py`: volume por segundo (gera `loud.npy`). Os picos são calculados contra a mediana de 5 min. Atenção: na prática o script não ignora os mutes da Twitch (aparecem picos de +80 a +120 dB falsos); descarte picos perto de trechos < -55 dB.
 - `scan_transcribe.py WAV OUT tiny INI FIM 80`: transcrição rápida das janelas em volta dos picos.
 - `fetch_range.py URL_M3U8 PLAYLIST INI FIM saida.mp4`: baixa só o trecho (segmentos HLS).
 - `words.py small|medium arquivos...`: transcrição com tempo por palavra (gera `*.words.json`).
@@ -35,7 +35,7 @@ Manual que a tarefa agendada segue. Cada execução começa do zero: clone este 
 ## Layouts de facecam (coordenadas na fonte 1920x1080)
 - Alanzoka: `"cam": [1486, 487, 420, 265]` (canto inferior direito). Se o jogo tiver legendas importantes, use `"game_w": 1180, "game_cx": 890, "cap_y": 1230`.
 - Paulinho: `"cam": [52, 95, 320, 200]` (canto superior esquerdo, fonte 720p ampliada com `up`).
-- Bistecone: `"cam": [1458, 186, 456, 304]` (canto superior direito, 1080p).
+- Bistecone: `"cam": [1458, 186, 456, 304]` na live 2935089814; na 2932201544 a cam fica em `[1522, 246, 372, 244]` (use `game_cx` até 1035 para não pegar a cam).
 - Coringa (Kick): `"cam": [4, 126, 456, 296]` (canto superior esquerdo, 1080p).
 - Sempre confira um quadro antes. A facecam pode mudar de lugar.
 
@@ -63,9 +63,11 @@ Manual que a tarefa agendada segue. Cada execução começa do zero: clone este 
 ## Já analisado (não reprocessar)
 - Alanzoka 2942407120 (27/11): picos já vistos; usados carro, raio, maquiagem. Sobras fracas: Lucia suando/abdômen (3:16, 4:07).
 - Alanzoka 2941507793 (25/11): usado o loop. Sobras fracas: sapo (2:12), chuva (1:06), músculos (5:01), jogo bugado/save (5:20-5:28).
-- Paulinho 2932209117 (18/11): usado o piloto automático. O resto é fraco ou foi descartado.
-- Bistecone 2935089814 (21/11): usado o ônibus (1:52). Muita leitura de doação e publi; fuga (1:42) e 3:06 descartados. Ainda não processado: 2932201544 (GTA VI a partir de 0:36:50).
+- Paulinho 2932209117 (18/11): usado o piloto automático. O resto é fraco ou foi descartado. Lives seguintes (2941685417, 2944308877) são Marvel Rivals: sem GTA VI novo em 30/11.
+- Bistecone 2935089814 (21/11): usado o ônibus (1:52). Muita leitura de doação e publi; fuga (1:42) e 3:06 descartados.
+- Bistecone 2932201544 (20/11, GTA VI a partir de 0:36:50): 56 picos vistos; usado o avião (4:08). Descartados: jacaré (4:21, escuro), água/mapa (1:31). Sobras fracas: 2:37 (batida de carro?), 4:11. Evitar 3:25 (treino de glúteo). Próximas lives de GTA VI do Bistecone: nenhuma além dessas duas na lista da Twitch (as outras são "TAMO VOLTANDO A ATIVA", conferir capítulos).
 - Coringa Kick 01a20a49-32b8-796e-bff9-d2ba7718cefd (23/11, dia 5): usada a sinuca (2:43). Sobras: "a Lucia tá forte" (3:37), hype do roubo (6:45), "impossível, irmão" (8:05). Outras lives "GTA VI | DIA X" ainda não processadas.
+- Coringa Kick 01a20478-b7f0-73ea-b281-f0b1f5b462e9 (22/11, DIA 5, 10 h): 56 picos vistos; usados garagem (9:14) e roubo ao cofre (4:51; use `game_w 1460`, `game_cx 1190`, `cap_y 1660` para o contador de dinheiro aparecer). Descartado: piso da balada (1:06). Atenção: nessa live o jogo mostra legendas com palavrões e há corpos com sangue logo depois do cofre. Ainda não processadas: DIA 4 (01a1ff2a-7518-7aa4-8938-f05218dd4293), DIA 3, DIA 2 e a estreia (01a1f13a..., verificar publi NG.CASH).
 - Próximas lives do Alanzoka a processar: 2940381916, 2939491300, 2938467977, 2936272189, 2936135145, 2935456380, 2934932597, 2933657204, 2932200023.
 
 ## Plano do Metricool

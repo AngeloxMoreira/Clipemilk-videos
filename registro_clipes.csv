@@ -10,3 +10,9 @@ id,streamer,live_origem,data_live,trecho_na_live,arquivo,titulo,data_agendada,st
 7,Coringa,https://kick.com/coringa/videos/01a20a49-32b8-796e-bff9-d2ba7718cefd,2026-11-23,"2:42:50-2:44:23 (5 cortes, abre com a reação)",videos/2026-12-06_coringa_sinuca.mp4,CORINGA PERDEU NA SINUCA PRO NPC 🎱 #GTA6,2026-11-30 10:10,agendado (Metricool id 447703131; adiantado de 06/12 20:00)
 -,Bistecone,https://www.twitch.tv/videos/2935089814,2026-11-21,1:41:35-1:43:20 (fuga),-,-,-,descartado: missão de laboratório de drogas
 -,Bistecone,https://www.twitch.tv/videos/2935089814,2026-11-21,3:05:35-3:07:15,-,-,-,descartado: contexto de bordel/cafetão
+8,Bistecone,https://www.twitch.tv/videos/2932201544,2026-11-20,4:07:44-4:08:15 + 4:08:21-4:08:29 (2 cortes),videos/2026-12-01_08h_bistecone_aviao.mp4,CAIU UM AVIÃO DO LADO DO BISTECONE ✈️ #GTA6,2026-12-01 08:00,agendado (Metricool id 447753158)
+9,Coringa,https://kick.com/coringa/videos/01a20478-b7f0-73ea-b281-f0b1f5b462e9,2026-11-22,9:13:44-9:14:16,videos/2026-12-02_08h_coringa_garagem.mp4,OLHA A GARAGEM DO CARA 🤑 #GTA6,2026-12-02 08:00,agendado (Metricool id 447753267)
+10,Coringa,https://kick.com/coringa/videos/01a20478-b7f0-73ea-b281-f0b1f5b462e9,2026-11-22,4:51:25-4:51:42 + 4:51:44-4:51:52 (pula corpos no chão),videos/2026-12-03_08h_coringa_roubo.mp4,CORINGA LIMPOU O COFRE DO BANCO 💰 #GTA6,2026-12-03 08:00,agendado (Metricool id 447764094)
+-,Bistecone,https://www.twitch.tv/videos/2932201544,2026-11-20,4:21:00-4:21:40 (jacaré/tubarão),-,-,-,descartado: cena escura demais
+-,Bistecone,https://www.twitch.tv/videos/2932201544,2026-11-20,1:30:30-1:31:50 (água na garrafa / mapa),-,-,-,descartado: fraco (mapa é tela azul vazia)
+-,Coringa,https://kick.com/coringa/videos/01a20478-b7f0-73ea-b281-f0b1f5b462e9,2026-11-22,1:06:30-1:07:00 (piso da balada),-,-,-,descartado: fraco (quase tudo cutscene)
