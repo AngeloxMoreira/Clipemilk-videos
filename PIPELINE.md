@@ -16,11 +16,12 @@ Manual que a tarefa agendada segue. Cada execução começa do zero: clone este 
 | Coringa (LOUD Coringa) | kick.com/coringa | `🎥 Live do Coringa` | #Coringa | Fixos |
 | Facada (João Noschang, LOUD) | twitch.tv/facada (GTA VI e GTA V RP) | `🎥 Live do Facada` | #Facada | Novos (a partir de 08/12 20h) |
 | Super Xandão | kick.com/superxandao | `🎥 Live do Super Xandão` | #SuperXandao | Novos (a partir de 08/12 20h) |
-| GameAssado | kick.com/gameassado (cópia das lives do YouTube dele) | `🎥 Live do GameAssado` | #GameAssado | Novos (a partir de 08/12 20h) |
-| Galego Pururuca | kick.com/galegopururuca (cópia das lives) | `🎥 Live do Galego Pururuca` | #GalegoPururuca | Novos (a partir de 08/12 20h) |
+| Cellbit | **só clipes públicos da Twitch** (twitch.tv/cellbit/clips): as gravações das lives são só para inscritos | `🎥 Live do Cellbit` | #Cellbit | Novos (a partir de 08/12 20h) |
+| Samira Close | **só clipes públicos da Twitch** (twitch.tv/samiraclose/clips): as gravações das lives são só para inscritos | `🎥 Live da Samira Close` | #SamiraClose | Novos (a partir de 08/12 20h) |
 
 **Fora da lista (não tente contornar):**
-- Cellbit e Samira Close: as gravações na Twitch são só para inscritos. É escolha deles; não use cookies nem login.
+- GameAssado e Galego Pururuca: retirados pelo dono em 30/11/2026 (audiência irrelevante por enquanto).
+- Gravações completas do Cellbit e da Samira Close: só para inscritos. Não use cookies nem login; use só os clipes públicos (veja abaixo).
 - Davy Jones, Lipão Gamer, Games EduUu, Skorpion Gamer, GamerCosta, MaxMRM: não foram achadas lives na Twitch ou na Kick (só YouTube, que bloqueia o download daqui).
 - JonVlogs: o canal kick.com/jonvlogs só tem IRL, sem GTA.
 - Se algum desses aparecer com lives públicas de GTA na Twitch ou na Kick, avise o dono antes de usar.
@@ -28,7 +29,8 @@ Manual que a tarefa agendada segue. Cada execução começa do zero: clone este 
 ## Divisão dos horários (a partir de 08/12/2026 às 20:00)
 Até 08/12 às 08:00, use só o grupo **Fixos** (regras antigas). A partir de **08/12 às 20:00**:
 - **1 post por dia é garantido para os Fixos** (Alanzoka, Paulinho, Bistecone ou Coringa).
-- **O outro post do dia vai para os Novos**, ranqueados por audiência média nas lives (levantamento de 30/11): 1) Facada (~3,1 mil de média na Twitch nos últimos 30 dias), 2) Super Xandão (~0,7 a 1,3 mil na Kick), 3) GameAssado e 4) Galego Pururuca (audiência principal no YouTube; na Kick a cópia tem poucos espectadores). Por semana (7 horários dos Novos): Facada 3, Super Xandão 2, GameAssado 1, Galego Pururuca 1. Se um Novo não tiver material bom, passe para o próximo do ranking (ou para um Fixo).
+- **O outro post do dia vai para os Novos**, ranqueados por audiência média nas lives (levantamento de 30/11): 1) Cellbit (~8 mil na Twitch), 2) Facada (~3,1 mil), 3) Super Xandão (~0,7 a 1,3 mil na Kick), 4) Samira Close (~0,75 mil). Por semana (7 horários dos Novos): **Cellbit 3, Facada 2, Super Xandão 1, Samira Close 1**. Se um Novo não tiver material bom, passe para o próximo do ranking (ou para um Fixo).
+- **Como usar os clipes públicos (Cellbit e Samira Close):** liste com `yt-dlp --flat-playlist --print "%(id)s|%(webpage_url)s" "https://www.twitch.tv/<canal>/clips?filter=clips&range=7d"` (ou `range=30d`). Confira com `yt-dlp --skip-download --print "%(title)s|%(duration)s|%(categories)s|%(upload_date)s" <url>` e use só os de "Grand Theft Auto VI" (ou "Grand Theft Auto V", contando como RP). Baixe com `yt-dlp -f b -o arquivo.mp4 <url>` (1080p). Esses clipes têm de 5 a 60 s: aceite a partir de **15 s**, sem cortar o começo da reação. Ignore clipes marcados como #publi e clipes de outros jogos ou de react. Mapeie a facecam num quadro antes de renderizar.
 - **Proporção GTA VI x GTA RP: 1 de RP para cada 3 de GTA VI** (de cada 4 posts, 1 é de RP; cerca de 3 a 4 por semana). RP pode vir de qualquer criador da lista (Facada é a fonte principal). Confira o jogo nos capítulos da Twitch ("Grand Theft Auto V") ou no título da live na Kick.
 - Em post de **GTA RP**, não diga "GTA 6" no título. Use `#GTARP #GTAV` no lugar de `#GTA6 #GTAVI` e cite o servidor se aparecer na live.
 
