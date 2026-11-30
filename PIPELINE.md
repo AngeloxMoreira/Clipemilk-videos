@@ -40,7 +40,7 @@ Manual que a tarefa agendada segue. Cada execução começa do zero: clone este 
 - Sempre confira um quadro antes. A facecam pode mudar de lugar.
 
 ## Passos
-1. **Fila:** `getScheduledPosts` de hoje até daqui a 8 dias. Se já houver 1 post por dia às 20h nos próximos 7 dias, pare e não faça nada.
+1. **Fila:** `getScheduledPosts` de hoje até daqui a 8 dias. A meta é **2 posts por dia, às 08:00 e às 20:00** (desde 30/11/2026, plano Starter). Liste os horários vagos dos próximos 7 dias. Se não houver nenhum, pare.
 2. **Escolher a live:** a mais recente de GTA VI que ainda não está no registro (ou com momentos bons ainda não usados).
 3. **Áudio:** `yt-dlp -f Audio_Only`, depois converter para wav 16 kHz mono. Calcular os ~26 maiores picos e transcrever as janelas (-50 s / +30 s) com tiny.
 4. **Escolher momentos**, nesta ordem de prioridade: reações explosivas, momentos engraçados (bugs, absurdos), momentos épicos, descobertas. O clipe precisa fazer sentido sozinho. Evite falas sobre patrocínio ou doações, informação pessoal, drogas, conteúdo sexual (inclusive piadas do próprio jogo) e momentos sensíveis.
@@ -49,8 +49,8 @@ Manual que a tarefa agendada segue. Cada execução começa do zero: clone este 
 7. **Legendas:** `words.py medium` no corte. Monte as legendas à mão: 1 a 3 palavras por vez, palavra-chave em amarelo, gírias e nomes corrigidos. O censor de palavrões é automático (p*rra, c*ralho...).
 8. **Render** e conferência de 3 quadros.
 9. **Proibido:** clipes cuja imagem seja dominada por logo ou arte oficial da Rockstar (ex.: tela de contagem do lançamento).
-10. **Publicar:** copiar para `videos/AAAA-MM-DD_<streamer>_<tema>.mp4`, commit e `git -c push.negotiate=true push origin main`. Conferir se a URL raw responde 200.
-11. **Agendar** com `createScheduledPost`, um por dia às 20:00 nos dias vagos:
+10. **Publicar:** copiar para `videos/AAAA-MM-DD_HHh_<criador>_<tema>.mp4`, commit e `git -c push.negotiate=true push origin main`. Conferir se a URL raw responde 200.
+11. **Agendar** com `createScheduledPost` nos horários vagos (08:00 ou 20:00), começando pelo mais próximo, com no máximo 4 por execução. Não poste Stories:
     - providers: youtube, instagram, tiktok
     - text: `TÍTULO EM CAIXA ALTA + emoji #GTA6` + linha em branco + 1 a 2 frases descontraídas + linha em branco + `🎥 Live do @alanzoka` (para o Paulinho: `🎥 Live do Paulinho o Loko`, sem @, porque o perfil não foi confirmado; hashtag #PaulinhoOLoko) + linha em branco + 3 a 6 hashtags
     - youtubeData: `{"title": TÍTULO, "type": "short", "privacy": "public", "madeForKids": false, "category": "GAMING", "tags": [...]}`
@@ -68,5 +68,5 @@ Manual que a tarefa agendada segue. Cada execução começa do zero: clone este 
 - Coringa Kick 01a20a49-32b8-796e-bff9-d2ba7718cefd (23/11, dia 5): usada a sinuca (2:43). Sobras: "a Lucia tá forte" (3:37), hype do roubo (6:45), "impossível, irmão" (8:05). Outras lives "GTA VI | DIA X" ainda não processadas.
 - Próximas lives do Alanzoka a processar: 2940381916, 2939491300, 2938467977, 2936272189, 2936135145, 2935456380, 2934932597, 2933657204, 2932200023.
 
-## Limite do Metricool
-Plano Free: 20 publicações por mês, e cada rede conta separado (1 post em 3 redes = 3). Se aparecer erro de limite, pare e avise. O dono planeja assinar o Starter (sem limite mensal).
+## Plano do Metricool
+Starter 5 (desde 30/11/2026): publicações ilimitadas, sujeitas à política de uso justo (sem número público). Se aparecer aviso ou bloqueio de uso justo, pare e avise o dono.
