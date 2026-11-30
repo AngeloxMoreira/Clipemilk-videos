@@ -78,6 +78,7 @@ Manual que a tarefa agendada segue. Cada execução começa do zero: clone este 
 - Coringa Kick DIA 4 (01a1ff2a-7518-7aa4-8938-f05218dd4293, 21/11): 60 picos vistos; nada forte. A academia (3:21, 7:06) foca o corpo da Lucia: não usar.
 - Coringa Kick DIA 3 (01a1f9ad-4a70-7e92-97dc-b9b84e4cd1b6, 20/11): 30 picos vistos; usado o barco do Michael (10:47). Descartados: cobra Dolores (10:43), briga de galo (6:04).
 - Coringa Kick DIA 2 (01a1f4b1-55e8-7f55-b5c0-d46938964856, 14 h): 30 picos vistos; nada forte. Ainda não processada: a estreia (01a1f13a..., verificar publi NG.CASH).
+- Primeiro dia (30/11, segunda rodada): Paulinho 2932209117 (28 picos densos até 2:30), Bistecone 2932201544 (28 picos até 2:46) e Coringa estreia 01a1f13a-c4f8-7f47-94e0-c0af58502e98 (32 picos até 4:00). Usados: água/mapa do Bistecone (1:30) e, da DIA 2 do Coringa, o "parece um filme" (10:06). A estreia do Coringa tem muita fala de patrocínio e sorteio (NG.CASH, código): quase nada aproveitável nas primeiras 4 h. A DIA 2 tem uma missão de cocaína debaixo d'água (0:58): evitar.
 - Dica: o disco da sessão é pequeno. Apague `audio.mp4`, `a16k.wav` e `v160.mp4` de cada live assim que terminar a varredura.
 
 ## Plano do Metricool
