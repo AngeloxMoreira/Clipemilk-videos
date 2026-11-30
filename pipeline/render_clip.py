@@ -19,7 +19,7 @@ os.makedirs(os.path.dirname(spec["out"]), exist_ok=True)
 
 CENSOR = {
     "porra": "p*rra", "caralho": "c*ralho", "merda": "m*rda", "puta": "p*ta",
-    "foda": "f*da", "fodeu": "f*deu", "fudeu": "f*deu", "fdp": "f*p", "cu": "c*",
+    "foda": "f*da", "fodeu": "f*deu", "fudeu": "f*deu", "foder": "f*der", "fuder": "f*der", "fode": "f*de", "merda": "m*rda", "fdp": "f*p", "cu": "c*",
     "buceta": "b*ceta", "viado": "v*ado", "porr": "p*rr", "krl": "k*l", "pqp": "pq*",
 }
 def censor(word):
