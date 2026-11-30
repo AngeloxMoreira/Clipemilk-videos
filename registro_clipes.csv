@@ -16,3 +16,10 @@ id,streamer,live_origem,data_live,trecho_na_live,arquivo,titulo,data_agendada,st
 -,Bistecone,https://www.twitch.tv/videos/2932201544,~2026-11-18 (estimada pelo id),4:21:00-4:21:40 (jacaré/tubarão),-,-,-,descartado: cena escura demais
 -,Bistecone,https://www.twitch.tv/videos/2932201544,~2026-11-18 (estimada pelo id),1:30:30-1:31:50 (água na garrafa / mapa),-,-,-,descartado: fraco (mapa é tela azul vazia)
 -,Coringa,https://kick.com/coringa/videos/01a20478-b7f0-73ea-b281-f0b1f5b462e9,2026-11-22,1:06:30-1:07:00 (piso da balada),-,-,-,descartado: fraco (quase tudo cutscene)
+11,Coringa,https://kick.com/coringa/videos/01a1f9ad-4a70-7e92-97dc-b9b84e4cd1b6,2026-11-20,10:47:00-10:47:12 + zoom no GPS 10:46:32-10:46:40 (com áudio de 10:47:16-10:47:24) + 10:47:31-10:47:34 + 10:47:37-10:47:42,videos/2026-12-04_08h_coringa_barco.mp4,O BARCO DO MICHAEL TÁ NO GTA 6?! 😱 #GTA6,2026-12-04 08:00,agendado (Metricool id 447855884)
+-,Coringa,https://kick.com/coringa/videos/01a1f9ad-4a70-7e92-97dc-b9b84e4cd1b6,2026-11-20,10:43:00-10:43:30 (cobra Dolores sobreviveu),-,-,-,descartado: câmera foca o corpo da Lucia agachada
+-,Coringa,https://kick.com/coringa/videos/01a1ff2a-7518-7aa4-8938-f05218dd4293,2026-11-21,3:20:20-3:21:40 (personal trainer da Lucia),-,-,-,descartado: câmera fixa no corpo da Lucia na bike
+-,Alanzoka,https://www.twitch.tv/videos/2940381916,2026-11-26?,0:50:40-0:51:40 (javali raro / olé),-,-,-,descartado: fraco (pouca fala; carcaça de animal)
+-,Alanzoka,https://www.twitch.tv/videos/2940381916,2026-11-26?,8:05:50 (avião),-,-,-,descartado: missão de tráfico de drogas
+-,Alanzoka,https://www.twitch.tv/videos/2939491300,2026-11-25?,1:57:40-1:59:00 (minizoológico),-,-,-,descartado: piadas sexuais antes e carinho nos bichos sem graça
+-,Alanzoka,https://www.twitch.tv/videos/2938467977,2026-11-24?,7:17:15-7:18:45 (farol: Lucia caiu),-,-,-,reserva: queda não aparece e o rosto da Lucia aparece ensanguentado; usar só se faltar material

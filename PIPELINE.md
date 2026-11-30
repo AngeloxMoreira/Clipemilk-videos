@@ -68,7 +68,12 @@ Manual que a tarefa agendada segue. Cada execução começa do zero: clone este 
 - Bistecone 2932201544 (~18/11, data estimada pelo id; GTA VI a partir de 0:36:50): 56 picos vistos; usado o avião (4:08). Descartados: jacaré (4:21, escuro), água/mapa (1:31). Sobras fracas: 2:37 (batida de carro?), 4:11. Evitar 3:25 (treino de glúteo). Próximas lives de GTA VI do Bistecone: nenhuma além dessas duas na lista da Twitch (as outras são "TAMO VOLTANDO A ATIVA", conferir capítulos).
 - Coringa Kick 01a20a49-32b8-796e-bff9-d2ba7718cefd (23/11, dia 5): usada a sinuca (2:43). Sobras: "a Lucia tá forte" (3:37), hype do roubo (6:45), "impossível, irmão" (8:05). Outras lives "GTA VI | DIA X" ainda não processadas.
 - Coringa Kick 01a20478-b7f0-73ea-b281-f0b1f5b462e9 (22/11, DIA 5, 10 h): 56 picos vistos; usados garagem (9:14) e roubo ao cofre (4:51; use `game_w 1460`, `game_cx 1190`, `cap_y 1660` para o contador de dinheiro aparecer). Descartado: piso da balada (1:06). Atenção: nessa live o jogo mostra legendas com palavrões e há corpos com sangue logo depois do cofre. Ainda não processadas: DIA 4 (01a1ff2a-7518-7aa4-8938-f05218dd4293), DIA 3, DIA 2 e a estreia (01a1f13a..., verificar publi NG.CASH).
-- Próximas lives do Alanzoka a processar: 2940381916, 2939491300, 2938467977, 2936272189, 2936135145, 2935456380, 2934932597, 2933657204, 2932200023.
+- Alanzoka 2940381916, 2939491300 e 2938467977: 30 picos vistos em cada; nada forte (muita cutscene, música e lojas). Reserva: farol 2938467977 7:18 (Lucia caiu). Evitar: 2940381916 8:05 (tráfico de drogas), 2939491300 1:58 (piadas sexuais).
+- Próximas lives do Alanzoka a processar: 2936272189, 2936135145, 2935456380, 2934932597, 2933657204, 2932200023.
+- Coringa Kick DIA 4 (01a1ff2a-7518-7aa4-8938-f05218dd4293, 21/11): 60 picos vistos; nada forte. A academia (3:21, 7:06) foca o corpo da Lucia: não usar.
+- Coringa Kick DIA 3 (01a1f9ad-4a70-7e92-97dc-b9b84e4cd1b6, 20/11): 30 picos vistos; usado o barco do Michael (10:47). Descartados: cobra Dolores (10:43), briga de galo (6:04).
+- Coringa Kick DIA 2 (01a1f4b1-55e8-7f55-b5c0-d46938964856, 14 h): 30 picos vistos; nada forte. Ainda não processada: a estreia (01a1f13a..., verificar publi NG.CASH).
+- Dica: o disco da sessão é pequeno. Apague `audio.mp4`, `a16k.wav` e `v160.mp4` de cada live assim que terminar a varredura.
 
 ## Plano do Metricool
 Starter 5 (desde 30/11/2026): publicações ilimitadas, sujeitas à política de uso justo (sem número público). Se aparecer aviso ou bloqueio de uso justo, pare e avise o dono.
