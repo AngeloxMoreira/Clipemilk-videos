@@ -63,7 +63,7 @@ Até 08/12 às 08:00, use só o grupo **Fixos** (regras antigas). A partir de **
 - Sempre confira um quadro antes. A facecam pode mudar de lugar.
 
 ## Passos
-1. **Fila:** `getScheduledPosts` de hoje até daqui a 8 dias. A meta é **2 posts por dia, às 08:00 e às 20:00** (desde 30/11/2026, plano Starter). Liste os horários vagos dos próximos 7 dias. Se não houver nenhum, pare.
+1. **Fila:** `getScheduledPosts` de hoje até daqui a 4 dias. A meta é **2 posts por dia, às 08:00 e às 20:00**, com a fila cheia só para os **próximos 3 dias** (regra do dono de 30/11/2026: fila curta para os cortes saírem frescos, em 1 a 3 dias depois da live). Liste os horários vagos dentro desses 3 dias. Se não houver nenhum, pare. Não agende além de 3 dias à frente.
 2. **Escolher a live (frescor primeiro, regra do dono de 30/11/2026):** em toda execução, liste primeiro as **lives mais recentes de cada criador (últimas 24 a 48 h)**, inclusive a de ontem à noite e a que estiver no ar (use a parte já gravada). Conteúdo fresco tem prioridade sobre lives antigas, porque é o que o público está procurando agora. Só volte ao acervo antigo (seção "Já analisado") se as lives recentes não tiverem momentos bons. O corte precisa ser divertido e seguir o padrão deste manual.
 3. **Áudio:** `yt-dlp -f Audio_Only`, depois converter para wav 16 kHz mono. Calcular os ~26 maiores picos e transcrever as janelas (-50 s / +30 s) com tiny.
 4. **Escolher momentos.** Procure: momentos engraçados, reações inesperadas ou explosivas, bugs, descobertas e easter eggs, sustos, perseguições policiais, tiroteio com a polícia, brigas, missões importantes (inclusive cenas com personagens mortos) e momentos épicos. O clipe precisa fazer sentido sozinho.
