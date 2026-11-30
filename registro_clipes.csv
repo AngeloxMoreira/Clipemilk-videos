@@ -2,3 +2,7 @@ id,streamer,live_origem,data_live,trecho_na_live,arquivo,titulo,data_agendada,st
 1,Alanzoka,https://www.twitch.tv/videos/2942407120,2026-11-27,5:16:24-5:17:14 (corte seco),clip1_carro.mp4,O CARRO PRENDEU O ALANZOKA 😱 #GTA6,2026-11-30 20:00,agendado (Metricool id 447490581; vídeo: videos/2026-11-30_alanzoka_carro.mp4)
 2,Alanzoka,https://www.twitch.tv/videos/2942407120,2026-11-27,4:50:36-4:51:06 (abre com o raio),clip2_raio.mp4,CAIU UM RAIO DO LADO DO ALANZOKA ⚡ #GTA6,2026-12-01 20:00,agendado (Metricool id 447506890; vídeo: videos/2026-12-01_alanzoka_raio.mp4)
 3,Alanzoka,https://www.twitch.tv/videos/2942407120,2026-11-27,6:22:10-6:22:37,clip3_maquiagem.mp4,ALANZOKA PRECISA DE DEMAQUILANTE 💄 #GTA6,2026-12-02 20:00,agendado (Metricool id 447506944; vídeo: videos/2026-12-02_alanzoka_maquiagem.mp4)
+4,Alanzoka,https://www.twitch.tv/videos/2941507793,2026-11-25,3:22:46-3:24:10 (4 cortes secos),videos/2026-12-03_alanzoka_loop.mp4,ALANZOKA FICOU PRESO NUM LOOP 😵 #GTA6,2026-12-03 20:00,agendado (Metricool id 447542857)
+5,Paulinho o Loko,https://www.twitch.tv/videos/2932209117,2026-11-18,1:09:32-1:10:06,videos/2026-12-04_paulinho_piloto.mp4,GTA 6 TEM PILOTO AUTOMÁTICO?! 🤯 #GTA6,2026-12-04 20:00,agendado (Metricool id 447542885)
+-,Paulinho o Loko,https://www.twitch.tv/videos/2932209117,2026-11-18,0:15:58-0:16:52 (contagem da estreia),-,-,-,descartado: arte/logo oficial da Rockstar ocupa a tela
+-,Paulinho o Loko,https://www.twitch.tv/videos/2932209117,2026-11-18,3:47:20-3:49:05 (app rede social),-,-,-,descartado: piadas do jogo sobre drogas/menores

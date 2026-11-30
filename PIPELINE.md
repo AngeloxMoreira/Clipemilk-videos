@@ -40,13 +40,19 @@ Só lives encerradas de GTA VI do **Alanzoka** (twitch.tv/alanzoka) e do **Pauli
 10. **Publicar:** copiar para `videos/AAAA-MM-DD_<streamer>_<tema>.mp4`, commit e `git -c push.negotiate=true push origin main`. Conferir se a URL raw responde 200.
 11. **Agendar** com `createScheduledPost`, um por dia às 20:00 nos dias vagos:
     - providers: youtube, instagram, tiktok
-    - text: `TÍTULO EM CAIXA ALTA + emoji #GTA6` + linha em branco + 1 a 2 frases descontraídas + linha em branco + `🎥 Live do @alanzoka` (ou `@paulinholoko`) + linha em branco + 3 a 6 hashtags
+    - text: `TÍTULO EM CAIXA ALTA + emoji #GTA6` + linha em branco + 1 a 2 frases descontraídas + linha em branco + `🎥 Live do @alanzoka` (para o Paulinho: `🎥 Live do Paulinho o Loko`, sem @, porque o perfil não foi confirmado; hashtag #PaulinhoOLoko) + linha em branco + 3 a 6 hashtags
     - youtubeData: `{"title": TÍTULO, "type": "short", "privacy": "public", "madeForKids": false, "category": "GAMING", "tags": [...]}`
     - instagramData: `{"type": "REEL", "showReelOnFeed": true}`
     - tiktokData: `{"title": TÍTULO, "privacyOption": "PUBLIC_TO_EVERYONE"}` (title é obrigatório)
 12. **Registro:** adicionar a linha no `registro_clipes.csv` (id, streamer, live, data da live, trecho, arquivo, título, data agendada, status com o id do Metricool), commit e push.
 13. **Limpeza:** apagar de `videos/` os arquivos com mais de 14 dias que já foram publicados.
 14. **Avisos:** se algo falhar (download bloqueado, erro do Metricool, limite do plano), avise o dono com clareza. Nunca diga que deu certo sem ter dado.
+
+## Já analisado (não reprocessar)
+- Alanzoka 2942407120 (27/11): picos já vistos; usados carro, raio, maquiagem. Sobras fracas: Lucia suando/abdômen (3:16, 4:07).
+- Alanzoka 2941507793 (25/11): usado o loop. Sobras fracas: sapo (2:12), chuva (1:06), músculos (5:01), jogo bugado/save (5:20-5:28).
+- Paulinho 2932209117 (18/11): usado o piloto automático. O resto é fraco ou foi descartado.
+- Próximas lives do Alanzoka a processar: 2940381916, 2939491300, 2938467977, 2936272189, 2936135145, 2935456380, 2934932597, 2933657204, 2932200023.
 
 ## Limite do Metricool
 Plano Free: 20 publicações por mês, e cada rede conta separado (1 post em 3 redes = 3). Se aparecer erro de limite, pare e avise. O dono planeja assinar o Starter (sem limite mensal).
