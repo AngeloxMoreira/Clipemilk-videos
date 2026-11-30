@@ -7,14 +7,30 @@ Manual que a tarefa agendada segue. Cada execução começa do zero: clone este 
 - Vídeos ficam em `videos/` e são servidos por `https://raw.githubusercontent.com/AngeloxMoreira/clipemilk-videos/main/videos/<arquivo>.mp4`. O Metricool copia o vídeo no momento do agendamento.
 - Registro: `registro_clipes.csv`. Toda live usada e todo trecho já cortado ficam aqui. Nunca repita um trecho.
 
-## Fontes permitidas (só GTA VI, sempre com crédito)
-| Criador | Onde baixar | Crédito no texto | Hashtag |
-|---|---|---|---|
-| Alanzoka | twitch.tv/alanzoka | `🎥 Live do @alanzoka` | #Alanzoka |
-| Paulinho o Loko | twitch.tv/paulinholokobr (a lista da Kick dele vem quebrada) | `🎥 Live do Paulinho o Loko` | #PaulinhoOLoko |
-| Bistecone | twitch.tv/bisteconee | `🎥 Live do Bistecone` | #Bistecone |
-| Coringa (LOUD Coringa) | kick.com/coringa | `🎥 Live do Coringa` | #Coringa |
-| Davy Jones | **indisponível**: o YouTube bloqueia o download daqui ("confirme que não é um robô") e a Twitch dele não tem VODs de GTA VI. Não tente contornar. | | |
+## Fontes permitidas (GTA VI + GTA RP, sempre com crédito)
+| Criador | Onde baixar | Crédito no texto | Hashtag | Grupo |
+|---|---|---|---|---|
+| Alanzoka | twitch.tv/alanzoka | `🎥 Live do @alanzoka` | #Alanzoka | Fixos |
+| Paulinho o Loko | twitch.tv/paulinholokobr (a lista da Kick dele vem quebrada) | `🎥 Live do Paulinho o Loko` | #PaulinhoOLoko | Fixos |
+| Bistecone | twitch.tv/bisteconee | `🎥 Live do Bistecone` | #Bistecone | Fixos |
+| Coringa (LOUD Coringa) | kick.com/coringa | `🎥 Live do Coringa` | #Coringa | Fixos |
+| Facada (João Noschang, LOUD) | twitch.tv/facada (GTA VI e GTA V RP) | `🎥 Live do Facada` | #Facada | Novos (a partir de 08/12 20h) |
+| Super Xandão | kick.com/superxandao | `🎥 Live do Super Xandão` | #SuperXandao | Novos (a partir de 08/12 20h) |
+| GameAssado | kick.com/gameassado (cópia das lives do YouTube dele) | `🎥 Live do GameAssado` | #GameAssado | Novos (a partir de 08/12 20h) |
+| Galego Pururuca | kick.com/galegopururuca (cópia das lives) | `🎥 Live do Galego Pururuca` | #GalegoPururuca | Novos (a partir de 08/12 20h) |
+
+**Fora da lista (não tente contornar):**
+- Cellbit e Samira Close: as gravações na Twitch são só para inscritos. É escolha deles; não use cookies nem login.
+- Davy Jones, Lipão Gamer, Games EduUu, Skorpion Gamer, GamerCosta, MaxMRM: não foram achadas lives na Twitch ou na Kick (só YouTube, que bloqueia o download daqui).
+- JonVlogs: o canal kick.com/jonvlogs só tem IRL, sem GTA.
+- Se algum desses aparecer com lives públicas de GTA na Twitch ou na Kick, avise o dono antes de usar.
+
+## Divisão dos horários (a partir de 08/12/2026 às 20:00)
+Até 08/12 às 08:00, use só o grupo **Fixos** (regras antigas). A partir de **08/12 às 20:00**:
+- **1 post por dia é garantido para os Fixos** (Alanzoka, Paulinho, Bistecone ou Coringa).
+- **O outro post do dia vai para os Novos**, ranqueados por audiência média nas lives (levantamento de 30/11): 1) Facada (~3,1 mil de média na Twitch nos últimos 30 dias), 2) Super Xandão (~0,7 a 1,3 mil na Kick), 3) GameAssado e 4) Galego Pururuca (audiência principal no YouTube; na Kick a cópia tem poucos espectadores). Por semana (7 horários dos Novos): Facada 3, Super Xandão 2, GameAssado 1, Galego Pururuca 1. Se um Novo não tiver material bom, passe para o próximo do ranking (ou para um Fixo).
+- **Proporção GTA VI x GTA RP: 1 de RP para cada 3 de GTA VI** (de cada 4 posts, 1 é de RP; cerca de 3 a 4 por semana). RP pode vir de qualquer criador da lista (Facada é a fonte principal). Confira o jogo nos capítulos da Twitch ("Grand Theft Auto V") ou no título da live na Kick.
+- Em post de **GTA RP**, não diga "GTA 6" no título. Use `#GTARP #GTAV` no lugar de `#GTA6 #GTAVI` e cite o servidor se aparecer na live.
 
 **Rodízio:** alterne os criadores dia a dia (não repita o mesmo criador em dias seguidos se houver material bom de outro).
 
@@ -48,7 +64,9 @@ Manual que a tarefa agendada segue. Cada execução começa do zero: clone este 
 1. **Fila:** `getScheduledPosts` de hoje até daqui a 8 dias. A meta é **2 posts por dia, às 08:00 e às 20:00** (desde 30/11/2026, plano Starter). Liste os horários vagos dos próximos 7 dias. Se não houver nenhum, pare.
 2. **Escolher a live:** a mais recente de GTA VI que ainda não está no registro (ou com momentos bons ainda não usados).
 3. **Áudio:** `yt-dlp -f Audio_Only`, depois converter para wav 16 kHz mono. Calcular os ~26 maiores picos e transcrever as janelas (-50 s / +30 s) com tiny.
-4. **Escolher momentos**, nesta ordem de prioridade: reações explosivas, momentos engraçados (bugs, absurdos), momentos épicos, descobertas. O clipe precisa fazer sentido sozinho. Evite falas sobre patrocínio ou doações, informação pessoal, drogas, conteúdo sexual (inclusive piadas do próprio jogo) e momentos sensíveis.
+4. **Escolher momentos.** Procure: momentos engraçados, reações inesperadas ou explosivas, bugs, descobertas e easter eggs, sustos, perseguições policiais, tiroteio com a polícia, brigas, missões importantes (inclusive cenas com personagens mortos) e momentos épicos. O clipe precisa fazer sentido sozinho.
+   - **Permitido:** violência do jogo (tiroteio, briga, morte de personagem) e **missões com drogas** (laboratório, entrega), liberadas pelo dono em 30/11/2026.
+   - **Proibido:** conteúdo sexual (bordel, strip club, nudez, piadas sexuais, inclusive do próprio jogo), falas sobre patrocínio ou doações, informação pessoal, e assuntos sensíveis da vida real (política, preconceito, tragédias reais). Super Xandão faz comentários polêmicos fora do jogo: corte só a gameplay.
 5. **Baixar os trechos** em 1080p60 (ou 720p60) com `fetch_range.py`, montar folhas de quadros (`fps=1/6,tile`) e conferir visualmente. A imagem precisa mostrar o que ele fala.
 6. **Cortar** em 20 a 45 s (ideal ~30 s), começando no auge. Pode abrir com o auge (flash-forward) ou fazer corte seco.
 7. **Legendas:** `words.py medium` no corte. Monte as legendas à mão: 1 a 3 palavras por vez, palavra-chave em amarelo, gírias e nomes corrigidos. O censor de palavrões é automático (p*rra, c*ralho...).
