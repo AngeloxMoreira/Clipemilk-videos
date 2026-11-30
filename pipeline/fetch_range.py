@@ -3,7 +3,8 @@ import sys, re, subprocess, os, urllib.request, concurrent.futures as cf, tempfi
 url, plf, st, en, out = sys.argv[1], sys.argv[2], float(sys.argv[3]), float(sys.argv[4]), sys.argv[5]
 base = url.rsplit('/', 1)[0] + '/'
 lines = open(plf).read().splitlines()
-init = re.search(r'URI="([^"]+)"', next(l for l in lines if 'EXT-X-MAP' in l)).group(1)
+maps = [l for l in lines if 'EXT-X-MAP' in l]
+init = re.search(r'URI="([^"]+)"', maps[0]).group(1) if maps else None
 segs = []; t = 0.0
 for i, l in enumerate(lines):
     if l.startswith('#EXTINF'):
@@ -14,10 +15,10 @@ def get(name):
     p = os.path.join(tmp, name)
     urllib.request.urlretrieve(base + name, p); return p
 with cf.ThreadPoolExecutor(8) as ex:
-    paths = list(ex.map(get, [init] + [s[2] for s in sel]))
-raw = os.path.join(tmp, 'raw.mp4')
+    paths = list(ex.map(get, ([init] if init else []) + [s[2] for s in sel]))
+raw = os.path.join(tmp, 'raw.mp4' if init else 'raw.ts')
 with open(raw, 'wb') as f:
     for p in paths: f.write(open(p, 'rb').read())
 off = st - sel[0][0]
-subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-ss', f'{off:.2f}', '-i', raw, '-t', f'{en-st:.2f}', '-c', 'copy', out], check=True)
+subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-ss', f'{off:.2f}', '-i', raw, '-t', f'{en-st:.2f}', '-c', 'copy', '-bsf:a', 'aac_adtstoasc', out] if not init else ['ffmpeg', '-loglevel', 'error', '-y', '-ss', f'{off:.2f}', '-i', raw, '-t', f'{en-st:.2f}', '-c', 'copy', out], check=True)
 print(out, 'ok')

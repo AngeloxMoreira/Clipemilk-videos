@@ -1,0 +1,52 @@
+# Clipe Milk: processo diário de cortes (GTA VI)
+
+Manual que a tarefa agendada segue. Cada execução começa do zero: clone este repositório, siga os passos e faça push no fim.
+
+## Contas e IDs
+- Metricool: marca "clipemilk", blogId `8456090`, fuso `America/Sao_Paulo`. Redes: YouTube (Shorts), Instagram (Reels), TikTok.
+- Vídeos ficam em `videos/` e são servidos por `https://raw.githubusercontent.com/AngeloxMoreira/clipemilk-videos/main/videos/<arquivo>.mp4`. O Metricool copia o vídeo no momento do agendamento.
+- Registro: `registro_clipes.csv`. Toda live usada e todo trecho já cortado ficam aqui. Nunca repita um trecho.
+
+## Fontes permitidas
+Só lives encerradas de GTA VI do **Alanzoka** (twitch.tv/alanzoka) e do **Paulinho o Loko** (twitch.tv/paulinholokobr), sempre com crédito.
+- Listar VODs: `yt-dlp --flat-playlist --print "%(id)s | %(title)s | %(duration)s" "https://www.twitch.tv/<canal>/videos?filter=archives&sort=time"`
+- Confirmar que o jogo é GTA VI: `yt-dlp --skip-download --print "%(chapters)s" https://www.twitch.tv/videos/<id>` (pegue só os trechos de "Grand Theft Auto VI").
+- A Kick (Paulinho) não funciona com o yt-dlp hoje.
+
+## Ferramentas
+`pip install --break-system-packages yt-dlp faster-whisper` (ffmpeg já existe). Scripts em `pipeline/`:
+- `loudness.py`: volume por segundo (gera `loud.npy`). Os picos são calculados contra a mediana de 5 min, ignorando trechos mudos (< -60 dB, que são mutes da Twitch).
+- `scan_transcribe.py WAV OUT tiny INI FIM 80`: transcrição rápida das janelas em volta dos picos.
+- `fetch_range.py URL_M3U8 PLAYLIST INI FIM saida.mp4`: baixa só o trecho (segmentos HLS).
+- `words.py small|medium arquivos...`: transcrição com tempo por palavra (gera `*.words.json`).
+- `cut.py src out "a-b,c-d" [up]`: corta e junta trechos (`up` amplia 720p para 1080p).
+- `render_clip.py spec.json`: renderiza em 1080x1920 (facecam em cima, jogo embaixo, legenda, crédito). Exemplos em `pipeline/c1.json` (Alanzoka) e no layout do Paulinho abaixo.
+
+## Layouts de facecam (coordenadas na fonte 1920x1080)
+- Alanzoka: `"cam": [1486, 487, 420, 265]` (canto inferior direito). Se o jogo tiver legendas importantes, use `"game_w": 1180, "game_cx": 890, "cap_y": 1230`.
+- Paulinho: `"cam": [52, 95, 320, 200]` (canto superior esquerdo, fonte 720p ampliada com `up`).
+- Sempre confira um quadro antes. A facecam pode mudar de lugar.
+
+## Passos
+1. **Fila:** `getScheduledPosts` de hoje até daqui a 8 dias. Se já houver 1 post por dia às 20h nos próximos 7 dias, pare e não faça nada.
+2. **Escolher a live:** a mais recente de GTA VI que ainda não está no registro (ou com momentos bons ainda não usados).
+3. **Áudio:** `yt-dlp -f Audio_Only`, depois converter para wav 16 kHz mono. Calcular os ~26 maiores picos e transcrever as janelas (-50 s / +30 s) com tiny.
+4. **Escolher momentos**, nesta ordem de prioridade: reações explosivas, momentos engraçados (bugs, absurdos), momentos épicos, descobertas. O clipe precisa fazer sentido sozinho. Evite falas sobre patrocínio ou doações, informação pessoal, drogas, conteúdo sexual (inclusive piadas do próprio jogo) e momentos sensíveis.
+5. **Baixar os trechos** em 1080p60 (ou 720p60) com `fetch_range.py`, montar folhas de quadros (`fps=1/6,tile`) e conferir visualmente. A imagem precisa mostrar o que ele fala.
+6. **Cortar** em 20 a 45 s (ideal ~30 s), começando no auge. Pode abrir com o auge (flash-forward) ou fazer corte seco.
+7. **Legendas:** `words.py medium` no corte. Monte as legendas à mão: 1 a 3 palavras por vez, palavra-chave em amarelo, gírias e nomes corrigidos. O censor de palavrões é automático (p*rra, c*ralho...).
+8. **Render** e conferência de 3 quadros.
+9. **Proibido:** clipes cuja imagem seja dominada por logo ou arte oficial da Rockstar (ex.: tela de contagem do lançamento).
+10. **Publicar:** copiar para `videos/AAAA-MM-DD_<streamer>_<tema>.mp4`, commit e `git -c push.negotiate=true push origin main`. Conferir se a URL raw responde 200.
+11. **Agendar** com `createScheduledPost`, um por dia às 20:00 nos dias vagos:
+    - providers: youtube, instagram, tiktok
+    - text: `TÍTULO EM CAIXA ALTA + emoji #GTA6` + linha em branco + 1 a 2 frases descontraídas + linha em branco + `🎥 Live do @alanzoka` (ou `@paulinholoko`) + linha em branco + 3 a 6 hashtags
+    - youtubeData: `{"title": TÍTULO, "type": "short", "privacy": "public", "madeForKids": false, "category": "GAMING", "tags": [...]}`
+    - instagramData: `{"type": "REEL", "showReelOnFeed": true}`
+    - tiktokData: `{"title": TÍTULO, "privacyOption": "PUBLIC_TO_EVERYONE"}` (title é obrigatório)
+12. **Registro:** adicionar a linha no `registro_clipes.csv` (id, streamer, live, data da live, trecho, arquivo, título, data agendada, status com o id do Metricool), commit e push.
+13. **Limpeza:** apagar de `videos/` os arquivos com mais de 14 dias que já foram publicados.
+14. **Avisos:** se algo falhar (download bloqueado, erro do Metricool, limite do plano), avise o dono com clareza. Nunca diga que deu certo sem ter dado.
+
+## Limite do Metricool
+Plano Free: 20 publicações por mês, e cada rede conta separado (1 post em 3 redes = 3). Se aparecer erro de limite, pare e avise. O dono planeja assinar o Starter (sem limite mensal).
