@@ -7,11 +7,21 @@ Manual que a tarefa agendada segue. Cada execução começa do zero: clone este 
 - Vídeos ficam em `videos/` e são servidos por `https://raw.githubusercontent.com/AngeloxMoreira/clipemilk-videos/main/videos/<arquivo>.mp4`. O Metricool copia o vídeo no momento do agendamento.
 - Registro: `registro_clipes.csv`. Toda live usada e todo trecho já cortado ficam aqui. Nunca repita um trecho.
 
-## Fontes permitidas
-Só lives encerradas de GTA VI do **Alanzoka** (twitch.tv/alanzoka) e do **Paulinho o Loko** (twitch.tv/paulinholokobr), sempre com crédito.
-- Listar VODs: `yt-dlp --flat-playlist --print "%(id)s | %(title)s | %(duration)s" "https://www.twitch.tv/<canal>/videos?filter=archives&sort=time"`
-- Confirmar que o jogo é GTA VI: `yt-dlp --skip-download --print "%(chapters)s" https://www.twitch.tv/videos/<id>` (pegue só os trechos de "Grand Theft Auto VI").
-- A Kick (Paulinho) não funciona com o yt-dlp hoje.
+## Fontes permitidas (só GTA VI, sempre com crédito)
+| Criador | Onde baixar | Crédito no texto | Hashtag |
+|---|---|---|---|
+| Alanzoka | twitch.tv/alanzoka | `🎥 Live do @alanzoka` | #Alanzoka |
+| Paulinho o Loko | twitch.tv/paulinholokobr (a lista da Kick dele vem quebrada) | `🎥 Live do Paulinho o Loko` | #PaulinhoOLoko |
+| Bistecone | twitch.tv/bisteconee | `🎥 Live do Bistecone` | #Bistecone |
+| Coringa (LOUD Coringa) | kick.com/coringa | `🎥 Live do Coringa` | #Coringa |
+| Davy Jones | **indisponível**: o YouTube bloqueia o download daqui ("confirme que não é um robô") e a Twitch dele não tem VODs de GTA VI. Não tente contornar. | | |
+
+**Rodízio:** até o dono mandar a lista de prioridade, alterne os criadores dia a dia (não repita o mesmo criador em dias seguidos se houver material bom de outro).
+
+- Listar VODs da Twitch: `yt-dlp --flat-playlist --print "%(id)s | %(title)s | %(duration)s" "https://www.twitch.tv/<canal>/videos?filter=archives&sort=time"`
+- Confirmar o jogo (Twitch): `yt-dlp --skip-download --print "%(chapters)s" https://www.twitch.tv/videos/<id>` e usar só os trechos de "Grand Theft Auto VI".
+- Listar VODs da Kick: `yt-dlp --flat-playlist --print "%(id)s | %(title)s" "https://kick.com/coringa/videos"`. Abra cada um pela URL `https://kick.com/coringa/videos/<id>`. A Kick não tem formato só de áudio: baixe o `160p` inteiro e extraia o áudio com ffmpeg. Para os trechos, use `yt-dlp -g -f 1080p60` + `fetch_range.py` (o script baixa os segmentos com curl).
+- Não use User-Agent falso nem outras formas de burlar bloqueios. Se uma fonte bloquear, pule para outro criador e avise.
 
 ## Ferramentas
 `pip install --break-system-packages yt-dlp faster-whisper` (ffmpeg já existe). Scripts em `pipeline/`:
@@ -25,6 +35,8 @@ Só lives encerradas de GTA VI do **Alanzoka** (twitch.tv/alanzoka) e do **Pauli
 ## Layouts de facecam (coordenadas na fonte 1920x1080)
 - Alanzoka: `"cam": [1486, 487, 420, 265]` (canto inferior direito). Se o jogo tiver legendas importantes, use `"game_w": 1180, "game_cx": 890, "cap_y": 1230`.
 - Paulinho: `"cam": [52, 95, 320, 200]` (canto superior esquerdo, fonte 720p ampliada com `up`).
+- Bistecone: `"cam": [1458, 186, 456, 304]` (canto superior direito, 1080p).
+- Coringa (Kick): `"cam": [4, 126, 456, 296]` (canto superior esquerdo, 1080p).
 - Sempre confira um quadro antes. A facecam pode mudar de lugar.
 
 ## Passos
@@ -52,6 +64,8 @@ Só lives encerradas de GTA VI do **Alanzoka** (twitch.tv/alanzoka) e do **Pauli
 - Alanzoka 2942407120 (27/11): picos já vistos; usados carro, raio, maquiagem. Sobras fracas: Lucia suando/abdômen (3:16, 4:07).
 - Alanzoka 2941507793 (25/11): usado o loop. Sobras fracas: sapo (2:12), chuva (1:06), músculos (5:01), jogo bugado/save (5:20-5:28).
 - Paulinho 2932209117 (18/11): usado o piloto automático. O resto é fraco ou foi descartado.
+- Bistecone: GTA VI em 2935089814 ("GTA 6 NADA DEMAIS") e 2932201544 (GTA VI a partir de 0:36:50). Nada processado ainda.
+- Coringa (Kick): várias lives "GTA VI | DIA X". Nada processado ainda.
 - Próximas lives do Alanzoka a processar: 2940381916, 2939491300, 2938467977, 2936272189, 2936135145, 2935456380, 2934932597, 2933657204, 2932200023.
 
 ## Limite do Metricool

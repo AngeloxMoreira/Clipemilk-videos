@@ -12,8 +12,8 @@ for i, l in enumerate(lines):
 sel = [s for s in segs if s[0] + s[1] > st and s[0] < en]
 tmp = tempfile.mkdtemp()
 def get(name):
-    p = os.path.join(tmp, name)
-    urllib.request.urlretrieve(base + name, p); return p
+    p = os.path.join(tmp, str(abs(hash(name))) + '_' + os.path.basename(name.split('?')[0]))
+    subprocess.run(['curl', '-sf', '--retry', '3', '-o', p, name if name.startswith('http') else base + name], check=True); return p
 with cf.ThreadPoolExecutor(8) as ex:
     paths = list(ex.map(get, ([init] if init else []) + [s[2] for s in sel]))
 raw = os.path.join(tmp, 'raw.mp4' if init else 'raw.ts')
