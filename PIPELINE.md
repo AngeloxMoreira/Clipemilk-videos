@@ -16,7 +16,12 @@ Manual que a tarefa agendada segue. Cada execução começa do zero: clone este 
 | Coringa (LOUD Coringa) | kick.com/coringa | `🎥 Live do Coringa` | #Coringa |
 | Davy Jones | **indisponível**: o YouTube bloqueia o download daqui ("confirme que não é um robô") e a Twitch dele não tem VODs de GTA VI. Não tente contornar. | | |
 
-**Rodízio:** até o dono mandar a lista de prioridade, alterne os criadores dia a dia (não repita o mesmo criador em dias seguidos se houver material bom de outro).
+**Rodízio:** alterne os criadores dia a dia (não repita o mesmo criador em dias seguidos se houver material bom de outro).
+
+**Prioridade do dono (30/11/2026):**
+- Comece pelas **primeiras lives de GTA VI** do Paulinho o Loko, do Coringa e do Bistecone, principalmente o **primeiro dia**.
+- Momentos procurados: **sustos**, quando eles **acham alguém** (NPC, personagem, bicho), **easter eggs** e quando ficam **espantados com o jogo** (gráfico, detalhe, tamanho do mapa).
+- Clipes medianos são aceitos se tiverem **potencial de viralização** e respeitarem as regras de conteúdo. Não deixe horário vago por perfeccionismo; só descarte o que for fraco de verdade ou proibido.
 
 - Listar VODs da Twitch: `yt-dlp --flat-playlist --print "%(id)s | %(title)s | %(duration)s" "https://www.twitch.tv/<canal>/videos?filter=archives&sort=time"`
 - Confirmar o jogo (Twitch): `yt-dlp --skip-download --print "%(chapters)s" https://www.twitch.tv/videos/<id>` e usar só os trechos de "Grand Theft Auto VI".
