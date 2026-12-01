@@ -15,7 +15,11 @@ Manual que a tarefa agendada segue. Cada execução começa do zero: clone este 
 | Bistecone | **kick.com/bistecone** (desde 01/12: as lives de GTA VI DIA 01 a FINAL estão lá) e twitch.tv/bisteconee (só 2 lives de GTA VI) | `🎥 Live do Bistecone` | #Bistecone | Fixos |
 | Coringa (LOUD Coringa) | kick.com/coringa | `🎥 Live do Coringa` | #Coringa | Fixos |
 | Facada (João Noschang, LOUD) | twitch.tv/facada (GTA VI e GTA V RP) | `🎥 Live do Facada` | #Facada | Novos (a partir de 08/12 20h) |
-| Super Xandão | kick.com/superxandao | `🎥 Live do Super Xandão` | #SuperXandao | Novos (a partir de 08/12 20h) |
+| Super Xandão | kick.com/superxandao | `🎥 Live do Super Xandão` | #SuperXandao | Novos — **pausado em 01/12** (sem GTA desde 18/11; volta se voltar a jogar) |
+| gabepeixe | kick.com/gabepeixe | `🎥 Live do Gabepeixe` | #Gabepeixe | Novos (desde 01/12) |
+| Piuzinho | kick.com/piuzinho | `🎥 Live do Piuzinho` | #Piuzinho | Novos (desde 01/12) |
+| TcK10 | kick.com/tck10 | `🎥 Live do TcK10` | #TcK10 | Novos (desde 01/12) |
+| Davy Jones | kick.com/davyjones (canal verificado; o dono ainda vai confirmar se é o do GameplayRJ) | `🎥 Live do Davy Jones` | #DavyJones | Novos (desde 01/12) |
 | Cellbit | **só clipes públicos da Twitch** (twitch.tv/cellbit/clips): as gravações das lives são só para inscritos | `🎥 Live do Cellbit` | #Cellbit | Novos (a partir de 08/12 20h) |
 | Samira Close | **só clipes públicos da Twitch** (twitch.tv/samiraclose/clips): as gravações das lives são só para inscritos | `🎥 Live da Samira Close` | #SamiraClose | Novos (a partir de 08/12 20h) |
 
@@ -45,9 +49,13 @@ Regras da grade:
 - A cada 2 a 4 semanas, rode de novo `getBestTimeToPostByNetwork` (e use o relatório de desempenho) para atualizar a grade.
 - Textos: o mesmo texto do post nas 3 redes. No TikTok, `tiktokData.title` é obrigatório; no YouTube, `youtubeData` completo; no Instagram, `instagramData` `REEL`.
 
-## Divisão dos criadores
-- **Até 07/12/2026:** só Fixos (Alanzoka, Paulinho o Loko, Bistecone, Coringa), 3 criadores diferentes por dia.
-- **A partir de 08/12/2026 às 20:00 (confirmado pelo dono em 30/11):** por dia, **2 Fixos (criadores principais) + 1 Novo (criador secundário)**. Os Novos seguem o ranking de audiência (levantamento de 30/11): 1) Cellbit (~8 mil de média na Twitch), 2) Facada (~3,1 mil), 3) Super Xandão (~0,7 a 1,3 mil na Kick), 4) Samira Close (~0,75 mil). Por semana (7 vídeos dos Novos): **Cellbit 3, Facada 2, Super Xandão 1, Samira Close 1**. Se um Novo não tiver material bom, passe para o próximo do ranking (ou para um Fixo).
+## Divisão dos criadores (rotação definida em 01/12/2026)
+- **Todo dia: 2 Fixos + 1 Novo** (vale já para as vagas abertas a partir de 05/12), sempre 3 criadores diferentes.
+- **Fixos (Alanzoka, Paulinho o Loko, Bistecone, Coringa): cada um tem pelo menos 1 corte a cada 2 dias.** Com 2 vagas por dia, isso fecha certinho.
+- **Novos: a 3ª vaga do dia gira entre eles.** Ordem de prioridade (audiência + GTA recente): 1) gabepeixe, 2) Piuzinho, 3) Cellbit (só clipes públicos), 4) Facada, 5) Davy Jones, 6) TcK10, 7) Samira Close (só clipes públicos). Super Xandão está pausado.
+  - **Trio ativo:** os 3 primeiros da lista que tiverem GTA nas últimas 48 h. Cada um do trio ganha **1 corte a cada 3 dias**. Os outros ficam de reserva e entram quando alguém do trio ou um Fixo não tiver material bom.
+  - Quando um streamer zerar o GTA VI e mudar de jogo, ele sai do trio até voltar ao GTA (VI ou RP).
+- Antes de cada execução, confira no `registro_clipes.csv` a data do último corte de cada criador e dê prioridade a quem estiver mais atrasado na frequência.
 - **Proporção GTA VI x GTA RP (a partir de 08/12): 1 de RP para cada 3 de GTA VI** (cerca de 5 por semana). RP pode vir de qualquer criador da lista (Facada é a fonte principal). Confira o jogo nos capítulos da Twitch ("Grand Theft Auto V") ou no título da live na Kick.
 - Em post de **GTA RP**, não diga "GTA 6" no título. Use `#GTARP #GTAV` no lugar de `#GTA6 #GTAVI` e cite o servidor se aparecer na live.
 - **Como usar os clipes públicos (Cellbit e Samira Close):** liste com `yt-dlp --flat-playlist --print "%(id)s|%(webpage_url)s" "https://www.twitch.tv/<canal>/clips?filter=clips&range=7d"` (ou `range=30d`). Confira com `yt-dlp --skip-download --print "%(title)s|%(duration)s|%(categories)s|%(upload_date)s" <url>` e use só os de "Grand Theft Auto VI" (ou "Grand Theft Auto V", contando como RP). Baixe com `yt-dlp -f b -o arquivo.mp4 <url>` (1080p). Esses clipes têm de 5 a 60 s: aceite a partir de **15 s**, sem cortar o começo da reação. Ignore clipes marcados como #publi e clipes de outros jogos ou de react. Mapeie a facecam num quadro antes de renderizar.
@@ -87,6 +95,7 @@ Regras da grade:
 3. **Áudio:** `yt-dlp -f Audio_Only`, depois converter para wav 16 kHz mono. Calcular os ~26 maiores picos e transcrever as janelas (-50 s / +30 s) com tiny.
 4. **Escolher momentos.** Procure: momentos engraçados, reações inesperadas ou explosivas, bugs, descobertas e easter eggs, sustos, perseguições policiais, tiroteio com a polícia, brigas, missões importantes (inclusive cenas com personagens mortos) e momentos épicos. O clipe precisa fazer sentido sozinho.
    - **Foco do dono (30/11/2026, vale para todos os criadores e horários, desde já):** priorize o **conteúdo do jogo em si**, que gera valor e visualização: missões importantes, tiroteio com a polícia, perseguições, brigas e cenas com personagens mortos, além de reações fortes. Prefira o trecho em que a ação aparece na tela, e não só o streamer falando.
+   - **Potencial viral (regra do dono de 01/12/2026: cortes com alto potencial de curtidas, comentários e inscrições).** Dê nota de 1 a 5 a cada candidato em: (1) **gancho** no primeiro segundo (grito, susto, explosão, frase absurda); (2) **emoção** forte (riso, choque, raiva, espanto); (3) **entende sem contexto** quem nunca viu a live; (4) **ação visível** na tela que combina com a fala; (5) **assunto do momento** no GTA VI (final da história, segredos e easter eggs, comparação GTA 5 x 6, bugs, polícia 5 estrelas, detalhes absurdos do mapa). Só publique clipes com **18 pontos ou mais**; se faltar, use o próximo criador da rotação em vez de postar um corte fraco. Termine num ponto que dê vontade de rever (loop) e use título com curiosidade, **sem dar spoiler do final da história** (ex.: "O FINAL DO GTA 6 DEIXOU ELE SEM REAÇÃO").
    - **Permitido:** violência do jogo (tiroteio, briga, morte de personagem) e **missões com drogas** (laboratório, entrega), liberadas pelo dono em 30/11/2026.
    - **Proibido:** conteúdo sexual (bordel, strip club, nudez, piadas sexuais, inclusive do próprio jogo), falas sobre patrocínio ou doações, informação pessoal, e assuntos sensíveis da vida real (política, preconceito, tragédias reais). Super Xandão faz comentários polêmicos fora do jogo: corte só a gameplay.
 5. **Baixar os trechos** em 1080p60 (ou 720p60) com `fetch_range.py`, montar folhas de quadros (`fps=1/6,tile`) e conferir visualmente. A imagem precisa mostrar o que ele fala.
