@@ -83,7 +83,11 @@ Regras da grade:
 
 ## Layouts de facecam (coordenadas na fonte 1920x1080)
 - Alanzoka: `"cam": [1486, 487, 420, 265]` (canto inferior direito). Se o jogo tiver legendas importantes, use `"game_w": 1180, "game_cx": 890, "cap_y": 1230`.
-- Na Kick, o layout da facecam do Paulinho e do Bistecone pode ser diferente: confira num quadro antes de renderizar e anote aqui.
+- Paulinho (Kick): `"cam": [18, 18, 492, 274]`, layout largo `game_w 1400, game_cx 1200, cap_y 1560` (ver pipeline/exemplo_paulinho_kick.json).
+- Bistecone (Kick): `"cam": [40, 196, 398, 250]` (corta o logo do patrocinador embaixo da cam), `game_cx 960`.
+- Gabepeixe (Kick): `"cam": [1452, 162, 454, 248]`, `game_cx 820`; lives à noite são escuras: aplique `eq=gamma=1.25`.
+- Piuzinho (Kick): `"cam": [1400, 124, 516, 270]`, `game_cx 930`.
+- Legendas: no máximo ~20 caracteres por tela (frases maiores estouram a largura).
 - Paulinho (Twitch): `"cam": [52, 95, 320, 200]` (canto superior esquerdo, fonte 720p ampliada com `up`).
 - Bistecone: `"cam": [1458, 186, 456, 304]` na live 2935089814; na 2932201544 a cam fica em `[1522, 246, 372, 244]` (use `game_cx` até 1035 para não pegar a cam).
 - Coringa (Kick): `"cam": [4, 126, 456, 296]` (canto superior esquerdo, 1080p).
@@ -123,6 +127,10 @@ Regras da grade:
 - Baiano (twitch.tv/baiano): GTA VI em 9 dos últimos 10 VODs, ~19 mil views por VOD.
 
 ## Já analisado (não reprocessar)
+- Paulinho Kick 30/11 (GTA 6 QUE EU TANTO AMOOOOO): usado o save perdido (0:14). Resto: Kings League (1:35-2:23), treino na academia, doações (3:41). Fraco.
+- Bistecone Kick "O GRANDE FINALE" (29/11): usado o choro no final (6:45). Sobras boas: bug preso na grade (2:14), traição na missão (5:24, spoiler), cofre (4:06).
+- Gabepeixe Kick "GTA VI O GRANDE FINAL CHEGOU" (29/11, 11,6 h): usado o ritual (10:55). Sobras: escolha de ajudar o traidor (2:12, spoiler), "o final foi do caralho, tem finais diferentes" (6:00), missão travada (3:15).
+- Piuzinho Kick "RUSHANDO NO MODO HISTÓRIA" (27/11): usado o dinheiro perdido (6:19). Sobras: susto "é a loucura" (2:40). Evitar 6:20+ (NPC com fala sexual).
 - Alanzoka 2942407120 (27/11): picos já vistos; usados carro, raio, maquiagem. Sobras fracas: Lucia suando/abdômen (3:16, 4:07).
 - Alanzoka 2941507793 (25/11): usado o loop. Sobras fracas: sapo (2:12), chuva (1:06), músculos (5:01), jogo bugado/save (5:20-5:28).
 - Paulinho 2932209117 (18/11): usado o piloto automático. O resto é fraco ou foi descartado. Lives seguintes (2941685417, 2944308877) são Marvel Rivals: sem GTA VI novo em 30/11.
