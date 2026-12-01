@@ -60,6 +60,28 @@ Regras da grade:
 - A cada 2 a 4 semanas, rode de novo `getBestTimeToPostByNetwork` (e use o relatório de desempenho) para atualizar a grade.
 - Textos: o mesmo texto do post nas 3 redes. No TikTok, `tiktokData.title` é obrigatório; no YouTube, `youtubeData` completo; no Instagram, `instagramData` `REEL`.
 
+## Marcação dos criadores (obrigatória em todo post, desde 01/12/2026)
+Cada rede recebe a marcação do perfil do criador **naquela rede** + o link da live. Linha de crédito na legenda, no lugar do antigo "🎥 Live do ...":
+`🎥 Créditos: <@ da rede> · live completa em <canal da live>`
+No Instagram, marque também a conta do criador no vídeo: `instagramData.carouselTags = {"0":[{"username":"<instagram sem @>","x":0.5,"y":0.5}]}`.
+
+| Criador | Instagram | TikTok | YouTube | Live |
+|---|---|---|---|---|
+| Alanzoka | @alanzoka | alanzoka (sem @: perfil não confirmado) | @alanzoka | twitch.tv/alanzoka |
+| Paulinho o Loko | @paulinhooloko | Paulinho o Loko (sem @) | @PaulinhoLOKOoficial | kick.com/paulinholokobr |
+| Bistecone | @bistecone_ | @bistecone1 | @bisteconeee | kick.com/bistecone |
+| Coringa | @coringa | @loud_coringa | @LOUDCoringa | kick.com/coringa |
+| Gabepeixe | @gabepeixe | @gabepeixes2 | @gabepeixe | kick.com/gabepeixe |
+| Piuzinho | @piuzinholl | @piuzinhooll | @piuzinho | kick.com/piuzinho |
+| Davy Jones | @odavyjones | Davy Jones (sem @) | @Gameplayrj | kick.com/davyjones |
+| TcK10 | @tck10_ | @tck10_ | @TcK10 | kick.com/tck10 |
+| Cellbit | @cellbitos | @cellbitlives | @CellbitLives | twitch.tv/cellbit |
+| Samira Close | @samiraclose | Samira Close (sem @) | @SamiraClose | twitch.tv/samiraclose |
+| Facada | Facada (sem @) | Facada (sem @) | Facada (sem @) | twitch.tv/facada |
+| Super Xandão (pausado) | @oficialsuperxandao | Super Xandão (sem @) | @SUPERXANDAO | kick.com/superxandao |
+
+Fonte dos @: perfis que os próprios criadores colocaram na Kick, conferidos em 01/12. "Sem @" = perfil oficial não confirmado: escreva o nome sem @ (para não marcar a pessoa errada) e, se confirmar o perfil, atualize esta tabela. Não use carouselTags para quem está sem @.
+
 ## Divisão dos criadores (rotação definida em 01/12/2026)
 - **Todo dia: 2 Fixos + 1 Novo** (vale já para as vagas abertas a partir de 05/12), sempre 3 criadores diferentes.
 - **Fixos (Alanzoka, Paulinho o Loko, Bistecone, Coringa): cada um tem pelo menos 1 corte a cada 2 dias.** Com 2 vagas por dia, isso fecha certinho.
