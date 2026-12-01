@@ -21,4 +21,5 @@ with open(raw, 'wb') as f:
     for p in paths: f.write(open(p, 'rb').read())
 off = st - sel[0][0]
 subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-ss', f'{off:.2f}', '-i', raw, '-t', f'{en-st:.2f}', '-c', 'copy', '-bsf:a', 'aac_adtstoasc', out] if not init else ['ffmpeg', '-loglevel', 'error', '-y', '-ss', f'{off:.2f}', '-i', raw, '-t', f'{en-st:.2f}', '-c', 'copy', out], check=True)
+import shutil; shutil.rmtree(tmp, ignore_errors=True)
 print(out, 'ok')
