@@ -117,6 +117,7 @@ Regras da grade:
      - **Ato sexual explícito não entra** (nem ao fundo, como nos quartos do bordel), mesmo pixelado. Corte antes ou mostre só a reação do streamer.
      - **Título e legenda sem palavras explícitas** ("sexo", "pelado", "nude"). Use curiosidade: "QUE ISSO, MANDY? 😳", "NÃO ESTAVA PREPARADO PRA ESSA CENA 🔞", "TIVEMOS QUE CENSURAR".
      - **No máximo 1 corte sensual por dia**, de preferência no V1. Mais que isso faz as plataformas tratarem a conta como conteúdo adulto e cortarem o alcance.
+     - **Fora a nudez, nada é alterado:** cenas sensuais sem nudez (biquíni, lingerie, flerte, strip club) entram exatamente como estão na live, sem borrão. Spoiler na tela também não se borra (decisão do dono em 01/12); evite só dar spoiler no título.
      - Personagens sempre adultos. Nada que sexualize menores, nunca.
      - YouTube: `madeForKids: false`. Se uma rede remover ou restringir um vídeo, avise o dono no resumo e pare de postar sensual naquela rede até ele decidir.
    - **Continua proibido:** falas sobre patrocínio, sorteios ou doações, informação pessoal e assuntos sensíveis da vida real (política, preconceito, tragédias reais). Super Xandão faz comentários polêmicos fora do jogo: corte só a gameplay.
