@@ -31,8 +31,8 @@ Manual que a tarefa agendada segue. Cada execução começa do zero: clone este 
 - Se algum desses aparecer com lives públicas de GTA na Twitch ou na Kick, avise o dono antes de usar.
 
 ## Programação 07 a 10/12/2026 (aprovada pelo dono em 01/12; siga os criadores de cada vaga)
-O tema é a sugestão. Se a live mais recente do mesmo criador tiver um momento melhor (nota viral maior), troque o tema e mantenha o criador e o horário.
-- **07/12 (seg):** V1 Alanzoka (reação ao final do GTA 6, sem spoiler) · V2 Davy Jones (patch novo / exploração) · V3 Paulinho (desfecho do save perdido: conseguiu recuperar?).
+Em cada dia cabe **1 corte sensual** (regra da liberação de 01/12): se a live de um criador do dia tiver um momento sensual forte, ele pode ocupar o V1. O tema é a sugestão. Se a live mais recente do mesmo criador tiver um momento melhor (nota viral maior), troque o tema e mantenha o criador e o horário.
+- **07/12 (seg):** V1 Alanzoka (sensual: Mandy no quarto, clipe público "aaaa" de 17 mil views; se preferir algo fresco, a reação ao final sem spoiler) · V2 Davy Jones (patch novo / exploração) · V3 Paulinho (desfecho do save perdido: conseguiu recuperar?).
 - **08/12 (ter):** V1 Gabepeixe ("GTA 6 tem finais diferentes?", live de 29/11 em 6:00, sem spoiler) · V2 Bistecone (bug preso na grade, live "O GRANDE FINALE" em 2:14) · V3 Coringa **RP** (#GTARP #GTAV).
 - **09/12 (qua):** V1 Alanzoka (segredo/easter egg pós-final) · V2 Piuzinho (susto "é a loucura", live "RUSHANDO" em 2:40) · V3 Paulinho (polícia/perseguição da live mais recente).
 - **10/12 (qui):** V1 Bistecone (pós-final: segredo ou 100%) · V2 Davy Jones (momento da live mais recente) · V3 Coringa **RP**.
