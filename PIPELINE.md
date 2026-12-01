@@ -37,6 +37,10 @@ O tema é a sugestão. Se a live mais recente do mesmo criador tiver um momento 
 - **09/12 (qua):** V1 Alanzoka (segredo/easter egg pós-final) · V2 Piuzinho (susto "é a loucura", live "RUSHANDO" em 2:40) · V3 Paulinho (polícia/perseguição da live mais recente).
 - **10/12 (qui):** V1 Bistecone (pós-final: segredo ou 100%) · V2 Davy Jones (momento da live mais recente) · V3 Coringa **RP**.
 
+## Cortes sensuais mais vistos no mês (levantamento de 01/12, clipes públicos da Twitch)
+- Alanzoka "que isso mandy?" (65 mil views) → usado em 02/12. Alanzoka "MEU DEUS O BAGOS" (16 mil, nudez masculina) → usado censurado em 03/12.
+- Reserva: Alanzoka "aaaa" (Mandy no quarto, 17 mil, https://www.twitch.tv/alanzoka/clip/InnocentEndearingMarrowTwitchRPG-GWOjKVk3ZLMOqDtb), Alanzoka "QUE ISSO ROCKSTAR" (senhora de biquíni, 9 mil), Bistecone "mendy deixou o bisteca doido" (Kick). **Não usar:** Alanzoka "secsu", "wow" e "Rockstar ?" (ato sexual/bordel), Bistecone "bistecone fiel" (mulher nua andando a cena toda).
+
 ## Grade de publicação por rede (desde 30/11/2026)
 Cada vídeo vira **3 agendamentos separados** (um `createScheduledPost` por rede, com `providers` só daquela rede), cada um no horário de pico daquela rede. Fonte: `getBestTimeToPostByNetwork` (01–07/12), com os 3 melhores horários do dia e **pelo menos 2 h entre um vídeo e outro** na mesma rede. **V1 é o clipe mais forte do dia**, V2 o segundo e V3 o terceiro.
 
@@ -108,7 +112,14 @@ Regras da grade:
    - **Foco do dono (30/11/2026, vale para todos os criadores e horários, desde já):** priorize o **conteúdo do jogo em si**, que gera valor e visualização: missões importantes, tiroteio com a polícia, perseguições, brigas e cenas com personagens mortos, além de reações fortes. Prefira o trecho em que a ação aparece na tela, e não só o streamer falando.
    - **Potencial viral (regra do dono de 01/12/2026: cortes com alto potencial de curtidas, comentários e inscrições).** Dê nota de 1 a 5 a cada candidato em: (1) **gancho** no primeiro segundo (grito, susto, explosão, frase absurda); (2) **emoção** forte (riso, choque, raiva, espanto); (3) **entende sem contexto** quem nunca viu a live; (4) **ação visível** na tela que combina com a fala; (5) **assunto do momento** no GTA VI (final da história, segredos e easter eggs, comparação GTA 5 x 6, bugs, polícia 5 estrelas, detalhes absurdos do mapa). Só publique clipes com **18 pontos ou mais**; se faltar, use o próximo criador da rotação em vez de postar um corte fraco. Termine num ponto que dê vontade de rever (loop) e use título com curiosidade, **sem dar spoiler do final da história** (ex.: "O FINAL DO GTA 6 DEIXOU ELE SEM REAÇÃO").
    - **Permitido:** violência do jogo (tiroteio, briga, morte de personagem) e **missões com drogas** (laboratório, entrega), liberadas pelo dono em 30/11/2026.
-   - **Proibido:** conteúdo sexual (bordel, strip club, nudez, piadas sexuais, inclusive do próprio jogo), falas sobre patrocínio ou doações, informação pessoal, e assuntos sensíveis da vida real (política, preconceito, tragédias reais). Super Xandão faz comentários polêmicos fora do jogo: corte só a gameplay.
+   - **Conteúdo sensual LIBERADO (decisão do dono em 01/12/2026, fase de alavancagem; será revisto depois que o canal crescer):** pode cortar cenas insinuantes do jogo e a reação dos streamers a elas: personagens de biquíni ou lingerie (ex.: a cena da **Mandy**, o momento sensual mais visto do GTA 6), flerte, piadas de duplo sentido, strip club e motel, nudez do jogo **desde que censurada**. Regras para o canal não ser derrubado pelas plataformas:
+     - **Nudez nunca aparece:** genitais, seios nus e bunda nua ficam pixelados (mosaico forte em toda a área do jogo nesses segundos, com a faixa "CENSURADO") ou fora do corte. Ver `pipeline/exemplo_censura.md`.
+     - **Ato sexual explícito não entra** (nem ao fundo, como nos quartos do bordel), mesmo pixelado. Corte antes ou mostre só a reação do streamer.
+     - **Título e legenda sem palavras explícitas** ("sexo", "pelado", "nude"). Use curiosidade: "QUE ISSO, MANDY? 😳", "NÃO ESTAVA PREPARADO PRA ESSA CENA 🔞", "TIVEMOS QUE CENSURAR".
+     - **No máximo 1 corte sensual por dia**, de preferência no V1. Mais que isso faz as plataformas tratarem a conta como conteúdo adulto e cortarem o alcance.
+     - Personagens sempre adultos. Nada que sexualize menores, nunca.
+     - YouTube: `madeForKids: false`. Se uma rede remover ou restringir um vídeo, avise o dono no resumo e pare de postar sensual naquela rede até ele decidir.
+   - **Continua proibido:** falas sobre patrocínio, sorteios ou doações, informação pessoal e assuntos sensíveis da vida real (política, preconceito, tragédias reais). Super Xandão faz comentários polêmicos fora do jogo: corte só a gameplay.
 5. **Baixar os trechos** em 1080p60 (ou 720p60) com `fetch_range.py`, montar folhas de quadros (`fps=1/6,tile`) e conferir visualmente. A imagem precisa mostrar o que ele fala.
 6. **Cortar** em 20 a 45 s (ideal ~30 s), começando no auge. Pode abrir com o auge (flash-forward) ou fazer corte seco.
 7. **Legendas:** `words.py medium` no corte. Monte as legendas à mão: 1 a 3 palavras por vez, palavra-chave em amarelo, gírias e nomes corrigidos. O censor de palavrões é automático (p*rra, c*ralho...).
@@ -137,7 +148,7 @@ Regras da grade:
 - Paulinho Kick 30/11 (GTA 6 QUE EU TANTO AMOOOOO): usado o save perdido (0:14). Resto: Kings League (1:35-2:23), treino na academia, doações (3:41). Fraco.
 - Bistecone Kick "O GRANDE FINALE" (29/11): usado o choro no final (6:45). Sobras boas: bug preso na grade (2:14), traição na missão (5:24, spoiler), cofre (4:06).
 - Gabepeixe Kick "GTA VI O GRANDE FINAL CHEGOU" (29/11, 11,6 h): usado o ritual (10:55). Sobras: escolha de ajudar o traidor (2:12, spoiler), "o final foi do caralho, tem finais diferentes" (6:00), missão travada (3:15).
-- Piuzinho Kick "RUSHANDO NO MODO HISTÓRIA" (27/11): usado o dinheiro perdido (6:19). Sobras: susto "é a loucura" (2:40). Evitar 6:20+ (NPC com fala sexual).
+- Piuzinho Kick "RUSHANDO NO MODO HISTÓRIA" (27/11): usado o dinheiro perdido (6:19). Sobras: susto "é a loucura" (2:40). 6:20+ tem NPC com fala sexual (agora liberado se render um bom corte).
 - Alanzoka 2942407120 (27/11): picos já vistos; usados carro, raio, maquiagem. Sobras fracas: Lucia suando/abdômen (3:16, 4:07).
 - Alanzoka 2941507793 (25/11): usado o loop. Sobras fracas: sapo (2:12), chuva (1:06), músculos (5:01), jogo bugado/save (5:20-5:28).
 - Paulinho 2932209117 (18/11): usado o piloto automático. O resto é fraco ou foi descartado. Lives seguintes (2941685417, 2944308877) são Marvel Rivals: sem GTA VI novo em 30/11.
