@@ -19,7 +19,7 @@ Manual que a tarefa agendada segue. Cada execução começa do zero: clone este 
 | gabepeixe | kick.com/gabepeixe | `🎥 Live do Gabepeixe` | #Gabepeixe | Novos (desde 01/12) |
 | Piuzinho | kick.com/piuzinho | `🎥 Live do Piuzinho` | #Piuzinho | Novos (desde 01/12) |
 | TcK10 | kick.com/tck10 | `🎥 Live do TcK10` | #TcK10 | Novos (desde 01/12) |
-| Davy Jones | kick.com/davyjones (canal verificado; o dono ainda vai confirmar se é o do GameplayRJ) | `🎥 Live do Davy Jones` | #DavyJones | Novos (desde 01/12) |
+| Davy Jones | kick.com/davyjones (confirmado pelo dono em 01/12: é o Davy Jones do GameplayRJ) | `🎥 Live do Davy Jones` | #DavyJones | Novos (desde 01/12) |
 | Cellbit | **só clipes públicos da Twitch** (twitch.tv/cellbit/clips): as gravações das lives são só para inscritos | `🎥 Live do Cellbit` | #Cellbit | Novos (a partir de 08/12 20h) |
 | Samira Close | **só clipes públicos da Twitch** (twitch.tv/samiraclose/clips): as gravações das lives são só para inscritos | `🎥 Live da Samira Close` | #SamiraClose | Novos (a partir de 08/12 20h) |
 
@@ -29,6 +29,13 @@ Manual que a tarefa agendada segue. Cada execução começa do zero: clone este 
 - Davy Jones, Lipão Gamer, Games EduUu, Skorpion Gamer, GamerCosta, MaxMRM: não foram achadas lives na Twitch ou na Kick (só YouTube, que bloqueia o download daqui).
 - JonVlogs: o canal kick.com/jonvlogs só tem IRL, sem GTA.
 - Se algum desses aparecer com lives públicas de GTA na Twitch ou na Kick, avise o dono antes de usar.
+
+## Programação 07 a 10/12/2026 (aprovada pelo dono em 01/12; siga os criadores de cada vaga)
+O tema é a sugestão. Se a live mais recente do mesmo criador tiver um momento melhor (nota viral maior), troque o tema e mantenha o criador e o horário.
+- **07/12 (seg):** V1 Alanzoka (reação ao final do GTA 6, sem spoiler) · V2 Davy Jones (patch novo / exploração) · V3 Paulinho (desfecho do save perdido: conseguiu recuperar?).
+- **08/12 (ter):** V1 Gabepeixe ("GTA 6 tem finais diferentes?", live de 29/11 em 6:00, sem spoiler) · V2 Bistecone (bug preso na grade, live "O GRANDE FINALE" em 2:14) · V3 Coringa **RP** (#GTARP #GTAV).
+- **09/12 (qua):** V1 Alanzoka (segredo/easter egg pós-final) · V2 Piuzinho (susto "é a loucura", live "RUSHANDO" em 2:40) · V3 Paulinho (polícia/perseguição da live mais recente).
+- **10/12 (qui):** V1 Bistecone (pós-final: segredo ou 100%) · V2 Davy Jones (momento da live mais recente) · V3 Coringa **RP**.
 
 ## Grade de publicação por rede (desde 30/11/2026)
 Cada vídeo vira **3 agendamentos separados** (um `createScheduledPost` por rede, com `providers` só daquela rede), cada um no horário de pico daquela rede. Fonte: `getBestTimeToPostByNetwork` (01–07/12), com os 3 melhores horários do dia e **pelo menos 2 h entre um vídeo e outro** na mesma rede. **V1 é o clipe mais forte do dia**, V2 o segundo e V3 o terceiro.
@@ -52,7 +59,7 @@ Regras da grade:
 ## Divisão dos criadores (rotação definida em 01/12/2026)
 - **Todo dia: 2 Fixos + 1 Novo** (vale já para as vagas abertas a partir de 05/12), sempre 3 criadores diferentes.
 - **Fixos (Alanzoka, Paulinho o Loko, Bistecone, Coringa): cada um tem pelo menos 1 corte a cada 2 dias.** Com 2 vagas por dia, isso fecha certinho.
-- **Novos: a 3ª vaga do dia gira entre eles.** Ordem de prioridade (audiência + GTA recente): 1) gabepeixe, 2) Piuzinho, 3) Cellbit (só clipes públicos), 4) Facada, 5) Davy Jones, 6) TcK10, 7) Samira Close (só clipes públicos). Super Xandão está pausado.
+- **Novos: a 3ª vaga do dia gira entre eles.** Ordem de prioridade (audiência + GTA recente): 1) gabepeixe, 2) Piuzinho, 3) Davy Jones, 4) Cellbit (só clipes públicos), 5) Facada (fonte principal de RP), 6) TcK10, 7) Samira Close (só clipes públicos). Super Xandão está pausado.
   - **Trio ativo:** os 3 primeiros da lista que tiverem GTA nas últimas 48 h. Cada um do trio ganha **1 corte a cada 3 dias**. Os outros ficam de reserva e entram quando alguém do trio ou um Fixo não tiver material bom.
   - Quando um streamer zerar o GTA VI e mudar de jogo, ele sai do trio até voltar ao GTA (VI ou RP).
 - Antes de cada execução, confira no `registro_clipes.csv` a data do último corte de cada criador e dê prioridade a quem estiver mais atrasado na frequência.
