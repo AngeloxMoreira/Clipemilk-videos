@@ -11,8 +11,8 @@ Manual que a tarefa agendada segue. Cada execução começa do zero: clone este 
 | Criador | Onde baixar | Crédito no texto | Hashtag | Grupo |
 |---|---|---|---|---|
 | Alanzoka | twitch.tv/alanzoka | `🎥 Live do @alanzoka` | #Alanzoka | Fixos |
-| Paulinho o Loko | twitch.tv/paulinholokobr (a lista da Kick dele vem quebrada) | `🎥 Live do Paulinho o Loko` | #PaulinhoOLoko | Fixos |
-| Bistecone | twitch.tv/bisteconee | `🎥 Live do Bistecone` | #Bistecone | Fixos |
+| Paulinho o Loko | **kick.com/paulinholokobr** (desde 01/12: é onde ficam as lives de GTA VI; a Twitch dele quase não tem GTA VI). Liste com `yt-dlp --flat-playlist` e use a URL que ele devolve (a `video.uuid` da API não funciona) | `🎥 Live do Paulinho o Loko` | #PaulinhoOLoko | Fixos |
+| Bistecone | **kick.com/bistecone** (desde 01/12: as lives de GTA VI DIA 01 a FINAL estão lá) e twitch.tv/bisteconee (só 2 lives de GTA VI) | `🎥 Live do Bistecone` | #Bistecone | Fixos |
 | Coringa (LOUD Coringa) | kick.com/coringa | `🎥 Live do Coringa` | #Coringa | Fixos |
 | Facada (João Noschang, LOUD) | twitch.tv/facada (GTA VI e GTA V RP) | `🎥 Live do Facada` | #Facada | Novos (a partir de 08/12 20h) |
 | Super Xandão | kick.com/superxandao | `🎥 Live do Super Xandão` | #SuperXandao | Novos (a partir de 08/12 20h) |
@@ -75,7 +75,8 @@ Regras da grade:
 
 ## Layouts de facecam (coordenadas na fonte 1920x1080)
 - Alanzoka: `"cam": [1486, 487, 420, 265]` (canto inferior direito). Se o jogo tiver legendas importantes, use `"game_w": 1180, "game_cx": 890, "cap_y": 1230`.
-- Paulinho: `"cam": [52, 95, 320, 200]` (canto superior esquerdo, fonte 720p ampliada com `up`).
+- Na Kick, o layout da facecam do Paulinho e do Bistecone pode ser diferente: confira num quadro antes de renderizar e anote aqui.
+- Paulinho (Twitch): `"cam": [52, 95, 320, 200]` (canto superior esquerdo, fonte 720p ampliada com `up`).
 - Bistecone: `"cam": [1458, 186, 456, 304]` na live 2935089814; na 2932201544 a cam fica em `[1522, 246, 372, 244]` (use `game_cx` até 1035 para não pegar a cam).
 - Coringa (Kick): `"cam": [4, 126, 456, 296]` (canto superior esquerdo, 1080p).
 - Sempre confira um quadro antes. A facecam pode mudar de lugar.
@@ -103,6 +104,14 @@ Regras da grade:
 12. **Registro:** adicionar a linha no `registro_clipes.csv` (id, streamer, live, data da live, trecho, arquivo, título, data agendada, status com o id do Metricool), commit e push.
 13. **Limpeza:** apagar de `videos/` os arquivos com mais de 14 dias que já foram publicados.
 14. **Avisos:** se algo falhar (download bloqueado, erro do Metricool, limite do plano), avise o dono com clareza. Nunca diga que deu certo sem ter dado.
+
+## Candidatos levantados em 01/12/2026 (ainda fora da rotação; só entram se o dono aprovar)
+- gabepeixe (kick.com/gabepeixe): GTA VI em 10 das últimas 15 lives, ~11 mil de média, VODs baixáveis.
+- Piuzinho (kick.com/piuzinho): GTA VI em 7 de 15, ~7,8 mil de média, VODs baixáveis.
+- Davy Jones (kick.com/davyjones): canal verificado, criado em 12/11/2026, GTA VI em 13 de 15, ~3 mil de média. Confirmar se é o Davy Jones do GameplayRJ.
+- TcK10 (kick.com/tck10): GTA VI ("O casal mais rico de Vice City"), ~1,9 mil de média.
+- Mount (twitch.tv/mount): GTA em 6 dos últimos 10 VODs, ~100 mil views por VOD.
+- Baiano (twitch.tv/baiano): GTA VI em 9 dos últimos 10 VODs, ~19 mil views por VOD.
 
 ## Já analisado (não reprocessar)
 - Alanzoka 2942407120 (27/11): picos já vistos; usados carro, raio, maquiagem. Sobras fracas: Lucia suando/abdômen (3:16, 4:07).
