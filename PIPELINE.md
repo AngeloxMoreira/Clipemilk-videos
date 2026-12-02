@@ -56,6 +56,9 @@ Cada vídeo vira **3 agendamentos separados** (um `createScheduledPost` por rede
 
 Regras da grade:
 - **No máximo 1 vídeo por criador por dia** (nunca repita criador no mesmo dia).
+- **Nunca 2 vídeos seguidos do mesmo streamer na mesma rede** (regra do dono, 02/12/2026). Em cada rede, olhe os posts em **ordem de horário**, inclusive na **virada do dia**: o último vídeo de um dia e o primeiro do dia seguinte têm que ser de streamers diferentes. Ex.: se o TikTok fecha o dia 03 às 18h com Coringa, o TikTok do dia 04 não pode abrir às 10h com Coringa. Atenção: a ordem V1/V2/V3 muda por rede (no TikTok de segunda o V1 é às 18h; no YouTube o V1 é às 16h), então confira rede por rede.
+  - **Como resolver um conflito:** troque o horário de V2 e V3 entre si naquela rede e naquele dia (o V1 continua no horário nobre). Se não resolver, troque o criador da vaga. Nunca quebre as 2 h mínimas entre vídeos.
+  - **Antes de encerrar a rotina**, monte a sequência de cada rede desde o último post já publicado até o fim da fila e confirme que não há o mesmo streamer em dois posts consecutivos.
 - Se um dia já tiver vídeos, descubra quais posições (V1/V2/V3) estão livres em cada rede e preencha só essas.
 - A cada 2 a 4 semanas, rode de novo `getBestTimeToPostByNetwork` (e use o relatório de desempenho) para atualizar a grade.
 - Textos: o mesmo texto do post nas 3 redes. No TikTok, `tiktokData.title` é obrigatório; no YouTube, `youtubeData` completo; no Instagram, `instagramData` `REEL`.
