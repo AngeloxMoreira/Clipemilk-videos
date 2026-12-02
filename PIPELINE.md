@@ -157,7 +157,8 @@ Fonte dos @: perfis que os próprios criadores colocaram na Kick, conferidos em 
     - tiktokData: `{"title": TÍTULO, "privacyOption": "PUBLIC_TO_EVERYONE"}` (title é obrigatório)
 12. **Registro:** adicionar a linha no `registro_clipes.csv` (id, streamer, live, data da live, trecho, arquivo, título, data agendada, status com o id do Metricool), commit e push.
 13. **Limpeza:** apagar de `videos/` os arquivos com mais de 14 dias que já foram publicados.
-14. **Avisos:** se algo falhar (download bloqueado, erro do Metricool, limite do plano), avise o dono com clareza. Nunca diga que deu certo sem ter dado.
+14. **Posts com erro (regra do dono de 02/12/2026):** no `getScheduledPosts` do passo 1, procure posts de hoje e de ontem com `status: ERROR`. Se o motivo for desconhecido ("Unknown"), confira se o arquivo em `media` ainda abre e, se abrir, reposte **uma vez** com `createScheduledPost` (mesmo `media`, texto, rede e marcação), uns 5 a 10 minutos à frente. Depois confira o status. Só avise o dono se a segunda tentativa também falhar ou se o erro disser que o conteúdo foi barrado; nesse caso, pare o sensual naquela rede (passo 4). Registre o repost no `registro_clipes.csv`. Exemplo: Reel da Mandy, IG 02/12 10h deu "Unknown" e saiu no repost das 10h35.
+15. **Avisos:** se algo falhar (download bloqueado, erro do Metricool, limite do plano), avise o dono com clareza. Nunca diga que deu certo sem ter dado.
 
 ## Candidatos levantados em 01/12/2026 (ainda fora da rotação; só entram se o dono aprovar)
 - gabepeixe (kick.com/gabepeixe): GTA VI em 10 das últimas 15 lives, ~11 mil de média, VODs baixáveis.
