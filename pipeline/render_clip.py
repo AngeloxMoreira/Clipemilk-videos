@@ -82,7 +82,14 @@ def ts(t):
     h = int(t // 3600); m = int(t % 3600 // 60); s = t % 60
     return f"{h}:{m:02d}:{s:05.2f}"
 
-cap_y = spec.get("cap_y", 1380)
+# Legenda na divisa entre a câmera e o jogo (aprovado pelo dono em 03/12/2026), sem tarja.
+# "cap_pos": "jogo" volta ao jeito antigo (usa cap_y, padrão 1380).
+_cam = spec.get("cam")
+_cam_h = int(round(1080 * _cam[3] / _cam[2] / 2) * 2) if _cam else 0
+if _cam and spec.get("cap_pos", "divisa") == "divisa":
+    cap_y = _cam_h
+else:
+    cap_y = spec.get("cap_y", 1380)
 ass = [
     "[Script Info]", "ScriptType: v4.00+", f"PlayResX: {W}", f"PlayResY: {H}", "WrapStyle: 2", "",
     "[V4+ Styles]",
