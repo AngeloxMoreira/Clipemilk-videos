@@ -184,6 +184,9 @@ Dados de 30/11 a 02/12: no TikTok o público assistiu só 25% a 42% de cada víd
 - Baiano (twitch.tv/baiano): GTA VI em 9 dos últimos 10 VODs, ~19 mil views por VOD.
 
 ## Já analisado (não reprocessar)
+- Alanzoka 2947219185 (02/12, "o fim", trechos mutados): usado o final (5:22). A partir de 4:30 a busca de picos precisa do `peaks2.py` (ignora silêncio de trecho mutado). Créditos em 5:33. Sobras: avião à noite (2:19), helicóptero (2:08), van hippie (2:50).
+- Paulinho 01a2390f (02/12): usado o tigre. Atenção: no 1080p da playlist o tempo é ~29 s maior que no arquivo 160p baixado. Sobras: academia (2:58), delegacia (3:15).
+- Davy Jones 01a236e1 (02/12): nada com emoção forte.
 - Paulinho Kick 30/11 (GTA 6 QUE EU TANTO AMOOOOO): usado o save perdido (0:14). Resto: Kings League (1:35-2:23), treino na academia, doações (3:41). Fraco.
 - Bistecone Kick "O GRANDE FINALE" (29/11): usado o choro no final (6:45). Sobras boas: bug preso na grade (2:14), traição na missão (5:24, spoiler), cofre (4:06).
 - Gabepeixe Kick "GTA VI O GRANDE FINAL CHEGOU" (29/11, 11,6 h): usado o ritual (10:55). Sobras: escolha de ajudar o traidor (2:12, spoiler), "o final foi do caralho, tem finais diferentes" (6:00), missão travada (3:15).
