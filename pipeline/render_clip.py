@@ -54,6 +54,28 @@ def credit_png(name, path):
 cred = work + "_credit.png"
 credit_png(spec["credit"], cred)
 
+# ---------- headline (título fixo no começo, regra de 03/12/2026) ----------
+def headline_png(text, path):
+    f_path = "/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf"
+    size = 76
+    while size > 40:
+        font = ImageFont.truetype(f_path, size)
+        tw = ImageDraw.Draw(Image.new("RGBA", (1, 1))).textlength(text, font=font)
+        if tw <= 1000:
+            break
+        size -= 2
+    img = Image.new("RGBA", (W, 150), (0, 0, 0, 205))
+    d = ImageDraw.Draw(img)
+    d.text((W / 2, 75), text, font=font, fill=(255, 229, 0, 255), anchor="mm",
+           stroke_width=3, stroke_fill=(0, 0, 0, 255))
+    img.save(path)
+
+head = spec.get("headline")
+headf = None
+if head:
+    headf = work + "_headline.png"
+    headline_png(head, headf)
+
 # ---------- ASS captions ----------
 def ts(t):
     t = max(t, 0)
@@ -98,19 +120,38 @@ game_h = H - cam_h
 crop_w = int(round(1080 * W / game_h / 2) * 2)
 gx = int(min(max(spec.get("game_cx", 960) - crop_w // 2, 0), 1920 - crop_w))
 fc = []
+# zoom: [[ini, fim, fator], ...] -> punch-in no centro do jogo nesses segundos
+zooms = spec.get("zoom", [])
+def game_chain(src_label, cw_, cx_, out_w, out_h, label):
+    """crop do jogo + versões com zoom sobrepostas nos intervalos."""
+    if not zooms:
+        fc.append(f"[{src_label}]crop={cw_}:1080:{cx_}:0,scale={out_w}:{out_h}:flags=lanczos[{label}]")
+        return
+    n = len(zooms) + 1
+    fc.append(f"[{src_label}]crop={cw_}:1080:{cx_}:0,scale={out_w}:{out_h}:flags=lanczos,split={n}" +
+              "".join(f"[{label}z{i}]" for i in range(n)))
+    cur = f"{label}z0"
+    for i, (a, b, z) in enumerate(zooms, 1):
+        zw = int(out_w / z) // 2 * 2; zh = int(out_h / z) // 2 * 2
+        fc.append(f"[{label}z{i}]crop={zw}:{zh}:{(out_w-zw)//2}:{(out_h-zh)//2},scale={out_w}:{out_h}:flags=lanczos[{label}zz{i}]")
+        nxt = f"{label}m{i}"
+        fc.append(f"[{cur}][{label}zz{i}]overlay=0:0:enable='between(t,{a},{b})'[{nxt}]")
+        cur = nxt
+    fc.append(f"[{cur}]null[{label}]")
+
 if cam and spec.get("game_w"):
     gw = spec["game_w"]; gh = int(round(1080 * W / gw / 2) * 2)
     gx = int(min(max(spec.get("game_cx", 960) - gw // 2, 0), 1920 - gw))
     rest = H - cam_h - gh
     fc.append("[0:v]split=3[s1][s2][s3]")
     fc.append(f"[s1]crop={cw}:{ch}:{cx}:{cy},scale={W}:{cam_h}:flags=lanczos[cam]")
-    fc.append(f"[s2]crop={gw}:1080:{gx}:0,scale={W}:{gh}:flags=lanczos[game]")
+    game_chain("s2", gw, gx, W, gh, "game")
     fc.append(f"[s3]crop={crop_w}:1080:{(1920-crop_w)//2}:0,scale={W}:{game_h},crop={W}:{rest}:0:{(game_h-rest)//2},boxblur=25:2,eq=brightness=-0.08[fill]")
     fc.append("[cam][game][fill]vstack=inputs=3[st]")
 elif cam:
     fc.append("[0:v]split=2[s1][s2]")
     fc.append(f"[s1]crop={cw}:{ch}:{cx}:{cy},scale={W}:{cam_h}:flags=lanczos[cam]")
-    fc.append(f"[s2]crop={crop_w}:1080:{gx}:0,scale={W}:{game_h}:flags=lanczos[game]")
+    game_chain("s2", crop_w, gx, W, game_h, "game")
     fc.append("[cam][game]vstack=inputs=2[st]")
     # thin separator line
 else:
@@ -118,8 +159,14 @@ else:
 if cam:
     fc.append(f"[st]drawbox=x=0:y={cam_h-3}:w={W}:h=6:color=black@0.9:t=fill[st2]")
 fc.append(f"[st2]fps=30,ass='{assf}'[sub]")
-fc.append(f"[sub][1:v]overlay=x=28:y={cam_h + 24 if cam else 70}[v]")
-cmd = ["ffmpeg", "-loglevel", "error", "-y", "-i", spec["src"], "-i", cred,
+if headf:
+    fc.append(f"[sub][1:v]overlay=x=28:y={cam_h + 24 if cam else 70}[cr]")
+    hy = spec.get("headline_y", cam_h + 90 if cam else 200)
+    fc.append(f"[cr][2:v]overlay=x=0:y={hy}:enable='lt(t,{spec.get('headline_until', 3.5)})'[v]")
+else:
+    fc.append(f"[sub][1:v]overlay=x=28:y={cam_h + 24 if cam else 70}[v]")
+extra = ["-i", headf] if headf else []
+cmd = ["ffmpeg", "-loglevel", "error", "-y", "-i", spec["src"], "-i", cred, *extra,
        "-filter_complex", ";".join(fc), "-map", "[v]", "-map", "0:a",
        "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
        "-profile:v", "high", "-c:a", "aac", "-b:a", "160k", "-ar", "48000",

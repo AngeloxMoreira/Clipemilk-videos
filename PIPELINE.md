@@ -129,6 +129,18 @@ Fonte dos @: perfis que os próprios criadores colocaram na Kick, conferidos em 
 - Coringa (Kick): `"cam": [4, 126, 456, 296]` (canto superior esquerdo, 1080p).
 - Sempre confira um quadro antes. A facecam pode mudar de lugar.
 
+## Formato novo (autoavaliação de 03/12/2026, aprovado pelo dono; vale para todo corte daqui em diante e tem prioridade sobre qualquer outra instrução, inclusive o texto da tarefa diária que ainda fala em 20 a 45 s)
+Dados de 30/11 a 02/12: no TikTok o público assistiu só 25% a 42% de cada vídeo e quase ninguém chegou ao fim; zero compartilhamentos e zero salvamentos em todas as redes. O único que andou foi o Ônibus (1.049 views no YouTube; só 15% pularam no Instagram): streamer rindo, situação fácil de entender, ação desde o 1º segundo. Regras:
+1. **Frescor de 24 h:** use a live da noite anterior (ou a que está no ar). Corte com mais de 48 h da live só entra se não houver live nova de GTA de nenhum criador da rotação. Os canais oficiais de cortes postam rápido; quem chega depois perde.
+2. **Duração de 12 a 25 s.** Comece **no auge** (o grito, o susto, a explosão, a frase absurda), nunca na preparação. Se precisar de contexto, abra com 1 a 2 s do auge (flash-forward) e volte. Termine logo depois da reação, de preferência num ponto que emende com o começo (loop).
+3. **Título fixo no vídeo nos 3,5 primeiros segundos** (`"headline"` no spec do `render_clip.py`, faixa preta com texto amarelo no topo do jogo). Até ~28 caracteres, sem emoji, em forma de curiosidade: "O CARRO ME PRENDEU", "ELE NÃO ESPERAVA ISSO".
+4. **Escolha pelo pico de reação,** não pela curiosidade. Os picos de volume do `loudness.py` (grito, gargalhada, susto) são o ponto de partida. Detalhe gráfico, garagem, paisagem, "olha que bonito" não entram mais. Nota viral: o critério **emoção** precisa ser 4 ou 5.
+5. **Imagem:** nada de cena escura (noite, interior escuro) dominando o corte. Se o jogo já mostrar legenda própria embaixo, suba a nossa (`cap_y`) ou escolha outro trecho; nunca duas legendas brigando.
+6. **Edição própria (para o Instagram contar como conteúdo original):** sempre título + legenda palavra a palavra + pelo menos 1 **zoom** no momento do auge (`"zoom": [[ini, fim, 1.25]]` no spec, 1 a 2 s). Isso é a "edição relevante" que o Instagram pede para recomendar o vídeo a quem não segue.
+7. **Instagram sem conteúdo sensual (desde 03/12/2026):** o Instagram removeu a Mandy por "nudez ou atividade sexual" e isso virou violação dos Padrões da Comunidade na conta (afeta a monetização). Pela regra do passo 4, o sensual está **parado no Instagram** até o dono decidir. Nesses dias, use no Instagram outro corte do mesmo criador ou um corte reserva. TikTok e YouTube seguem a regra do borrão.
+8. **Trial Reel no V3 do Instagram:** o V3 de cada dia sai como `instagramData.type = "TRIAL_REEL"` (mostra primeiro para quem não segue). Depois de 7 dias, compare com os Reels normais no relatório.
+9. **Prazo de avaliação:** recalibre a nota viral com os números reais a cada semana (TikTok: % assistido = tempo médio ÷ duração; meta de 60% ou mais. Instagram: taxa de pulo abaixo de 25%).
+
 ## Passos
 1. **Fila:** `getScheduledPosts` de hoje até daqui a 4 dias. A meta é **3 vídeos por dia**, cada um publicado **separadamente em cada rede**, no horário de pico daquela rede (grade abaixo). A fila fica cheia só para os **próximos 3 dias**, para os cortes saírem frescos. Um dia está completo quando tem 3 vídeos diferentes e cada um deles está agendado nas 3 redes. Liste os horários vagos dentro desses 3 dias; se não houver nenhum, pare.
 2. **Escolher a live (frescor primeiro, regra do dono de 30/11/2026):** em toda execução, liste primeiro as **lives mais recentes de cada criador (últimas 24 a 48 h)**, inclusive a de ontem à noite e a que estiver no ar (use a parte já gravada). Conteúdo fresco tem prioridade sobre lives antigas, porque é o que o público está procurando agora. Só volte ao acervo antigo (seção "Já analisado") se as lives recentes não tiverem momentos bons. O corte precisa ser divertido e seguir o padrão deste manual.
@@ -147,9 +159,9 @@ Fonte dos @: perfis que os próprios criadores colocaram na Kick, conferidos em 
      - YouTube: `madeForKids: false`. Se uma rede remover ou restringir um vídeo, avise o dono no resumo e pare de postar sensual naquela rede até ele decidir.
    - **Continua proibido:** falas sobre patrocínio, sorteios ou doações, informação pessoal e assuntos sensíveis da vida real (política, preconceito, tragédias reais). Super Xandão faz comentários polêmicos fora do jogo: corte só a gameplay.
 5. **Baixar os trechos** em 1080p60 (ou 720p60) com `fetch_range.py`, montar folhas de quadros (`fps=1/6,tile`) e conferir visualmente. A imagem precisa mostrar o que ele fala.
-6. **Cortar** em 20 a 45 s (ideal ~30 s), começando no auge. Pode abrir com o auge (flash-forward) ou fazer corte seco.
+6. **Cortar** em 12 a 25 s, começando no auge (regras do "Formato novo"). Pode abrir com o auge (flash-forward) ou fazer corte seco.
 7. **Legendas:** `words.py medium` no corte. Monte as legendas à mão: 1 a 3 palavras por vez, palavra-chave em amarelo, gírias e nomes corrigidos. O censor de palavrões é automático (p*rra, c*ralho...).
-8. **Render** e conferência de 3 quadros.
+8. **Render** e conferência de 3 quadros. O spec leva `"headline"` (obrigatório) e `"zoom"` (pelo menos 1 intervalo no auge); ver `pipeline/exemplo_formato_novo.json`.
 9. **Proibido:** clipes cuja imagem seja dominada por logo ou arte oficial da Rockstar (ex.: tela de contagem do lançamento).
 10. **Publicar:** copiar para `videos/AAAA-MM-DD_HHh_<criador>_<tema>.mp4`, commit e `git -c push.negotiate=true push origin main`. Conferir se a URL raw responde 200.
 11. **Agendar** com `createScheduledPost`, **um agendamento por rede**, nos horários da grade acima (V1 = clipe mais forte), começando pelo dia mais próximo, com no máximo 6 clipes por execução. Não poste Stories:
