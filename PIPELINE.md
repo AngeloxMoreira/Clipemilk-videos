@@ -129,6 +129,12 @@ Fonte dos @: perfis que os próprios criadores colocaram na Kick, conferidos em 
 - Coringa (Kick): `"cam": [4, 126, 456, 296]` (canto superior esquerdo, 1080p).
 - Sempre confira um quadro antes. A facecam pode mudar de lugar.
 
+## Status do Instagram (04/12/2026)
+- O Instagram marcou o @clipemilk como **conteúdo não original**: o perfil não é recomendado para quem não segue (só seguidores veem os Reels). Também há a remoção da Mandy (nudez, 02/12) afetando a monetização.
+- **Decisão do dono (04/12):** continuar postando normalmente no Instagram. Não toque em "Solicitar análise" sem o dono pedir.
+- Nos relatórios, **não compare o alcance do Instagram** com TikTok/YouTube como se fosse problema do vídeo: o limite é da conta. Para avaliar o formato, use TikTok e YouTube.
+- A conta só volta a ser recomendada quando a maior parte dos posts dos últimos 30 dias for considerada original, ou com autorização dos criadores.
+
 ## Formato novo (autoavaliação de 03/12/2026, aprovado pelo dono; vale para todo corte daqui em diante e tem prioridade sobre qualquer outra instrução, inclusive o texto da tarefa diária que ainda fala em 20 a 45 s)
 Dados de 30/11 a 02/12: no TikTok o público assistiu só 25% a 42% de cada vídeo e quase ninguém chegou ao fim; zero compartilhamentos e zero salvamentos em todas as redes. O único que andou foi o Ônibus (1.049 views no YouTube; só 15% pularam no Instagram): streamer rindo, situação fácil de entender, ação desde o 1º segundo. Regras:
 1. **Frescor de 24 h:** use a live da noite anterior (ou a que está no ar). Corte com mais de 48 h da live só entra se não houver live nova de GTA de nenhum criador da rotação. Os canais oficiais de cortes postam rápido; quem chega depois perde.
