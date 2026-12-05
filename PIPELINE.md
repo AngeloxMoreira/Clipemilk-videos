@@ -30,9 +30,16 @@ Manual que a tarefa agendada segue. Cada execução começa do zero: clone este 
 - JonVlogs: o canal kick.com/jonvlogs só tem IRL, sem GTA.
 - Se algum desses aparecer com lives públicas de GTA na Twitch ou na Kick, avise o dono antes de usar.
 
+## Quem ainda joga GTA (levantamento de 05/12/2026)
+- Com GTA VI nas últimas 48 h: só **Paulinho** (03/12) e **Davy Jones** (03 e 04/12; sem live no fim de semana).
+- Saíram do GTA: Alanzoka (Thief/Arkheron desde 03/12), gabepeixe (viagem ao Japão, IRL), Coringa (Valorant/Just Chatting), Piuzinho (DDTank desde 28/11), TcK10 (Valorant), Bistecone (sem live desde 28/11).
+- Facada, Cellbit e Samira Close entram a partir de 08/12 20h (RP e clipes públicos): a partir daí são a principal fonte nova.
+- Repositório renomeado no GitHub para `AngeloxMoreira/Clipemilk-videos` (a URL antiga redireciona; o raw.githubusercontent com o nome antigo respondeu 200 em 05/12).
+
 ## Programação 07 a 10/12/2026 (aprovada pelo dono em 01/12; siga os criadores de cada vaga)
 Em cada dia cabe **1 corte sensual** (regra da liberação de 01/12): se a live de um criador do dia tiver um momento sensual forte, ele pode ocupar o V1. O tema é a sugestão. Se a live mais recente do mesmo criador tiver um momento melhor (nota viral maior), troque o tema e mantenha o criador e o horário.
 - **07/12 (seg):** V1 Alanzoka (sensual: Mandy no quarto, clipe público "aaaa" de 17 mil views; se preferir algo fresco, a reação ao final sem spoiler) · V2 Davy Jones (patch novo / exploração) · V3 Paulinho (desfecho do save perdido: conseguiu recuperar?).
+  - *Execução de 05/12:* Alanzoka ("aaaa" teve nota 15) e Davy Jones sem material com nota 18. Entrou só a sucuri do Paulinho, como V1 (IG 10h · TT 18h · YT 16h). V2 e V3 de 07/12 ficaram abertas para a próxima execução.
 - **08/12 (ter):** V1 Gabepeixe ("GTA 6 tem finais diferentes?", live de 29/11 em 6:00, sem spoiler) · V2 Bistecone (bug preso na grade, live "O GRANDE FINALE" em 2:14) · V3 Coringa **RP** (#GTARP #GTAV).
 - **09/12 (qua):** V1 Alanzoka (segredo/easter egg pós-final) · V2 Piuzinho (susto "é a loucura", live "RUSHANDO" em 2:40) · V3 Paulinho (polícia/perseguição da live mais recente).
 - **10/12 (qui):** V1 Bistecone (pós-final: segredo ou 100%) · V2 Davy Jones (momento da live mais recente) · V3 Coringa **RP**.
@@ -145,7 +152,7 @@ Dados de 30/11 a 02/12: no TikTok o público assistiu só 25% a 42% de cada víd
 5b. **Posição da legenda: na divisa entre a câmera do streamer e o jogo** (aprovado pelo dono em 03/12/2026), metade sobre a parte de baixo da câmera e metade sobre o começo do jogo, **sem tarja preta**. É o padrão do `render_clip.py` (não precisa de `cap_y`). O jogo fica limpo e o rosto do streamer livre. Só use `"cap_pos": "jogo"` se o vídeo não tiver facecam.
 6. **Edição própria (para o Instagram contar como conteúdo original):** sempre título + legenda palavra a palavra + pelo menos 1 **zoom** no momento do auge (`"zoom": [[ini, fim, 1.25]]` no spec, 1 a 2 s). Isso é a "edição relevante" que o Instagram pede para recomendar o vídeo a quem não segue.
 7. **Instagram sem conteúdo sensual (desde 03/12/2026):** o Instagram removeu a Mandy por "nudez ou atividade sexual" e isso virou violação dos Padrões da Comunidade na conta (afeta a monetização). Pela regra do passo 4, o sensual está **parado no Instagram** até o dono decidir. Nesses dias, use no Instagram outro corte do mesmo criador ou um corte reserva. TikTok e YouTube seguem a regra do borrão.
-8. **Trial Reel no V3 do Instagram:** o V3 de cada dia sai como `instagramData.type = "TRIAL_REEL"` (mostra primeiro para quem não segue). Depois de 7 dias, compare com os Reels normais no relatório.
+8. ~~Trial Reel no V3 do Instagram~~ **Suspenso em 05/12:** o Trial Reel do guincho (04/12 17h) deu ERROR no Metricool: "The instagram account does not meet the trial reel follower requirement to create trial reels". A conta ainda não tem seguidores suficientes; use `"REEL"` em todos os posts até o dono avisar.
 9. **Prazo de avaliação:** recalibre a nota viral com os números reais a cada semana (TikTok: % assistido = tempo médio ÷ duração; meta de 60% ou mais. Instagram: taxa de pulo abaixo de 25%).
 
 ## Passos
@@ -213,6 +220,10 @@ Dados de 30/11 a 02/12: no TikTok o público assistiu só 25% a 42% de cada víd
 - Primeiro dia (30/11, segunda rodada): Paulinho 2932209117 (28 picos densos até 2:30), Bistecone 2932201544 (28 picos até 2:46) e Coringa estreia 01a1f13a-c4f8-7f47-94e0-c0af58502e98 (32 picos até 4:00). Usados: água/mapa do Bistecone (1:30) e, da DIA 2 do Coringa, o "parece um filme" (10:06). A estreia do Coringa tem muita fala de patrocínio e sorteio (NG.CASH, código): quase nada aproveitável nas primeiras 4 h. A DIA 2 tem uma missão de cocaína debaixo d'água (0:58): evitar.
 - Ação (30/11, terceira rodada): usados mina do Alanzoka (2939491300 1:14), fuga do banco do Coringa (01a20478 4:52), guincho do Bistecone (2932201544 2:32) e emboscada do Coringa (DIA 2 12:13).
 - Legendas e telas do jogo com palavrão ("se fodeu", "porra", "merda"): borre a área com `crop` + `boxblur` + `overlay` antes de renderizar, como nos clipes 15 e 17.
+- Paulinho Kick 01a23e49-ca28-765a-b5e2-b24a2f62a4b4 (03/12, "TÁ ACABANDO"): usada a sucuri com a mulher dentro (160p 1:33:29; no 1080p ~29 s depois). Sobras: caça ao homem misterioso/alavanca (0:47-1:25, noite, risadas em 1:23:09; fraco), treino na academia (0:20).
+- Davy Jones Kick 01a23bed (03/12), 01a2412b e 01a242f9 (04/12): nada com emoção forte (colecionáveis, podcast sobre o final). Ele avisou que não faz live no fim de semana; volta segunda (08/12) para os colecionáveis. A cam dele tem o selo "Growth CUPOM DAVA" (patrocínio) logo abaixo: se usar, corte a cam acima do selo.
+- Alanzoka 2946293318 (01/12) e 2945432770 (30/11): 22 picos vistos em cada; nada forte (lojas de roupa, cutscenes). Clipes públicos de 7 e 30 dias conferidos em 05/12: nada novo com nota 18 (ver registro). Ele parou o GTA VI (desde 03/12 joga Thief e Arkheron).
+- Bistecone Kick DIA FINAL (01a21e6b, 27/11) e DIA 07 (01a212e5, 25/11): 20 a 24 picos vistos; nada com nota 18. DIA FINAL tem sorteio KitKat entre 3:27 e 3:48 (evitar).
 - Dica: o disco da sessão é pequeno. Apague `audio.mp4`, `a16k.wav` e `v160.mp4` de cada live assim que terminar a varredura.
 
 ## Plano do Metricool
