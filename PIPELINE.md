@@ -34,14 +34,19 @@ Manual que a tarefa agendada segue. Cada execução começa do zero: clone este 
 - Com GTA VI nas últimas 48 h: só **Paulinho** (03/12) e **Davy Jones** (03 e 04/12; sem live no fim de semana).
 - Saíram do GTA: Alanzoka (Thief/Arkheron desde 03/12), gabepeixe (viagem ao Japão, IRL), Coringa (Valorant/Just Chatting), Piuzinho (DDTank desde 28/11), TcK10 (Valorant), Bistecone (sem live desde 28/11).
 - Facada, Cellbit e Samira Close entram a partir de 08/12 20h (RP e clipes públicos): a partir daí são a principal fonte nova.
+- **Levantamento de 06/12:** ninguém dos Fixos nem gabepeixe/Piuzinho/TcK10 fez live de GTA desde 04/12 (Paulinho: última 03/12; Coringa: Valorant/Just Chatting; Bistecone: sem live desde 29/11; gabepeixe no Japão; Piuzinho no DDTank; TcK10 no Valorant; Facada sem GTA). **Cellbit segue jogando GTA VI todo dia** (clipes públicos novos de 29/11 a 06/12, ~40 por semana): é a melhor fonte fresca a partir de 08/12 20h. Samira Close: só 1 clipe de GTA VI no mês. Coringa não tem nenhuma live de **GTA RP** na Kick: a vaga "Coringa RP" da programação não tem fonte.
+- A API de clipes da Kick (`kick.com/api/v2/channels/<canal>/clips`) responde 429 "Request blocked by security policy": não use (sem contornar).
 - Repositório renomeado no GitHub para `AngeloxMoreira/Clipemilk-videos` (a URL antiga redireciona; o raw.githubusercontent com o nome antigo respondeu 200 em 05/12).
 
 ## Programação 07 a 10/12/2026 (aprovada pelo dono em 01/12; siga os criadores de cada vaga)
 Em cada dia cabe **1 corte sensual** (regra da liberação de 01/12): se a live de um criador do dia tiver um momento sensual forte, ele pode ocupar o V1. O tema é a sugestão. Se a live mais recente do mesmo criador tiver um momento melhor (nota viral maior), troque o tema e mantenha o criador e o horário.
 - **07/12 (seg):** V1 Alanzoka (sensual: Mandy no quarto, clipe público "aaaa" de 17 mil views; se preferir algo fresco, a reação ao final sem spoiler) · V2 Davy Jones (patch novo / exploração) · V3 Paulinho (desfecho do save perdido: conseguiu recuperar?).
   - *Execução de 05/12:* Alanzoka ("aaaa" teve nota 15) e Davy Jones sem material com nota 18. Entrou só a sucuri do Paulinho, como V1 (IG 10h · TT 18h · YT 16h). V2 e V3 de 07/12 ficaram abertas para a próxima execução.
+  - *Execução de 06/12:* sem live nova de GTA de nenhum criador permitido antes de 08/12 20h. V2/V3 de 07/12 continuam abertas (nada com nota 18 no acervo de Alanzoka e Davy Jones).
 - **08/12 (ter):** V1 Gabepeixe ("GTA 6 tem finais diferentes?", live de 29/11 em 6:00, sem spoiler) · V2 Bistecone (bug preso na grade, live "O GRANDE FINALE" em 2:14) · V3 Coringa **RP** (#GTARP #GTAV).
+  - *Execução de 06/12:* "finais diferentes" do Gabepeixe e "preso na grade" do Bistecone tiveram nota < 18 (só conversa). Entrou **Bistecone capotou** (DIA 06, nota 20) como V2 (IG 18h · TT 18h · YT 14h). V1 e V3 abertas (Coringa não tem live de RP).
 - **09/12 (qua):** V1 Alanzoka (segredo/easter egg pós-final) · V2 Piuzinho (susto "é a loucura", live "RUSHANDO" em 2:40) · V3 Paulinho (polícia/perseguição da live mais recente).
+  - *Execução de 06/12:* Alanzoka sem material com nota 18; o V1 foi para o **Cellbit** (próximo Novo da rotação, já liberado depois de 08/12 20h): "monstro pulou no carro", clipe de 06/12, nota 23 (IG 10h · TT 10h · YT 16h). Susto do Piuzinho descartado (cenas de sexo ao fundo). V2 e V3 abertas.
 - **10/12 (qui):** V1 Bistecone (pós-final: segredo ou 100%) · V2 Davy Jones (momento da live mais recente) · V3 Coringa **RP**.
 
 ## Cortes sensuais mais vistos no mês (levantamento de 01/12, clipes públicos da Twitch)
@@ -134,6 +139,8 @@ Fonte dos @: perfis que os próprios criadores colocaram na Kick, conferidos em 
 - Paulinho (Twitch): `"cam": [52, 95, 320, 200]` (canto superior esquerdo, fonte 720p ampliada com `up`).
 - Bistecone: `"cam": [1458, 186, 456, 304]` na live 2935089814; na 2932201544 a cam fica em `[1522, 246, 372, 244]` (use `game_cx` até 1035 para não pegar a cam).
 - Coringa (Kick): `"cam": [4, 126, 456, 296]` (canto superior esquerdo, 1080p).
+- Cellbit (clipes públicos da Twitch, 1080p30): `"cam": [0, 117, 456, 255]` (canto superior esquerdo; embaixo dela ficam o chat e a caixa de missão, que ficam fora do corte com `game_cx 1000`). Cenas noturnas: `eq=gamma=1.3`. Ver pipeline/exemplo_cellbit_clipe.json.
+- Bistecone (Kick DIA 06, 01a20dbe): `"cam": [0, 203, 420, 282]` (canto superior esquerdo, com chat por cima), `game_cx 1000`. Ver pipeline/exemplo_bistecone_kick_dia06.json.
 - Sempre confira um quadro antes. A facecam pode mudar de lugar.
 
 ## Status do Instagram (04/12/2026)
@@ -224,6 +231,11 @@ Dados de 30/11 a 02/12: no TikTok o público assistiu só 25% a 42% de cada víd
 - Davy Jones Kick 01a23bed (03/12), 01a2412b e 01a242f9 (04/12): nada com emoção forte (colecionáveis, podcast sobre o final). Ele avisou que não faz live no fim de semana; volta segunda (08/12) para os colecionáveis. A cam dele tem o selo "Growth CUPOM DAVA" (patrocínio) logo abaixo: se usar, corte a cam acima do selo.
 - Alanzoka 2946293318 (01/12) e 2945432770 (30/11): 22 picos vistos em cada; nada forte (lojas de roupa, cutscenes). Clipes públicos de 7 e 30 dias conferidos em 05/12: nada novo com nota 18 (ver registro). Ele parou o GTA VI (desde 03/12 joga Thief e Arkheron).
 - Bistecone Kick DIA FINAL (01a21e6b, 27/11) e DIA 07 (01a212e5, 25/11): 20 a 24 picos vistos; nada com nota 18. DIA FINAL tem sorteio KitKat entre 3:27 e 3:48 (evitar).
+- (06/12) Bistecone Kick DIA 06 (01a20dbe, 24/11, 12,5 h): 22 picos vistos; usada a caminhonete capotando (4:15:37; nesta live o 160p e o 1080p têm o mesmo tempo). Evitar 1:09:48 (NPC de rosa no viaduto, fala de "se mata"). Resto calmo.
+- (06/12) Paulinho Kick 01a233c6 (01/12, "MISTÉRIOS E MISSÕES"): 20 picos vistos; nada com nota 18 (entrega à noite, boate escura). Às 2:07 ele pede ao chat mistérios e easter eggs de terror para a live seguinte (02/12, já usada).
+- (06/12) Alanzoka 2936272189 (21/11): 22 picos vistos (lojas, academia, trechos mutados); nada. Ainda não processadas: 2936135145, 2935456380, 2934932597, 2933657204, 2932200023 (rendimento baixo: lives de compras e cutscenes).
+- (06/12) Sobras conferidas e fracas: Gabepeixe 29/11 (5:58 tem fala de sorteio KitKat), Bistecone O GRANDE FINALE (2:14 grade, 4:06 cofre), Piuzinho RUSHANDO 2:40 (festa com sexo ao fundo: não usar), Coringa DIA 5 (6:45, 8:05).
+- (06/12) Cellbit: usado o clipe "QUE SUSTO" (06/12). Reserva boa: "irma baleia" (BoringBovinePlumageSaltBae-bPH977X8-IB8Gb2S, 49 s, baleia salva explode e a orca pula). Liste de novo a cada execução: ele posta clipes novos todo dia.
 - Dica: o disco da sessão é pequeno. Apague `audio.mp4`, `a16k.wav` e `v160.mp4` de cada live assim que terminar a varredura.
 
 ## Plano do Metricool
