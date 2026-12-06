@@ -149,7 +149,7 @@ Objetivo do dono: monetizar o mais rápido possível (meta original: março de 2
 ### Requisitos que valem (conferidos em 06/12/2026)
 | Rede | Requisito | Ritmo necessário |
 |---|---|---|
-| YouTube (receita de anúncios) | 1.000 inscritos **e** 10 mi de views em Shorts em 90 dias **ou** 4.000 h de exibição de vídeos longos em 12 meses. A partir de 01/02/2027, para quem entrar: 20 mi de Shorts em 90 dias ou 8.000 h. Depois de dentro, Shorts só pagam com 10 mi de views a cada 90 dias. Horas vindas do feed de Shorts não contam para as 4.000/8.000 h. | Shorts: ~110 mil a 220 mil views/dia (fora do nosso alcance hoje). **Vídeo longo: ~8.000 h/ano ≈ 22 h/dia ≈ 440 views/dia de 3 min assistidos** → caminho realista. |
+| YouTube (receita de anúncios) | 1.000 inscritos **e** 10 mi de views em Shorts em 90 dias **ou** 4.000 h de exibição de vídeos longos em 12 meses. A partir de 01/02/2027, para quem entrar: 20 mi de Shorts em 90 dias ou 8.000 h. Depois de dentro, Shorts só pagam com 10 mi de views a cada 90 dias. Horas vindas do feed de Shorts não contam para as 4.000/8.000 h. | Shorts: ~110 mil a 220 mil views/dia (fora do nosso alcance hoje). (Vídeo longo descartado pelo dono em 06/12: o canal segue só com Shorts.) |
 | YouTube (nível de entrada: apoio dos fãs) | 500 inscritos + 3 mi de views em Shorts em 90 dias, ou 3.000 h | — |
 | TikTok (Programa de Recompensas) | 18+, **conta pessoal** (não Business), 10 mil seguidores, 100 mil views em 30 dias; só paga vídeo **original com mais de 1 min** e com pelo menos 1.000 views no "Para você" | ~3.300 views/dia + ~330 seguidores novos/dia por 30 dias |
 | Instagram | Não paga por view. Presentes nos Reels: 500 seguidores; Assinaturas: 10 mil. Conta precisa estar "qualificada" em Status da conta (hoje: conteúdo não original + violação da Mandy + presença estabelecida) | 500 seguidores primeiro |
@@ -158,26 +158,26 @@ Objetivo do dono: monetizar o mais rápido possível (meta original: março de 2
 1. **Três formatos, cada um com uma função:**
    - **Corte curto (12-25 s, regras do "Formato novo")**: motor de alcance e seguidores nas 3 redes. Continua 3 por dia.
    - **Corte longo de TikTok (61-90 s), 1 por dia**: a "história completa" de um momento (preparação → auge → reação → consequência), com título, legenda na divisa e pelo menos 2 zooms. Só esse formato conta para o Programa de Recompensas. Sai só no TikTok, no horário V2 do dia (o curto do V2 vai para o YouTube e o Instagram normalmente). Precisa ter 61 s ou mais de verdade (confira com ffprobe).
-   - **Compilação semanal de YouTube (8-12 min, vídeo longo, não Short), todo domingo 16h**: "Os momentos mais insanos do GTA da semana" com os 10 a 15 melhores cortes da semana (ranking do 10º ao 1º), cartela de abertura de cada momento (posição, criador, o que vai acontecer em 1 frase), contexto curto escrito na tela e crédito de cada criador na tela e na descrição. É o caminho das 4.000/8.000 h. Formato 1920x1080 (horizontal), capítulos na descrição, título com "GTA 6" + nomes dos criadores.
-2. **Conteúdo mais original (exigido pelo TikTok e pelo Instagram e pelo YouTube na revisão do canal):** ranking, contexto escrito, compilação com narrativa e zoom contam como edição; corte cru não. **Narração por voz (gravada pelo dono ou voz de IA marcada como IA) é o passo que mais aumenta a originalidade: só entra depois de um vídeo teste aprovado pelo dono.**
+   - ~~Compilação semanal de YouTube~~ **Descartada pelo dono em 06/12/2026: não postar vídeo longo no YouTube.** No YouTube, só Shorts; o caminho é o dos Shorts (1.000 inscritos + 10 mi de views em 90 dias; 20 mi para quem entrar a partir de 01/02/2027).
+2. **Conteúdo mais original (exigido pelo TikTok e pelo Instagram e pelo YouTube na revisão do canal):** ranking, contexto escrito, compilação com narrativa e zoom contam como edição; corte cru não. **Narração com a voz do próprio dono (gravações dele, nunca voz de IA imitando alguém) é o passo que mais aumenta a originalidade: em teste desde 06/12; só entra na produção depois de o dono aprovar o vídeo teste.**
 3. **Seguidores (o gargalo de TikTok e Instagram):**
    - Toda legenda termina com um chamado curto e variado para seguir ("Segue o @clipemilk pra ver o próximo") e, a cada 2 dias, uma pergunta que puxa comentário.
    - `firstCommentText` com uma pergunta sobre o vídeo (ex.: "Você teria fugido ou enfrentado o tigre?").
    - Séries: quando um momento rende 2 partes, poste a parte 2 no dia seguinte e escreva "Parte 1 no perfil" na tela final.
 4. **Compartilhamentos (zero até agora):** priorize momentos que a pessoa manda para um amigo: bug absurdo, susto, fala engraçada citável, "isso aconteceu com você?". Título e legenda pedem o compartilhamento 1 vez por dia ("Manda pro amigo que joga GTA").
 5. **Material fresco (o maior risco hoje):** quando não houver GTA VI fresco com nota 18 ou mais, **o GTA RP preenche a vaga sem o limite de 1 para 3**, com as mesmas regras de crédito. Cellbit (clipes públicos de GTA VI) é a fonte fresca principal a partir de 08/12.
-6. **YouTube: buscas.** Título com "GTA 6" ou "GTA RP" + nome do streamer + o acontecimento; 5 a 8 tags; descrição com 2 linhas de contexto. Shorts com o mesmo tema da compilação da semana ajudam a puxar gente para o vídeo longo.
+6. **YouTube: buscas.** Título com "GTA 6" ou "GTA RP" + nome do streamer + o acontecimento; 5 a 8 tags; descrição com 2 linhas de contexto. 
 7. **Instagram:** com a conta marcada como não original e a decisão do dono de continuar como está (04/12), a meta no Instagram é só ganhar seguidores (500 para Presentes). A monetização do Instagram depende de o perfil voltar a ser "qualificado".
 
 ### Metas semanais e acompanhamento
-| Semana | TikTok views/semana | Seguidores TikTok | Inscritos YouTube | Horas longas YouTube (acum.) | Seguidores Instagram |
+| Semana | TikTok views/semana | Seguidores TikTok | Inscritos YouTube | Views de Shorts YouTube (últimos 90 dias) | Seguidores Instagram |
 |---|---|---|---|---|---|
-| até 13/12 | 5 mil | 100 | 60 | 20 | 40 |
-| até 31/12 | 20 mil/semana | 1.000 | 300 | 150 | 120 |
-| até 31/01/2027 | 50 mil/semana | 4.000 | 700 | 600 | 300 |
-| até 31/03/2027 | 25 mil/dia | 10.000 | 1.000 | 1.500 | 500 |
+| até 13/12 | 5 mil | 100 | 60 | 15 mil | 40 |
+| até 31/12 | 20 mil/semana | 1.000 | 300 | 150 mil | 120 |
+| até 31/01/2027 | 50 mil/semana | 4.000 | 700 | 1 mi | 300 |
+| até 31/03/2027 | 25 mil/dia | 10.000 | 1.000 | 5 mi (meta de 20 mi depende de viralizar) | 500 |
 - Todo relatório (tarefa diária e checagens agendadas) compara os números reais com esta tabela e diz o que está atrasado. Se duas semanas seguidas ficarem abaixo de metade da meta, avise o dono e proponha mudança de formato (não mude sozinho).
-- **Ação do dono:** confirmar que o TikTok @clipemilk é **conta pessoal** (o Programa de Recompensas não aceita conta Business).
+- TikTok @clipemilk é **conta pessoal** (confirmado pelo dono em 06/12): elegível ao Programa de Recompensas quando bater os números.
 
 ## Status do Instagram (04/12/2026)
 - O Instagram marcou o @clipemilk como **conteúdo não original**: o perfil não é recomendado para quem não segue (só seguidores veem os Reels). Também há a remoção da Mandy (nudez, 02/12) afetando a monetização.
