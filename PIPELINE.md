@@ -166,6 +166,7 @@ Fonte dos @: perfis que os próprios criadores colocaram na Kick, conferidos em 
    `ffmpeg -i corte.mp4 -i narr.m4a -filter_complex "[0:a]volume='if(lt(t,<dur+0.2>),0.25,1)':eval=frame[g];[1:a]adelay=150|150,volume=1.1[n];[g][n]amix=inputs=2:normalize=0:duration=first,alimiter=limit=0.95[a]" -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 192k corte_narr.mp4`
 4. **Sem marcação de IA:** é a voz real do dono, então `isAiGenerated`/`isAigc`/`isAiGeneratedContent` ficam `false`.
 5. **Enquanto a pasta `aberturas/` não existir ou estiver vazia, publique sem abertura narrada** (só cartão + legendas).
+6. **Aberturas específicas (07/12):** o dono manda um áudio por vídeo (ogg/opus do WhatsApp). Limpeza: `silenceremove` nas pontas + `highpass=f=80,afftdn=nf=-25,loudnorm=I=-15:TP=-1.5:LRA=7`. Mixagem com o comando acima (`adelay=150`, jogo a 25% até `dur+0.35`). Se o corte começa no auge (formato antigo), refaça com 4 a 6 s de situação antes, para a voz não cobrir a reação. Para achar o trecho na playlist atual, alinhe o áudio do corte antigo com o da live (correlação), porque os tempos antigos do registro podem estar deslocados. Os áudios limpos ficam em `pipeline/voz/especificas/`.
 
 ## Metas de monetização (definidas em 06/12/2026; prioridade logo abaixo das regras de segurança)
 Objetivo do dono: monetizar o mais rápido possível (meta original: março de 2027). Números da conta em 06/12: YouTube 20 inscritos, TikTok 1 seguidor, Instagram 18 seguidores; ~6,3 mil views na 1ª semana.
