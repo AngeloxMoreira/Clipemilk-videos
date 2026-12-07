@@ -70,7 +70,44 @@ def headline_png(text, path):
            stroke_width=3, stroke_fill=(0, 0, 0, 255))
     img.save(path)
 
-head = spec.get("headline")
+# ---------- cartão estilo post (aprovado pelo dono em 07/12/2026) ----------
+def card_png(text, path):
+    fb = "/usr/share/fonts/opentype/inter/Inter-Bold.otf"
+    fr = "/usr/share/fonts/opentype/inter/Inter-Regular.otf"
+    fs = "/usr/share/fonts/opentype/inter/Inter-SemiBold.otf"
+    import os
+    if not os.path.exists(fr): fr = fb
+    if not os.path.exists(fs): fs = fb
+    av = Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "avatar_clipemilk.png")).convert("RGBA").resize((104, 104), Image.LANCZOS)
+    f_name = ImageFont.truetype(fb, 40); f_handle = ImageFont.truetype(fr, 34); f_txt = ImageFont.truetype(fs, 50)
+    dd = ImageDraw.Draw(Image.new("RGBA", (1, 1)))
+    words, lines, cur = text.split(), [], ""
+    for w in words:
+        t = (cur + " " + w).strip()
+        if dd.textlength(t, font=f_txt) <= 1000: cur = t
+        else: lines.append(cur); cur = w
+    if cur: lines.append(cur)
+    lines = lines[:3]
+    h = 30 + 104 + 22 + len(lines) * 64 + 34
+    h += h % 2
+    img = Image.new("RGBA", (W, h), (0, 0, 0, 255))
+    d = ImageDraw.Draw(img)
+    img.alpha_composite(av, (40, 30))
+    d.text((164, 44), "Clipe Milk", font=f_name, fill=(255, 255, 255, 255))
+    d.text((164, 92), "@clipemilk", font=f_handle, fill=(139, 152, 165, 255))
+    y = 30 + 104 + 22
+    for ln in lines:
+        d.text((40, y), ln, font=f_txt, fill=(240, 243, 245, 255)); y += 64
+    img.save(path)
+    return h
+
+T = 0
+cardf = None
+if spec.get("card"):
+    cardf = work + "_card.png"
+    T = card_png(spec["card"], cardf)
+
+head = None if spec.get("card") else spec.get("headline")
 headf = None
 if head:
     headf = work + "_headline.png"
@@ -87,7 +124,7 @@ def ts(t):
 _cam = spec.get("cam")
 _cam_h = int(round(1080 * _cam[3] / _cam[2] / 2) * 2) if _cam else 0
 if _cam and spec.get("cap_pos", "divisa") == "divisa":
-    cap_y = _cam_h
+    cap_y = _cam_h + T
 else:
     cap_y = spec.get("cap_y", 1380)
 ass = [
@@ -123,7 +160,8 @@ if cam:
     cam_h = int(round(W * ch / cw / 2) * 2)
 else:
     cam_h = 0
-game_h = H - cam_h
+HH = H - T
+game_h = HH - cam_h
 crop_w = int(round(1080 * W / game_h / 2) * 2)
 gx = int(min(max(spec.get("game_cx", 960) - crop_w // 2, 0), 1920 - crop_w))
 fc = []
@@ -149,7 +187,7 @@ def game_chain(src_label, cw_, cx_, out_w, out_h, label):
 if cam and spec.get("game_w"):
     gw = spec["game_w"]; gh = int(round(1080 * W / gw / 2) * 2)
     gx = int(min(max(spec.get("game_cx", 960) - gw // 2, 0), 1920 - gw))
-    rest = H - cam_h - gh
+    rest = HH - cam_h - gh
     fc.append("[0:v]split=3[s1][s2][s3]")
     fc.append(f"[s1]crop={cw}:{ch}:{cx}:{cy},scale={W}:{cam_h}:flags=lanczos[cam]")
     game_chain("s2", gw, gx, W, gh, "game")
@@ -162,17 +200,22 @@ elif cam:
     fc.append("[cam][game]vstack=inputs=2[st]")
     # thin separator line
 else:
-    fc.append(f"[0:v]crop={crop_w}:1080:{gx}:0,scale={W}:{H}:flags=lanczos[st2]")
+    fc.append(f"[0:v]crop={crop_w}:1080:{gx}:0,scale={W}:{HH}:flags=lanczos[st2]")
 if cam:
     fc.append(f"[st]drawbox=x=0:y={cam_h-3}:w={W}:h=6:color=black@0.9:t=fill[st2]")
-fc.append(f"[st2]fps=30,ass='{assf}'[sub]")
+if cardf:
+    fc.append(f"[st2]pad={W}:{H}:0:{T}:black[st3]")
+    fc.append(f"[st3][{3 if headf else 2}:v]overlay=0:0[st4]")
+    fc.append(f"[st4]fps=30,ass='{assf}'[sub]")
+else:
+    fc.append(f"[st2]fps=30,ass='{assf}'[sub]")
 if headf:
-    fc.append(f"[sub][1:v]overlay=x=28:y={cam_h + 24 if cam else 70}[cr]")
+    fc.append(f"[sub][1:v]overlay=x=28:y={T + (cam_h + 24 if cam else 70)}[cr]")
     hy = spec.get("headline_y", cam_h + 90 if cam else 200)
     fc.append(f"[cr][2:v]overlay=x=0:y={hy}:enable='lt(t,{spec.get('headline_until', 3.5)})'[v]")
 else:
-    fc.append(f"[sub][1:v]overlay=x=28:y={cam_h + 24 if cam else 70}[v]")
-extra = ["-i", headf] if headf else []
+    fc.append(f"[sub][1:v]overlay=x=28:y={T + (cam_h + 24 if cam else 70)}[v]")
+extra = (["-i", headf] if headf else []) + (["-i", cardf] if cardf else [])
 cmd = ["ffmpeg", "-loglevel", "error", "-y", "-i", spec["src"], "-i", cred, *extra,
        "-filter_complex", ";".join(fc), "-map", "[v]", "-map", "0:a",
        "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",

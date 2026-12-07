@@ -143,6 +143,12 @@ Fonte dos @: perfis que os próprios criadores colocaram na Kick, conferidos em 
 - Bistecone (Kick DIA 06, 01a20dbe): `"cam": [0, 203, 420, 282]` (canto superior esquerdo, com chat por cima), `game_cx 1000`. Ver pipeline/exemplo_bistecone_kick_dia06.json.
 - Sempre confira um quadro antes. A facecam pode mudar de lugar.
 
+## Ajustes de 07/12/2026 (aprovados pelo dono; valem acima das seções antigas)
+1. **2 vídeos por dia, não 3.** Use só as colunas V1 e V2 da grade de cada rede (o V3 da tabela fica vago). Melhor 2 cortes fortes do que 3 médios: post fraco puxa a média da conta para baixo. A regra de "nunca 2 seguidos do mesmo streamer" continua (com 2 por dia, confira a virada de um dia para o outro). O corte longo de TikTok (61-90 s) segue no V2 do TikTok.
+2. **Cartão estilo post em todo vídeo (obrigatório):** no spec do `render_clip.py`, `"card": "<frase>"`. O cartão fica fixo no topo (fundo preto, foto do Clipe Milk, "Clipe Milk" e "@clipemilk", e a frase em até 2 linhas) e a câmera + jogo descem para baixo dele. A frase é o gancho do vídeo em linguagem de conversa (60 a 90 caracteres, sem emoji, sem palavrão), ex.: "O Paulinho foi assaltar uma mansão no GTA 6… e não estava sozinho". Com o cartão, **não use `"headline"`** (o cartão substitui a faixa amarela). Foto: `pipeline/assets/avatar_clipemilk.png` (o script procura em `assets/` ao lado dele: copie a pasta junto). Exemplo: `pipeline/exemplo_cartao.json`.
+3. **Capa escolhida:** em todo agendamento de Instagram (Reel) e YouTube, coloque `videoCoverMilliseconds` no quadro mais forte do vídeo (o auge da reação, com o rosto do streamer e a legenda visíveis). No TikTok o Metricool ignora a capa em conta pessoal: não envie.
+4. **Hashtags: poucas e específicas, nunca mais.** Instagram: no máximo 5 (o próprio Instagram limita a 5 e diz que hashtag genérica atrapalha). TikTok: 3 a 5. YouTube: 3 (as 3 primeiras aparecem acima do título). Use: `#GTA6` + `#GTA6Brasil` + o streamer (`#Alanzoka`) + o tema do vídeo (`#EasterEgg`, `#Bug`, `#Terror`, `#Policia`) + no máximo 1 de comunidade (`#GTAVI` ou `#GTARP` no RP). **Não use** `#Shorts`, `#Gaming`, `#viral`, `#fyp`, `#reels`, nem repita `#GTA6` no título e no fim (no título pode, no fim não repita).
+
 ## Metas de monetização (definidas em 06/12/2026; prioridade logo abaixo das regras de segurança)
 Objetivo do dono: monetizar o mais rápido possível (meta original: março de 2027). Números da conta em 06/12: YouTube 20 inscritos, TikTok 1 seguidor, Instagram 18 seguidores; ~6,3 mil views na 1ª semana.
 
@@ -156,7 +162,7 @@ Objetivo do dono: monetizar o mais rápido possível (meta original: março de 2
 
 ### Parâmetros de produção para bater essas metas
 1. **Três formatos, cada um com uma função:**
-   - **Corte curto (12-25 s, regras do "Formato novo")**: motor de alcance e seguidores nas 3 redes. Continua 3 por dia.
+   - **Corte curto (12-25 s, regras do "Formato novo")**: motor de alcance e seguidores nas 3 redes. **2 por dia** (ajuste de 07/12).
    - **Corte longo de TikTok (61-90 s), 1 por dia**: a "história completa" de um momento (preparação → auge → reação → consequência), com título, legenda na divisa e pelo menos 2 zooms. Só esse formato conta para o Programa de Recompensas. Sai só no TikTok, no horário V2 do dia (o curto do V2 vai para o YouTube e o Instagram normalmente). Precisa ter 61 s ou mais de verdade (confira com ffprobe).
    - ~~Compilação semanal de YouTube~~ **Descartada pelo dono em 06/12/2026: não postar vídeo longo no YouTube.** No YouTube, só Shorts; o caminho é o dos Shorts (1.000 inscritos + 10 mi de views em 90 dias; 20 mi para quem entrar a partir de 01/02/2027).
 2. **Conteúdo mais original (exigido pelo TikTok e pelo Instagram e pelo YouTube na revisão do canal):** ranking, contexto escrito, compilação com narrativa e zoom contam como edição; corte cru não. **Narração com a voz do próprio dono (gravações dele, nunca voz de IA imitando alguém) é o passo que mais aumenta a originalidade: em teste desde 06/12; só entra na produção depois de o dono aprovar o vídeo teste.**
@@ -199,7 +205,7 @@ Dados de 30/11 a 02/12: no TikTok o público assistiu só 25% a 42% de cada víd
 9. **Prazo de avaliação:** recalibre a nota viral com os números reais a cada semana (TikTok: % assistido = tempo médio ÷ duração; meta de 60% ou mais. Instagram: taxa de pulo abaixo de 25%).
 
 ## Passos
-1. **Fila:** `getScheduledPosts` de hoje até daqui a 4 dias. A meta é **3 vídeos por dia**, cada um publicado **separadamente em cada rede**, no horário de pico daquela rede (grade abaixo). A fila fica cheia só para os **próximos 3 dias**, para os cortes saírem frescos. Um dia está completo quando tem 3 vídeos diferentes e cada um deles está agendado nas 3 redes. Liste os horários vagos dentro desses 3 dias; se não houver nenhum, pare.
+1. **Fila:** `getScheduledPosts` de hoje até daqui a 4 dias. A meta é **2 vídeos por dia** (ajuste de 07/12; antes eram 3), cada um publicado **separadamente em cada rede**, no horário de pico daquela rede (grade abaixo). A fila fica cheia só para os **próximos 3 dias**, para os cortes saírem frescos. Um dia está completo quando tem 3 vídeos diferentes e cada um deles está agendado nas 3 redes. Liste os horários vagos dentro desses 3 dias; se não houver nenhum, pare.
 2. **Escolher a live (frescor primeiro, regra do dono de 30/11/2026):** em toda execução, liste primeiro as **lives mais recentes de cada criador (últimas 24 a 48 h)**, inclusive a de ontem à noite e a que estiver no ar (use a parte já gravada). Conteúdo fresco tem prioridade sobre lives antigas, porque é o que o público está procurando agora. Só volte ao acervo antigo (seção "Já analisado") se as lives recentes não tiverem momentos bons. O corte precisa ser divertido e seguir o padrão deste manual.
 3. **Áudio:** `yt-dlp -f Audio_Only`, depois converter para wav 16 kHz mono. Calcular os ~26 maiores picos e transcrever as janelas (-50 s / +30 s) com tiny.
 4. **Escolher momentos.** Procure: momentos engraçados, reações inesperadas ou explosivas, bugs, descobertas e easter eggs, sustos, perseguições policiais, tiroteio com a polícia, brigas, missões importantes (inclusive cenas com personagens mortos) e momentos épicos. O clipe precisa fazer sentido sozinho.
@@ -223,7 +229,7 @@ Dados de 30/11 a 02/12: no TikTok o público assistiu só 25% a 42% de cada víd
 10. **Publicar:** copiar para `videos/AAAA-MM-DD_HHh_<criador>_<tema>.mp4`, commit e `git -c push.negotiate=true push origin main`. Conferir se a URL raw responde 200.
 11. **Agendar** com `createScheduledPost`, **um agendamento por rede**, nos horários da grade acima (V1 = clipe mais forte), começando pelo dia mais próximo, com no máximo 6 clipes por execução. Não poste Stories:
     - providers: youtube, instagram, tiktok
-    - text: `TÍTULO EM CAIXA ALTA + emoji #GTA6` + linha em branco + 1 a 2 frases descontraídas + linha em branco + `🎥 Live do @alanzoka` (para o Paulinho: `🎥 Live do Paulinho o Loko`, sem @, porque o perfil não foi confirmado; hashtag #PaulinhoOLoko) + linha em branco + 3 a 6 hashtags
+    - text: `TÍTULO EM CAIXA ALTA + emoji #GTA6` + linha em branco + 1 a 2 frases descontraídas + linha em branco + `🎥 Live do @alanzoka` (para o Paulinho: `🎥 Live do Paulinho o Loko`, sem @, porque o perfil não foi confirmado; hashtag #PaulinhoOLoko) + linha em branco + 3 a 5 hashtags específicas (regra de hashtags dos "Ajustes de 07/12/2026")
     - youtubeData: `{"title": TÍTULO, "type": "short", "privacy": "public", "madeForKids": false, "category": "GAMING", "tags": [...]}`
     - instagramData: `{"type": "REEL", "showReelOnFeed": true}`
     - tiktokData: `{"title": TÍTULO, "privacyOption": "PUBLIC_TO_EVERYONE"}` (title é obrigatório)
