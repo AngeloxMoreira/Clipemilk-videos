@@ -48,6 +48,7 @@ Em cada dia cabe **1 corte sensual** (regra da liberação de 01/12): se a live 
 - **09/12 (qua):** V1 Alanzoka (segredo/easter egg pós-final) · V2 Piuzinho (susto "é a loucura", live "RUSHANDO" em 2:40) · V3 Paulinho (polícia/perseguição da live mais recente).
   - *Execução de 06/12:* Alanzoka sem material com nota 18; o V1 foi para o **Cellbit** (próximo Novo da rotação, já liberado depois de 08/12 20h): "monstro pulou no carro", clipe de 06/12, nota 23 (IG 10h · TT 10h · YT 16h). Susto do Piuzinho descartado (cenas de sexo ao fundo). V2 e V3 abertas.
 - **10/12 (qui):** V1 Bistecone (pós-final: segredo ou 100%) · V2 Davy Jones (momento da live mais recente) · V3 Coringa **RP**.
+  - *Execução de 07/12 (grade de 2 por dia, rascunhos):* 09/12 V2 = **Facada** patinete (clipe de 27/11, nota 20; IG 12h · TT 18h · YT 14h). 10/12 V1 = **Cellbit** orca (clipe de 02/12, nota 20; IG 10h · TT 10h · YT 16h): Bistecone sem live nova. 08/12 V1 e 10/12 V2 continuam abertas (Davy Jones ao vivo em 07/12 só com colecionáveis; Piuzinho sem nada com nota 18; Cellbit/Facada/Samira só depois de 08/12 20h). 07/12 V2 não preenchida (TT 10h já tinha passado e não daria tempo da aprovação do dono).
 
 ## Cortes sensuais mais vistos no mês (levantamento de 01/12, clipes públicos da Twitch)
 - Alanzoka "que isso mandy?" (65 mil views) → usado em 02/12. Alanzoka "MEU DEUS O BAGOS" (16 mil, nudez masculina) → usado censurado em 03/12.
@@ -141,6 +142,8 @@ Fonte dos @: perfis que os próprios criadores colocaram na Kick, conferidos em 
 - Coringa (Kick): `"cam": [4, 126, 456, 296]` (canto superior esquerdo, 1080p).
 - Cellbit (clipes públicos da Twitch, 1080p30): `"cam": [0, 117, 456, 255]` (canto superior esquerdo; embaixo dela ficam o chat e a caixa de missão, que ficam fora do corte com `game_cx 1000`). Cenas noturnas: `eq=gamma=1.3`. Ver pipeline/exemplo_cellbit_clipe.json.
 - Bistecone (Kick DIA 06, 01a20dbe): `"cam": [0, 203, 420, 282]` (canto superior esquerdo, com chat por cima), `game_cx 1000`. Ver pipeline/exemplo_bistecone_kick_dia06.json.
+- Facada (clipes públicos da Twitch, 1080p): `"cam": [0, 412, 484, 272]` (lado esquerdo, meio da tela). Ele tem um cronômetro "tempo jogado" à direita (x 1550-1910, y 480-650): borre antes de renderizar e use `game_cx 1056`. Ver pipeline/exemplo_facada_clipe.json.
+- Cellbit (clipes de dezembro): a live dele tem **legenda automática** embaixo, no centro (y 955-1040, faixa roxa com "****" nos palavrões). Borre a faixa `crop=1200:125:360:955,boxblur=30:3` antes de renderizar e use `game_cx 1040` (com 1000 aparece uma tira da caixa de missão). Ver pipeline/exemplo_cellbit_orca.json.
 - Sempre confira um quadro antes. A facecam pode mudar de lugar.
 
 ## Ajustes de 07/12/2026 (aprovados pelo dono; valem acima das seções antigas)
@@ -293,6 +296,11 @@ Dados de 30/11 a 02/12: no TikTok o público assistiu só 25% a 42% de cada víd
 - (06/12) Alanzoka 2936272189 (21/11): 22 picos vistos (lojas, academia, trechos mutados); nada. Ainda não processadas: 2936135145, 2935456380, 2934932597, 2933657204, 2932200023 (rendimento baixo: lives de compras e cutscenes).
 - (06/12) Sobras conferidas e fracas: Gabepeixe 29/11 (5:58 tem fala de sorteio KitKat), Bistecone O GRANDE FINALE (2:14 grade, 4:06 cofre), Piuzinho RUSHANDO 2:40 (festa com sexo ao fundo: não usar), Coringa DIA 5 (6:45, 8:05).
 - (06/12) Cellbit: usado o clipe "QUE SUSTO" (06/12). Reserva boa: "irma baleia" (BoringBovinePlumageSaltBae-bPH977X8-IB8Gb2S, 49 s, baleia salva explode e a orca pula). Liste de novo a cada execução: ele posta clipes novos todo dia.
+- (07/12) Cellbit: usado "irma baleia" (orca). Clipes de 06-07/12 vistos e fracos (noite escura ou cutscene). Reserva: "O SOCO SOCORRO" (01/12, 60 s).
+- (07/12) Facada: clipes públicos de 30 dias vistos (top 10); usado o patinete (27/11). Reserva fraca: morte pelo jacaré (18/11). VODs de GTA VI dele (DIA 4 v2936476518, DIA FINAL v2937724736) ainda não processados; atenção às falas de sorteio (PS5 Pichau).
+- (07/12) Piuzinho 01a2152a (26/11) e 01a20474 (22/11, 8 h): ~30 picos vistos; nada com nota 18 e muita fala proibida (insultos, política). Não reprocessar.
+- (07/12) Davy Jones 01a25095 (07/12, ao vivo, primeiros 52 min): colecionáveis/caça, calmo.
+- (07/12) faster-whisper: com o PyAV novo (19.x) o `decode_audio` quebra (`metadata_errors`). Os scripts que recebem arquivo direto precisam decodificar com ffmpeg (como o words.py já faz).
 - Dica: o disco da sessão é pequeno. Apague `audio.mp4`, `a16k.wav` e `v160.mp4` de cada live assim que terminar a varredura.
 
 ## Plano do Metricool
