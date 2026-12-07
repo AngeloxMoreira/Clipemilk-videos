@@ -1,0 +1,70 @@
+[
+ {
+  "arquivo": "pipeline/voz/aberturas/ab01_reacao_primeira_vez.m4a",
+  "texto": "Se liga na reação desse streamer ao ver isso pela primeira vez.",
+  "dur": 4.5,
+  "tipo": "falou",
+  "palavras": [
+   [
+    0.0,
+    0.3,
+    "Se"
+   ],
+   [
+    0.3,
+    0.56,
+    "liga"
+   ],
+   [
+    0.56,
+    0.74,
+    "na"
+   ],
+   [
+    0.74,
+    1.28,
+    "reação"
+   ],
+   [
+    1.28,
+    1.66,
+    "desse"
+   ],
+   [
+    1.66,
+    2.24,
+    "streamer"
+   ],
+   [
+    2.24,
+    2.5,
+    "ao"
+   ],
+   [
+    2.5,
+    2.72,
+    "ver"
+   ],
+   [
+    2.72,
+    3.08,
+    "isso"
+   ],
+   [
+    3.08,
+    3.26,
+    "pela"
+   ],
+   [
+    3.26,
+    3.64,
+    "primeira"
+   ],
+   [
+    3.64,
+    4.18,
+    "vez."
+   ]
+  ]
+ }
+]
