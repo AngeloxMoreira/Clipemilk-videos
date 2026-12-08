@@ -48,6 +48,7 @@ Em cada dia cabe **1 corte sensual** (regra da liberação de 01/12): se a live 
 - **09/12 (qua):** V1 Alanzoka (segredo/easter egg pós-final) · V2 Piuzinho (susto "é a loucura", live "RUSHANDO" em 2:40) · V3 Paulinho (polícia/perseguição da live mais recente).
   - *Execução de 06/12:* Alanzoka sem material com nota 18; o V1 foi para o **Cellbit** (próximo Novo da rotação, já liberado depois de 08/12 20h): "monstro pulou no carro", clipe de 06/12, nota 23 (IG 10h · TT 10h · YT 16h). Susto do Piuzinho descartado (cenas de sexo ao fundo). V2 e V3 abertas.
 - **10/12 (qui):** V1 Bistecone (pós-final: segredo ou 100%) · V2 Davy Jones (momento da live mais recente) · V3 Coringa **RP**.
+  - *Execução de 08/12 (2 por dia, rascunhos):* 10/12 V2 = **Paulinho** NPC que não largava (live de 07/12, nota 20; IG 12h · TT 18h · YT 10h): Davy Jones de 07/12 sem nada com nota 18. 11/12 V1 e V2 ficaram abertas (nenhuma outra live fresca de GTA com nota 18) e 08/12 YT 16h (V1) também.
   - *Execução de 07/12 (grade de 2 por dia, rascunhos):* 09/12 V2 = **Facada** patinete (clipe de 27/11, nota 20; IG 12h · TT 18h · YT 16h; no YouTube o monstro do Cellbit passou para 14h, para não ter Cellbit seguido na virada para 10/12). 10/12 V1 = **Cellbit** orca (clipe de 02/12, nota 20; IG 10h · TT 10h · YT 16h): Bistecone sem live nova. 08/12 V1 e 10/12 V2 continuam abertas (Davy Jones ao vivo em 07/12 só com colecionáveis; Piuzinho sem nada com nota 18; Cellbit/Facada/Samira só depois de 08/12 20h). 07/12 V2 não preenchida (TT 10h já tinha passado e não daria tempo da aprovação do dono).
 
 ## Cortes sensuais mais vistos no mês (levantamento de 01/12, clipes públicos da Twitch)
@@ -302,6 +303,7 @@ Dados de 30/11 a 02/12: no TikTok o público assistiu só 25% a 42% de cada víd
 - (07/12) Piuzinho 01a2152a (26/11) e 01a20474 (22/11, 8 h): ~30 picos vistos; nada com nota 18 e muita fala proibida (insultos, política). Não reprocessar.
 - (07/12) Davy Jones 01a25095 (07/12, ao vivo, primeiros 52 min): colecionáveis/caça, calmo.
 - (07/12) faster-whisper: com o PyAV novo (19.x) o `decode_audio` quebra (`metadata_errors`). Os scripts que recebem arquivo direto precisam decodificar com ffmpeg (como o words.py já faz).
+- (08/12) Levantamento: Paulinho voltou ao GTA VI em 07/12 19h47 (01a252b1, "A SAGA CONTINUA", 4h10): usado o NPC que não largava (1:10:30); 50 picos vistos, resto fraco (ver registro). Cam nesta live: `[18, 18, 492, 274]`, `game_cx 1200`. Davy Jones 01a25095 (07/12) processado até o fim: calmo. **Cellbit zerou o GTA 6 em 07/12** ("O fim chegou. A última live de GTA 6."): sai do trio até voltar ao GTA; clipes da última live são da missão final (spoiler) ou cutscenes. Coringa e gabepeixe no Japão (IRL), Alanzoka no Thief, TcK10 no Valorant, Piuzinho sem live de GTA, Bistecone sem live desde 29/11, Facada sem GTA nas lives recentes (Inter, Marvel), Samira sem clipe de GTA na semana.
 - Dica: o disco da sessão é pequeno. Apague `audio.mp4`, `a16k.wav` e `v160.mp4` de cada live assim que terminar a varredura.
 
 ## Plano do Metricool
