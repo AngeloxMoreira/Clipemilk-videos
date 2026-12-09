@@ -1,0 +1,94 @@
+{
+  "id": "2026-12-15_minecraft-curiosidades",
+  "formato": "contagem_regressiva",
+  "tema": "5 curiosidades do Minecraft",
+  "seed": 17,
+  "scenes": [
+    {
+      "title": "Segredos do",
+      "key": "Minecraft",
+      "art_icon": "⛏️",
+      "art_label": "MINECRAFT",
+      "say": "O número um dessa lista vai te deixar de *queixo caído*. Cinco curiosidades do *Minecraft* que quase ninguém sabe!"
+    },
+    {
+      "tag": "5º lugar",
+      "n": 5,
+      "title": "O choro do",
+      "key": "Ghast",
+      "art_icon": "🐱",
+      "art_label": "GHAST",
+      "say": "Número cinco: o choro do Ghast é a *gata do compositor*, gravada quando ela acordou assustada."
+    },
+    {
+      "tag": "4º lugar",
+      "n": 4,
+      "title": "Herobrine",
+      "key": "nunca existiu",
+      "art_icon": "👻",
+      "art_label": "HEROBRINE",
+      "say": "Número quatro: o *Herobrine* nunca existiu. Era lenda da internet, e a Mojang até brinca que removeu ele."
+    },
+    {
+      "tag": "3º lugar",
+      "n": 3,
+      "title": "Vendido por",
+      "key": "bilhões",
+      "art_icon": "💰",
+      "art_label": "MICROSOFT",
+      "stat": "US$ 2,5 BI",
+      "stat_sub": "em 2014",
+      "say": "Número três: em 2014, a Microsoft comprou o Minecraft por *dois bilhões e meio de dólares*."
+    },
+    {
+      "tag": "2º lugar",
+      "n": 2,
+      "title": "O Creeper",
+      "key": "foi um erro",
+      "art_icon": "🐷",
+      "art_label": "CREEPER",
+      "say": "Número dois: o *Creeper* nasceu de um erro. Era pra ser um porco, mas trocaram a altura pelo comprimento."
+    },
+    {
+      "tag": "1º lugar",
+      "n": 1,
+      "title": "Maior que",
+      "key": "a Terra",
+      "art_icon": "🌍",
+      "art_label": "MUNDO GIGANTE",
+      "stat": "7X",
+      "stat_sub": "a Terra",
+      "say": "E o número um: um mundo do Minecraft é *sete vezes maior* que a superfície da Terra!"
+    },
+    {
+      "type": "cta",
+      "title": "Qual você",
+      "key": "não sabia?",
+      "say": "Qual dessas você não sabia? Salva e manda pro amigo que joga Minecraft desde criança. Segue o *Clipe Milk*!"
+    }
+  ],
+  "post": {
+    "titulo": "5 CURIOSIDADES DO MINECRAFT QUE QUASE NINGUÉM SABE ⛏️ #Minecraft",
+    "legenda": "O nº 1 é absurdo 🤯\n\n5️⃣ O som do Ghast é a gata do C418, compositor do jogo, acordando de um cochilo\n4️⃣ Herobrine nunca existiu: era uma creepypasta, e a Mojang brinca com \"Removed Herobrine\" nas notas de atualização\n3️⃣ A Microsoft comprou a Mojang por US$ 2,5 bilhões em 2014\n2️⃣ O Creeper nasceu de um erro: era pra ser um porco, mas trocaram altura e comprimento\n1️⃣ Um mundo do Minecraft (Java) tem quase 60 mil km de lado, cerca de 7 vezes a superfície da Terra\n\nManda pro amigo que joga Minecraft desde criança 👀\nSegue o @clipemilk pra mais curiosidades de games!",
+    "hashtags": [
+      "#Minecraft",
+      "#CuriosidadesGames",
+      "#Mojang",
+      "#Creeper",
+      "#Games",
+      "#Gamer",
+      "#MinecraftBrasil"
+    ],
+    "marcar": [],
+    "primeiro_comentario": "Qual foi o primeiro mob que te matou no Minecraft? 😅",
+    "horario_sugerido": "15/12 10h (vídeo) e 18h (carrossel)",
+    "fontes": [
+      "https://www.mentalfloss.com/article/63119/15-fun-facts-about-minecraft",
+      "https://sportskeeda.com/minecraft/10-interesting-facts-minecraft-s-history",
+      "https://svg.com/162612/is-the-minecraft-world-bigger-than-earth",
+      "https://www.vidaextra.com/juegos-online/creas-no-cada-mundo-minecraft-siete-veces-grande-que-superficie-planeta-tierra",
+      "https://news.microsoft.com/2014/09/15/minecraft-to-join-microsoft/"
+    ],
+    "observacoes": "Enderman 'falando ao contrário' ficou de fora: é teoria de fã, não confirmada. Mundo: 59.999.968 blocos de lado na Java (1 bloco = 1 m); área ~3,6 bi km² contra ~510 mi km² da Terra."
+  }
+}
