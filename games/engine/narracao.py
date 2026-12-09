@@ -5,6 +5,7 @@ O que faz:
  1. limpa o áudio (tira ruído de fundo e graves de vibração);
  2. transcreve com tempo por palavra (faster-whisper);
  3. alinha a transcrição com o roteiro. Quando o dono erra e repete uma frase, fica a ÚLTIMA tentativa;
+ 3b. com --cortar "ini-fim,...", remove trechos marcados à mão (gaguejadas no meio de uma palavra);
  4. corta pausas longas (no máximo ~0,4 s entre frases e ~0,2 s nas vírgulas);
  5. gera out/<id>.voz.wav (voz pronta) e out/<id>.timing.json (tempo de cada palavra do roteiro),
     que o render.py usa para sincronizar cenas e legendas.
@@ -26,9 +27,14 @@ def norm(w):
     w = "".join(c for c in w if unicodedata.category(c) != "Mn")
     return re.sub(r"[^a-z0-9]", "", w)
 
-def load_pcm(path, sr):
+def load_pcm(path, sr, cortes=()):
+    """cortes: trechos (ini, fim) em segundos do áudio ORIGINAL a remover (gaguejadas que o alinhamento não pega)."""
+    af = "highpass=f=80,afftdn=nf=-25"
+    if cortes:
+        cond = "+".join(f"between(t,{a:.3f},{b:.3f})" for a, b in cortes)
+        af = f"aselect='not({cond})',asetpts=N/SR/TB," + af
     pcm = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", path, "-ac", "1", "-ar", str(sr),
-                          "-af", "highpass=f=80,afftdn=nf=-25", "-f", "f32le", "-"], capture_output=True, check=True).stdout
+                          "-af", af, "-f", "f32le", "-"], capture_output=True, check=True).stdout
     return np.frombuffer(pcm, dtype=np.float32).copy()
 
 def transcribe(a16, prompt, modelo):
@@ -46,6 +52,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("roteiro"); ap.add_argument("audio")
     ap.add_argument("--modelo", default="small")
+    ap.add_argument("--cortar", default="", help='trechos do áudio original a remover, ex.: "33.17-33.60,38.01-38.54"')
     a = ap.parse_args()
     spec = json.load(open(a.roteiro))
     script = []
@@ -53,7 +60,8 @@ def main():
         script += tokens_of(sc.get("say", ""))
     text = " ".join(w["text"] for w in script)
 
-    a16 = load_pcm(a.audio, 16000)
+    cortes = [tuple(float(x) for x in r.split("-")) for r in a.cortar.split(",") if r.strip()]
+    a16 = load_pcm(a.audio, 16000, cortes)
     trans = transcribe(a16, text, a.modelo)
     if not trans: sys.exit("não consegui ouvir nada no áudio")
 
@@ -91,7 +99,7 @@ def main():
         if txt[-1:] in ",:;": return 0.22
         return 0.14
 
-    a48 = load_pcm(a.audio, SR)
+    a48 = load_pcm(a.audio, SR, cortes)
     dur_src = len(a48) / SR
     segs = []  # (ini, fim) em segundos no áudio original
     PAD = 0.07

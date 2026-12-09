@@ -90,6 +90,13 @@ python3 engine/carousel.py roteiros/<id>.json
 - Leia a saída do `narracao.py`. Se mostrar "não reconhecidas", confira se o dono pulou ou trocou algo. Se ele mudou
   uma palavra, ajuste a fala no roteiro para bater com o que ele disse e rode de novo. Se pulou um item inteiro,
   peça a regravação daquela frase.
+- **Gaguejadas no meio de uma palavra** (ex.: "Young Me… Maylay") o alinhamento não pega sozinho. Quando o dono apontar
+  (ou quando uma palavra durar bem mais que o normal na transcrição), ache o trecho no áudio ORIGINAL: transcreva sem
+  `initial_prompt` com tempo por palavra, olhe o envelope de volume em janelas de 30 ms e transcreva recortes curtos para
+  confirmar o que é a tentativa ruim. Depois rode de novo com `--cortar "ini-fim,ini-fim"` (tempos do original, com o
+  corte começando e terminando em pontos de volume baixo) e confira que a palavra voltou à duração normal.
+- Se o dono trocar palavras do roteiro de um jeito natural, ajuste a fala do roteiro para bater com o que ele disse
+  (a legenda acompanha a voz). Só peça regravação se ele pulou uma informação.
 - Confira o vídeo final: duração de 30 a 60 s (`ffprobe`), quadros de cada cena, legenda batendo com a voz e
   volume integrado perto de -14 LUFS (`ffmpeg -af ebur128`).
 - Copie para `games/videos/<id>.mp4` e `games/carrosseis/<id>/slide_XX.jpg`, faça commit e `git push origin HEAD:main`,
