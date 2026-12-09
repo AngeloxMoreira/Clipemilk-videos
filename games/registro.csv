@@ -14,5 +14,13 @@ data,id,tema,tipo,rede,horario,metricool_id,status
 2026-12-13,2026-12-10_san-andreas-curiosidades,Curiosidades GTA San Andreas,video,youtube,2026-12-13 10:00,461575024,agendado
 2026-12-13,2026-12-10_san-andreas-curiosidades,Curiosidades GTA San Andreas,carrossel,instagram,2026-12-13 18:00,461575048,agendado
 2026-12-13,2026-12-10_san-andreas-curiosidades,Curiosidades GTA San Andreas,carrossel,tiktok,2026-12-13 18:00,461575128,agendado
-2026-12-14,2026-12-14_gta6-easter-eggs,5 easter eggs do GTA 6,video+carrossel,ig/tt/yt,,,narrado, aguardando aprovacao
-2026-12-15,2026-12-15_minecraft-curiosidades,5 curiosidades do Minecraft,video+carrossel,ig/tt/yt,,,narrado, aguardando aprovacao
+2026-12-14,2026-12-14_gta6-easter-eggs,5 easter eggs do GTA 6,video,instagram,10:00,461590509,agendado
+2026-12-14,2026-12-14_gta6-easter-eggs,5 easter eggs do GTA 6,video,tiktok,10:00,461590582,agendado
+2026-12-14,2026-12-14_gta6-easter-eggs,5 easter eggs do GTA 6,video,youtube,10:00,461590616,agendado
+2026-12-14,2026-12-14_gta6-easter-eggs,5 easter eggs do GTA 6,carrossel,instagram,18:00,461590669,agendado
+2026-12-14,2026-12-14_gta6-easter-eggs,5 easter eggs do GTA 6,carrossel,tiktok,18:00,461590796,agendado
+2026-12-15,2026-12-15_minecraft-curiosidades,5 curiosidades do Minecraft,video,instagram,10:00,461591020,agendado
+2026-12-15,2026-12-15_minecraft-curiosidades,5 curiosidades do Minecraft,video,tiktok,10:00,461591113,agendado
+2026-12-15,2026-12-15_minecraft-curiosidades,5 curiosidades do Minecraft,video,youtube,10:00,461591234,agendado
+2026-12-15,2026-12-15_minecraft-curiosidades,5 curiosidades do Minecraft,carrossel,instagram,18:00,461591353,agendado
+2026-12-15,2026-12-15_minecraft-curiosidades,5 curiosidades do Minecraft,carrossel,tiktok,18:00,461591492,agendado
