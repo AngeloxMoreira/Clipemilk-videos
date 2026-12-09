@@ -527,17 +527,29 @@ def mix_audio(spec, scenes, total, voice, out_video, out):
     whoosh_track([s["start"] for s in scenes[1:]], total + 0.5, wh)
     # trilha quase imperceptível: -33 LUFS por baixo da voz em -14 (na prévia sem voz, -24 para dar para ouvir)
     mus_lufs = -33 if voice else -24
-    inputs = ["-i", out_video, "-i", music, "-i", wh]
-    if voice: inputs += ["-i", voice]
-    fc = (f"[1:a]lowpass=f=1500,loudnorm=I={mus_lufs}:TP=-6:LRA=7[m];"
-          f"[2:a]bandpass=f=1800:width_type=h:w=2400,volume=0.16[w];")
+    # o loudnorm roda num passo separado: dentro do amix ele cortava os últimos segundos da voz
+    music_n = os.path.join(tmp, "music_norm.wav")
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", music, "-af",
+                    f"lowpass=f=1500,loudnorm=I={mus_lufs}:TP=-6:LRA=7", "-ar", "48000", music_n], check=True)
+    inputs = ["-i", out_video, "-i", music_n, "-i", wh]
+    if voice: inputs += ["-i", voice]  # a voz já sai do narracao.py normalizada em -14 LUFS
+    fc = "[1:a]apad[m];[2:a]bandpass=f=1800:width_type=h:w=2400,volume=0.16,apad[w];"
     if voice:
-        fc += "[3:a]loudnorm=I=-14:TP=-1.5:LRA=11[v];[v][m][w]amix=inputs=3:normalize=0:duration=first[a]"
+        fc += "[3:a]aresample=48000,apad[v];[v][m][w]amix=inputs=3:normalize=0:duration=longest[a]"
     else:
-        fc += "[m][w]amix=inputs=2:normalize=0[a]"
+        fc += "[m][w]amix=inputs=2:normalize=0:duration=longest[a]"
     cmd = ["ffmpeg", "-loglevel", "error", "-y"] + inputs + ["-filter_complex", fc, "-map", "0:v", "-map", "[a]",
            "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-t", f"{total:.2f}", "-movflags", "+faststart", out]
     subprocess.run(cmd, check=True)
+    # conferência: o áudio precisa cobrir o vídeo inteiro
+    adur = float(subprocess.run(["ffprobe", "-v", "error", "-select_streams", "a", "-show_entries", "stream=duration",
+                                 "-of", "csv=p=0", out], capture_output=True, text=True).stdout.strip() or 0)
+    if adur < total - 0.2:
+        sys.exit(f"ERRO: o áudio tem {adur:.1f}s e o vídeo {total:.1f}s")
+    if voice:
+        vdur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", voice],
+                                    capture_output=True, text=True).stdout.strip())
+        print(f"VOZ OK: voz {vdur:.1f}s dentro do vídeo de {total:.1f}s (áudio {adur:.1f}s)")
     os.remove(out_video)
     for f in os.listdir(tmp): os.remove(os.path.join(tmp, f))
     os.rmdir(tmp)
