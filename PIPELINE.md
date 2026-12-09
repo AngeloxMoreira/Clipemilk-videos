@@ -2,6 +2,17 @@
 
 Manual que a tarefa agendada segue. Cada execução começa do zero: clone este repositório, siga os passos e faça push no fim.
 
+## FORMATO HÍBRIDO (decisão do dono em 09/12/2026, 11:19; vale acima de TODAS as seções abaixo sobre formato, narração, aprovação e publicação)
+O corte puro de live acabou (o Instagram marca como não original). Todo vídeo novo é **gancho curto da live + arte animada própria + narração com a voz real do dono**. Exemplo aprovado e publicado: `videos/2026-12-09_20h_paulinho_tigre_narrado.mp4` (spec `pipeline/exemplo_hibrido_tigre.json`).
+1. **Pesquisa:** as lives/clipes das fontes permitidas continuam sendo a base (mesmas regras de fonte, crédito, nota viral, sem sensual no IG, 1 por criador por dia, nunca 2 seguidos do mesmo streamer).
+2. **Gancho:** **4 s** do auge da live (rosto do streamer + jogo), no layout vertical do `render_clip.py` (sem cartão nem faixa; pode ter legenda curta). Sem palavrão no trecho.
+3. **Arte:** `pipeline/make_story.py` (texto animado nas cores do Clipe Milk, rodapé "Baseado na live de X · fonte"). Só fatos que aparecem na live; nada inventado. Palavras entre `*asteriscos*` ficam amarelas.
+4. **Duração total: 30 s ou mais.** Roteiro de 75 a 85 palavras (~27 s de fala): começa explicando o contexto ("Calma que eu te explico…", varie a abertura), conta o que a live não mostra em 4 s, fecha com pergunta para comentar + "segue o Clipe Milk pra mais histórias das lives de GTA". Sem palavrão, sem patrocínio, sem falar de terceiros.
+5. **Prévia:** `pipeline/make_hybrid.py corte.mp4 <início> 4 arte.mp4 previa.mp4` (flash branco entre live e arte; sai em yuv420p, que toca no celular). A prévia + o roteiro vão para o dono **na conversa**. A tarefa diária produz a prévia e o roteiro, sobe em `previas/` e registra; **não agenda nada sem a narração.**
+6. **Narração chegou → monta e agenda direto, sem perguntar** (autorização permanente do dono, 09/12): transcreva com `words.py small narr.mp4`, ponha `"start"` de cada cena no tempo da palavra (+0,2 s), áudio com `adelay=200|200,highpass=f=80,loudnorm=I=-14:TP=-1.5:LRA=11`, renderize com `"audio"` no spec, junte com `make_hybrid.py`, suba em `videos/` e crie os posts com **`draft: false`** nos horários da grade. Capa (`videoCoverMilliseconds`) na cena do auge. Marcação de IA `false` (voz real do dono; a arte é feita por código).
+7. A seção "Aprovação do dono antes de publicar (07/12)" e as aberturas genéricas ficam **substituídas** por este fluxo.
+8. Repositório renomeado para `AngeloxMoreira/Clipemilk-videos`; a URL antiga `.../clipemilk-videos/main/videos/...` continua funcionando (redirecionamento).
+
 ## Contas e IDs
 - Metricool: marca "clipemilk", blogId `8456090`, fuso `America/Sao_Paulo`. Redes: YouTube (Shorts), Instagram (Reels), TikTok.
 - Vídeos ficam em `videos/` e são servidos por `https://raw.githubusercontent.com/AngeloxMoreira/clipemilk-videos/main/videos/<arquivo>.mp4`. O Metricool copia o vídeo no momento do agendamento.
