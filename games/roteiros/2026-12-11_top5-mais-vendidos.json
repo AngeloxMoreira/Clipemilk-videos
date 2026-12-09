@@ -4,25 +4,91 @@
  "tema": "Top 5 jogos mais vendidos da história",
  "seed": 7,
  "scenes": [
-  {"title": "Os 5 mais vendidos da", "key": "história", "image": "", "icon": "🏆",
-   "say": "O número um dessa lista vai te deixar de *queixo caído*. Os cinco jogos mais vendidos da história!"},
-  {"tag": "5º lugar", "n": 5, "title": "Mario Kart", "key": "8", "image": "", "icon": "🏎️", "stat": "~80 MI", "stat_sub": "Wii U + Switch",
-   "say": "Número cinco: *Mario Kart 8*, com quase oitenta milhões de cópias somando Wii U e Switch."},
-  {"tag": "4º lugar", "n": 4, "title": "Wii", "key": "Sports", "image": "", "icon": "🎾", "stat": "~83 MI", "stat_sub": "cópias",
-   "say": "Número quatro: *Wii Sports*, com quase oitenta e três milhões. E quase todo mundo ganhou ele junto com o Wii."},
-  {"tag": "3º lugar", "n": 3, "title": "Red Dead", "key": "Redemption 2", "image": "", "icon": "🤠", "stat": "+80 MI", "stat_sub": "cópias",
-   "say": "Número três: *Red Dead Redemption 2*, com mais de oitenta milhões de cópias."},
-  {"tag": "2º lugar", "n": 2, "title": "GTA", "key": "V", "image": "", "icon": "🚗", "stat": "+200 MI", "stat_sub": "lançado em 2013",
-   "say": "Número dois: *GTA 5*, com mais de duzentos milhões de cópias. E ele foi lançado lá em dois mil e treze!"},
-  {"tag": "1º lugar", "n": 1, "title": "O rei é o", "key": "Minecraft", "image": "", "icon": "⛏️", "stat": "+350 MI", "stat_sub": "mais que a população dos EUA",
-   "say": "E o número um: *Minecraft*, com mais de trezentos e cinquenta milhões de cópias. É mais do que a população inteira dos *Estados Unidos*!"},
-  {"type": "cta", "title": "Salva e manda", "key": "pro parça",
-   "say": "Salva e manda pro amigo que achava que o GTA era o primeiro. Segue o *Clipe Milk*!"}
+  {
+   "title": "Os 5 mais vendidos da",
+   "key": "história",
+   "image": "",
+   "say": "O número um dessa lista vai te deixar de *queixo caído*. Os cinco jogos mais vendidos da história!",
+   "art_icon": "🏆",
+   "art_label": "TOP 5"
+  },
+  {
+   "tag": "5º lugar",
+   "n": 5,
+   "title": "Mario Kart",
+   "key": "8",
+   "image": "",
+   "stat": "~80 MI",
+   "stat_sub": "cópias",
+   "say": "Número cinco: *Mario Kart 8*, com quase oitenta milhões de cópias somando o Wii U e Switch.",
+   "art_icon": "🏎️",
+   "art_label": "MARIO KART 8"
+  },
+  {
+   "tag": "4º lugar",
+   "n": 4,
+   "title": "Wii",
+   "key": "Sports",
+   "image": "",
+   "stat": "~83 MI",
+   "stat_sub": "cópias",
+   "say": "Número quatro: *Wii Sports*, com quase oitenta e três milhões. E quase todo mundo ganhou ele junto com o Wii.",
+   "art_icon": "🎾",
+   "art_label": "WII SPORTS"
+  },
+  {
+   "tag": "3º lugar",
+   "n": 3,
+   "title": "Red Dead",
+   "key": "Redemption 2",
+   "image": "../midia/rdr2/shot_04.jpg",
+   "icon": "🤠",
+   "stat": "+80 MI",
+   "stat_sub": "cópias",
+   "say": "Número três: *Red Dead Redemption 2*, com mais de oitenta milhões de cópias."
+  },
+  {
+   "tag": "2º lugar",
+   "n": 2,
+   "title": "GTA",
+   "key": "V",
+   "image": "../midia/gta-v/shot_06.jpg",
+   "icon": "🚗",
+   "stat": "+200 MI",
+   "stat_sub": "cópias",
+   "say": "Número dois: *GTA 5*, com duzentos milhões de cópias. E ele foi lançado lá em dois mil e treze!"
+  },
+  {
+   "tag": "1º lugar",
+   "n": 1,
+   "title": "O rei é o",
+   "key": "Minecraft",
+   "image": "",
+   "stat": "+350 MI",
+   "stat_sub": "cópias",
+   "say": "E o número um: *Minecraft*, com mais de trezentos e cinquenta milhões de cópias. É mais do que a população inteira dos *Estados Unidos*!",
+   "art_icon": "⛏️",
+   "art_label": "MINECRAFT"
+  },
+  {
+   "type": "cta",
+   "title": "Salva e manda",
+   "key": "pro parça",
+   "say": "Já salva esse vídeo e manda pro amigo que achava que GTA era o primeiro. Segue o *Clipe Milk*!"
+  }
  ],
  "post": {
   "titulo": "OS 5 JOGOS MAIS VENDIDOS DA HISTÓRIA 🏆 #Minecraft",
-  "legenda": "O nº 1 é absurdo 🤯\n\n5️⃣ Mario Kart 8 (Wii U + Switch): quase 80 milhões\n4️⃣ Wii Sports: quase 83 milhões\n3️⃣ Red Dead Redemption 2: mais de 80 milhões\n2️⃣ GTA V: mais de 200 milhões\n1️⃣ Minecraft: mais de 350 milhões\n\n*Contando jogos de console e PC, sem somar versões diferentes (o Tetris soma várias versões e fica de fora).\n\nManda pro amigo que achava que o GTA era o primeiro 👀\nSegue o @clipemilk pra mais tops de games!\n\n📸 Imagens: material oficial das publishers",
-  "hashtags": ["#Minecraft", "#GTA5", "#RDR2", "#MarioKart", "#Games", "#TopGames", "#Gamer"],
+  "legenda": "O nº 1 é absurdo 🤯\n\n5️⃣ Mario Kart 8 (Wii U + Switch): quase 80 milhões\n4️⃣ Wii Sports: quase 83 milhões\n3️⃣ Red Dead Redemption 2: mais de 80 milhões\n2️⃣ GTA V: mais de 200 milhões\n1️⃣ Minecraft: mais de 350 milhões\n\n*Contando jogos de console e PC, sem somar versões diferentes (o Tetris soma várias versões e fica de fora).\n\nManda pro amigo que achava que o GTA era o primeiro 👀\nSegue o @clipemilk pra mais tops de games!\n\n📸 Imagens de GTA V e RDR2: Rockstar Games (material oficial)",
+  "hashtags": [
+   "#Minecraft",
+   "#GTA5",
+   "#RDR2",
+   "#MarioKart",
+   "#Games",
+   "#TopGames",
+   "#Gamer"
+  ],
   "marcar": [],
   "primeiro_comentario": "Qual desses você já zerou (ou jogou até cansar)? 🎮",
   "fontes": [
@@ -30,6 +96,6 @@
    "https://www.viszlyn.io/rankings/best-selling-video-games-2026",
    "https://datapointnews.com/best-selling-video-games-of-all-time/"
   ],
-  "observacoes": "Números arredondados para baixo ('mais de'/'quase') porque as fontes divergem. Tetris fica de fora por somar várias versões. Imagens: GTA V e RDR2 pela Steam; Mario Kart 8, Wii Sports e Minecraft precisam de press kit oficial (Nintendo/Mojang)."
+  "observacoes": "Números arredondados ('mais de'/'quase') porque as fontes divergem; Tetris fora por somar versões. GTA V e RDR2 com imagens oficiais da Steam; Mario Kart 8, Wii Sports e Minecraft com arte própria (Wikipédia respondeu 429 nesta sessão)."
  }
 }

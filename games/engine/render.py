@@ -126,17 +126,61 @@ def gradient_rect(w, h, c1, c2, horizontal=True):
 
 CW, CH, CR = 950, 548, 40  # cartão da imagem
 
+def synth_art(w, h, icon, label):
+    """Arte própria (sem imagem do jogo): céu degradê, sol neon e grade synthwave, com o ícone e o nome."""
+    im = gradient_rect(w, h, (40, 8, 80), (255, 70, 160), horizontal=False).convert("RGB")
+    d = ImageDraw.Draw(im)
+    hz = int(h * 0.62)
+    # sol com faixas
+    r = int(h * 0.30); cx = w // 2
+    sun = Image.new("L", (w, h), 0)
+    ImageDraw.Draw(sun).ellipse((cx - r, hz - r * 1.5, cx + r, hz + r * 0.5), fill=255)
+    for k in range(6):
+        y = int(hz - r * 0.5 + k * r * 0.17)
+        ImageDraw.Draw(sun).rectangle((0, y, w, y + 4 + k * 2), fill=0)
+    sunc = gradient_rect(w, h, (255, 220, 120), (255, 60, 170), horizontal=False)
+    im.paste(sunc.convert("RGB"), (0, 0), sun)
+    d.rectangle((0, hz, w, h), fill=(18, 4, 36))
+    for i in range(-14, 15):
+        d.line([(cx + i * 40, hz), (cx + i * 260, h)], fill=(255, 80, 200), width=2)
+    y, k = hz, 6
+    while y < h:
+        d.line([(0, y), (w, y)], fill=(255, 80, 200), width=2); y += k; k = int(k * 1.45) + 2
+    if icon:
+        e = emoji_img(icon, int(h * 0.36))
+        im.paste(e, ((w - e.width) // 2, int(h * 0.30)), e)
+    if label:
+        f = font(F_BLACK, 80)
+        tw = f.getlength(label)
+        if tw > w * 0.7: f = font(F_BLACK, int(80 * w * 0.7 / tw)); tw = f.getlength(label)
+        d.text(((w - tw) / 2, int(h * 0.11)), label, font=f, fill=WHITE, stroke_width=6, stroke_fill=(30, 4, 60))
+    return im
+
 class Card:
     """Cartão com a imagem do jogo, borda neon e brilho."""
     PAD = 70
-    def __init__(self, path):
+    def __init__(self, path, icon=None, label=None):
         self.src = None
+        BW, BH = int(CW * 1.12), int(CH * 1.12)
         if path and os.path.exists(path):
             im = Image.open(path).convert("RGB")
-            # recorta para 900x520 mantendo o centro
-            s = max(CW * 1.12 / im.width, CH * 1.12 / im.height)
-            im = im.resize((int(im.width * s), int(im.height * s)), Image.LANCZOS)
+            if im.width / im.height < 1.3:
+                # capa em pé (box art): mostra inteira sobre uma versão desfocada dela mesma
+                s = max(BW / im.width, BH / im.height)
+                bg = im.resize((int(im.width * s), int(im.height * s)), Image.LANCZOS)
+                bg = bg.crop(((bg.width - BW) // 2, (bg.height - BH) // 2, (bg.width - BW) // 2 + BW, (bg.height - BH) // 2 + BH))
+                bg = bg.filter(ImageFilter.GaussianBlur(28))
+                bg = Image.blend(bg, Image.new("RGB", bg.size, (20, 6, 40)), 0.35)
+                s2 = BH * 0.86 / im.height
+                fg = im.resize((int(im.width * s2), int(im.height * s2)), Image.LANCZOS)
+                bg.paste(fg, ((BW - fg.width) // 2, (BH - fg.height) // 2))
+                im = bg
+            else:
+                s = max(BW / im.width, BH / im.height)
+                im = im.resize((int(im.width * s), int(im.height * s)), Image.LANCZOS)
             self.src = im
+        elif icon or label:
+            self.src = synth_art(BW, BH, icon, label)
         self.mask = rounded_mask(CW, CH, CR)
         P = self.PAD
         # moldura: brilho + borda degradê
@@ -386,7 +430,7 @@ def render(spec, timing, out, preview=False):
         sc["_title"] = title_layer(sc.get("title", ""), sc.get("key", ""), sc.get("tag", ""))
         if sc.get("type") == "cta":
             continue
-        sc["_card"] = Card(sc.get("image"))
+        sc["_card"] = Card(sc.get("image"), sc.get("art_icon"), sc.get("art_label"))
         sc["_icon"] = emoji_img(sc["icon"], 150) if sc.get("icon") else None
         sc["_stat"] = stat_badge(sc["stat"], sc.get("stat_sub", "")) if sc.get("stat") else None
         sc["_plaque"] = plaque(sc["plaque"] if sc.get("plaque") else (f"Nº {sc['n']}" if sc.get("n") else "")) if (sc.get("plaque") or sc.get("n")) else None
@@ -473,7 +517,7 @@ def render(spec, timing, out, preview=False):
                 pa = ease_back((lt - 0.25) / 0.4)
                 if lt > 0.25 and k_out < 0.5:
                     pw, ph = int(pl.width * max(0.01, pa)), int(pl.height * max(0.01, pa))
-                    fr.alpha_composite(pl.resize((max(1, pw), max(1, ph))), (W // 2 - pw // 2 + dx, CARD_Y + Card.PAD + CH - 10 + fy))
+                    fr.alpha_composite(pl.resize((max(1, pw), max(1, ph))), ((W // 2 - 230 if sc["_stat"] is not None else W // 2) - pw // 2 + dx, CARD_Y + Card.PAD + CH - 10 + fy))
             if sc["_icon"] is not None:
                 ia = ease_back((lt - 0.35) / 0.45)
                 if lt > 0.35 and k_out < 0.6:

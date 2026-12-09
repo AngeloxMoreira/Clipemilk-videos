@@ -12,7 +12,7 @@ sys.path.insert(0, HERE)
 import render as R
 
 CW_, CH_ = 1080, 1350
-ORD = r"^(e\s+)?(o\s+)?(primeiro|segundo|terceiro|quarto|quinto|sexto|s[eé]timo|oitavo|nono|d[eé]cimo|último|ultimo)\s*[:,]?\s*"
+ORD = r"^(e\s+)?(o\s+)?(n[uú]mero\s+(um|dois|tr[eê]s|quatro|cinco|seis|sete|oito|nove|dez)|primeiro|segundo|terceiro|quarto|quinto|sexto|s[eé]timo|oitavo|nono|d[eé]cimo|último|ultimo)\s*[:,]?\s*"
 
 def body_text(sc):
     if sc.get("texto"): return sc["texto"]
@@ -90,7 +90,7 @@ def main():
             tl = R.title_layer(sc.get("title", ""), sc.get("key", ""), sc.get("tag", ""))
             im.alpha_composite(tl, (0, 150))
             ty = 150 + tl.height
-            card = R.Card(img).render(0.3)
+            card = R.Card(img, sc.get("art_icon"), sc.get("art_label")).render(0.3)
             s = 0.86
             card = card.resize((int(card.width * s), int(card.height * s)), Image.LANCZOS)
             cy = max(ty - 40, 360)
@@ -98,7 +98,8 @@ def main():
             card_bottom = cy + card.height - int(R.Card.PAD * s)
             if sc.get("n"):
                 pl = R.plaque(f"Nº {sc['n']}")
-                im.alpha_composite(pl, ((CW_ - pl.width) // 2, card_bottom - 34))
+                px = (CW_ // 2 - 230 if sc.get("stat") else CW_ // 2) - pl.width // 2
+                im.alpha_composite(pl, (px, card_bottom - 34))
             if sc.get("stat"):
                 st = R.stat_badge(sc["stat"], sc.get("stat_sub", ""))
                 im.alpha_composite(st, (CW_ - 20 - st.width, card_bottom - 40 - st.height // 2))
