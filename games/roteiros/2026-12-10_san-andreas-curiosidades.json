@@ -1,0 +1,35 @@
+{
+ "id": "2026-12-10_san-andreas-curiosidades",
+ "formato": "lista",
+ "tema": "5 curiosidades de GTA San Andreas",
+ "seed": 3,
+ "scenes": [
+  {"title": "5 segredos de", "key": "San Andreas", "image": "../midia/gta-san-andreas/shot_02.jpg", "icon": "🎮",
+   "say": "Cinco coisas sobre GTA *San Andreas* que quase ninguém sabe."},
+  {"tag": "Curiosidade 1", "n": 1, "title": "O mais vendido do", "key": "PS2", "image": "../midia/gta-san-andreas/shot_01.jpg", "icon": "🏆", "stat": "17 MI", "stat_sub": "cópias só no PS2",
+   "say": "Primeiro: é o jogo mais vendido da história do *PlayStation 2*, com mais de dezessete milhões de cópias."},
+  {"tag": "Curiosidade 2", "n": 2, "title": "O vilão é o", "key": "Samuel L. Jackson", "image": "../midia/gta-san-andreas/shot_04.jpg", "icon": "🎙️",
+   "say": "Segundo: o policial Tenpenny, o vilão do jogo, tem a voz de ninguém menos que *Samuel L. Jackson*."},
+  {"tag": "Curiosidade 3", "n": 3, "title": "Três cidades", "key": "reais", "image": "../midia/gta-san-andreas/de_ponte.jpg", "icon": "🌉", "stat": "3", "stat_sub": "LA · SF · Las Vegas",
+   "say": "Terceiro: o mapa tem três cidades inspiradas em *Los Angeles*, *San Francisco* e *Las Vegas*."},
+  {"tag": "Curiosidade 4", "n": 4, "title": "A voz do CJ é de um", "key": "rapper", "image": "../midia/gta-san-andreas/shot_03.jpg", "icon": "🎤",
+   "say": "Quarto: o CJ é dublado pelo rapper *Young Maylay*."},
+  {"tag": "Curiosidade 5", "n": 5, "title": "O Pé Grande", "key": "nunca existiu", "image": "../midia/gta-san-andreas/shot_05.jpg", "icon": "🦶",
+   "say": "E o quinto: o famoso *Pé Grande* do Monte Chiliad nunca existiu. A própria Rockstar confirmou."},
+  {"type": "cta", "title": "Salva e manda", "key": "pro parça",
+   "say": "Salva e manda pro amigo que zerou *San Andreas*. Segue o *Clipe Milk*!"}
+ ],
+ "post": {
+  "titulo": "5 SEGREDOS DE GTA SAN ANDREAS 🎮 #GTASanAndreas",
+  "legenda": "Quantos desses você já sabia? 👀\n\n1️⃣ Jogo mais vendido da história do PS2 (17+ milhões de cópias)\n2️⃣ O vilão Tenpenny tem a voz de Samuel L. Jackson\n3️⃣ 3 cidades inspiradas em LA, San Francisco e Las Vegas\n4️⃣ CJ é dublado pelo rapper Young Maylay\n5️⃣ O Pé Grande do Monte Chiliad nunca existiu\n\nManda pro amigo que zerou San Andreas 🔥\nSegue o @clipemilk pra mais curiosidades de games!\n\n📸 Imagens: Rockstar Games (material oficial / Steam)",
+  "hashtags": ["#GTASanAndreas", "#GTA", "#SanAndreas", "#Games", "#CuriosidadesGames", "#Rockstar", "#PS2"],
+  "marcar": [],
+  "primeiro_comentario": "Qual foi a missão que você mais sofreu no San Andreas? 😅",
+  "fontes": [
+   "https://playstation.fandom.com/wiki/Grand_Theft_Auto:_San_Andreas",
+   "https://sportskeeda.com/gta/which-gta-san-andreas-character-samuel-l-jackson-play",
+   "https://rollingstone.com/culture/rs-gaming/grand-theft-auto-san-andreas-20-year-retrospective-1235143587",
+   "https://www.pcgames.de/GTA-6-Spiel-55239/Specials/Bigfoot-Aliens-Mythen-von-der-Community-erschaffen-1558369/"
+  ]
+ }
+}
