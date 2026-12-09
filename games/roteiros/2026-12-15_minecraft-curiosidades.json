@@ -18,7 +18,7 @@
       "key": "Ghast",
       "art_icon": "🐱",
       "art_label": "GHAST",
-      "say": "Número cinco: o choro do Ghast é a *gata do compositor*, gravada quando ela acordou assustada."
+      "say": "Em número cinco: o choro do Ghast é a *gata do compositor*, gravada quando ela acordou assustada."
     },
     {
       "tag": "4º lugar",
@@ -27,7 +27,7 @@
       "key": "nunca existiu",
       "art_icon": "👻",
       "art_label": "HEROBRINE",
-      "say": "Número quatro: o *Herobrine* nunca existiu. Era lenda da internet, e a Mojang até brinca que removeu ele."
+      "say": "Em número quatro: *Herobrine* nunca existiu. Era a lenda da internet, e a Mojang até brinca que removeu ele."
     },
     {
       "tag": "3º lugar",
@@ -38,7 +38,7 @@
       "art_label": "MICROSOFT",
       "stat": "US$ 2,5 BI",
       "stat_sub": "em 2014",
-      "say": "Número três: em 2014, a Microsoft comprou o Minecraft por *dois bilhões e meio de dólares*."
+      "say": "Em número três: em 2014, a Microsoft comprou o Minecraft por *dois bilhões e meio de dólares*."
     },
     {
       "tag": "2º lugar",
@@ -58,13 +58,13 @@
       "art_label": "MUNDO GIGANTE",
       "stat": "7X",
       "stat_sub": "a Terra",
-      "say": "E o número um: um mundo do Minecraft é *sete vezes maior* que a superfície da Terra!"
+      "say": "E em número um: o mundo do Minecraft é *sete vezes maior* que a superfície da Terra!"
     },
     {
       "type": "cta",
       "title": "Qual você",
       "key": "não sabia?",
-      "say": "Qual dessas você não sabia? Salva e manda pro amigo que joga Minecraft desde criança. Segue o *Clipe Milk*!"
+      "say": "E aí, qual dessas você não sabia? Salva e manda pro amigo que joga Minecraft desde criança. Segue o *Clipe Milk*!"
     }
   ],
   "post": {
