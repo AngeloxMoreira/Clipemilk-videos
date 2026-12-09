@@ -1,4 +1,16 @@
 data,id,tema,tipo,rede,horario,metricool_id,status
-2026-12-09,2026-12-10_san-andreas-curiosidades,5 curiosidades de GTA San Andreas,video+carrossel,-,-,-,teste: narração recebida, vídeo montado (aguardando aprovação)
-2026-12-11,2026-12-11_top5-mais-vendidos,Top 5 jogos mais vendidos,video+carrossel,ig/tt/yt,,,aguardando aprovacao
-2026-12-10,2026-12-10_gta6-game-awards,GTA VI no The Game Awards,video+carrossel,ig/tt/yt,,,aguardando aprovacao
+2026-12-10,2026-12-10_gta6-game-awards,GTA VI no The Game Awards,video,instagram,2026-12-10 14:00,461486594,agendado
+2026-12-10,2026-12-10_gta6-game-awards,GTA VI no The Game Awards,video,tiktok,2026-12-10 14:00,461487458,agendado
+2026-12-10,2026-12-10_gta6-game-awards,GTA VI no The Game Awards,video,youtube,2026-12-10 14:00,461487598,agendado
+2026-12-10,2026-12-10_gta6-game-awards,GTA VI no The Game Awards,carrossel,tiktok,2026-12-10 16:00,461487746,agendado
+2026-12-10,2026-12-10_gta6-game-awards,GTA VI no The Game Awards,carrossel,instagram,2026-12-10 18:00,461487812,agendado
+2026-12-12,2026-12-11_top5-mais-vendidos,Top 5 jogos mais vendidos,video,instagram,2026-12-12 10:00,461487896,agendado
+2026-12-12,2026-12-11_top5-mais-vendidos,Top 5 jogos mais vendidos,video,tiktok,2026-12-12 10:00,461488033,agendado
+2026-12-12,2026-12-11_top5-mais-vendidos,Top 5 jogos mais vendidos,video,youtube,2026-12-12 10:00,461488134,agendado
+2026-12-12,2026-12-11_top5-mais-vendidos,Top 5 jogos mais vendidos,carrossel,instagram,2026-12-12 18:00,461488404,agendado
+2026-12-12,2026-12-11_top5-mais-vendidos,Top 5 jogos mais vendidos,carrossel,tiktok,2026-12-12 18:00,461488583,agendado
+2026-12-13,2026-12-10_san-andreas-curiosidades,Curiosidades GTA San Andreas,video,instagram,2026-12-13 10:00,461488669,agendado
+2026-12-13,2026-12-10_san-andreas-curiosidades,Curiosidades GTA San Andreas,video,tiktok,2026-12-13 10:00,461488747,agendado
+2026-12-13,2026-12-10_san-andreas-curiosidades,Curiosidades GTA San Andreas,video,youtube,2026-12-13 10:00,461488823,agendado
+2026-12-13,2026-12-10_san-andreas-curiosidades,Curiosidades GTA San Andreas,carrossel,instagram,2026-12-13 18:00,461488959,agendado
+2026-12-13,2026-12-10_san-andreas-curiosidades,Curiosidades GTA San Andreas,carrossel,tiktok,2026-12-13 18:00,461489129,agendado
