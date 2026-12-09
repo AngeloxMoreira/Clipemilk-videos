@@ -36,7 +36,7 @@ Manual que a tarefa agendada segue. Cada execução começa do zero: clone este 
 - Facada, Cellbit e Samira Close entram a partir de 08/12 20h (RP e clipes públicos): a partir daí são a principal fonte nova.
 - **Levantamento de 06/12:** ninguém dos Fixos nem gabepeixe/Piuzinho/TcK10 fez live de GTA desde 04/12 (Paulinho: última 03/12; Coringa: Valorant/Just Chatting; Bistecone: sem live desde 29/11; gabepeixe no Japão; Piuzinho no DDTank; TcK10 no Valorant; Facada sem GTA). **Cellbit segue jogando GTA VI todo dia** (clipes públicos novos de 29/11 a 06/12, ~40 por semana): é a melhor fonte fresca a partir de 08/12 20h. Samira Close: só 1 clipe de GTA VI no mês. Coringa não tem nenhuma live de **GTA RP** na Kick: a vaga "Coringa RP" da programação não tem fonte.
 - A API de clipes da Kick (`kick.com/api/v2/channels/<canal>/clips`) responde 429 "Request blocked by security policy": não use (sem contornar).
-- Repositório renomeado no GitHub para `AngeloxMoreira/Clipemilk-videos` (a URL antiga redireciona; o raw.githubusercontent com o nome antigo respondeu 200 em 05/12).
+- Repositório renomeado no GitHub para `AngeloxMoreira/Clipemilk-videos` (a URL antiga redireciona; o raw.githubusercontent com o nome antigo respondeu 200 em 05/12). **Em 09/12 o raw com o nome antigo deu 404 para arquivos novos: use sempre `https://raw.githubusercontent.com/AngeloxMoreira/Clipemilk-videos/main/videos/<arquivo>`** (respondeu 200). O clone local pode ficar em HEAD solto: faça push com `git push origin HEAD:main`.
 
 ## Programação 07 a 10/12/2026 (aprovada pelo dono em 01/12; siga os criadores de cada vaga)
 Em cada dia cabe **1 corte sensual** (regra da liberação de 01/12): se a live de um criador do dia tiver um momento sensual forte, ele pode ocupar o V1. O tema é a sugestão. Se a live mais recente do mesmo criador tiver um momento melhor (nota viral maior), troque o tema e mantenha o criador e o horário.
@@ -50,6 +50,10 @@ Em cada dia cabe **1 corte sensual** (regra da liberação de 01/12): se a live 
 - **10/12 (qui):** V1 Bistecone (pós-final: segredo ou 100%) · V2 Davy Jones (momento da live mais recente) · V3 Coringa **RP**.
   - *Execução de 08/12 (2 por dia, rascunhos):* 10/12 V2 = **Paulinho** NPC que não largava (live de 07/12, nota 20; IG 12h · TT 18h · YT 10h): Davy Jones de 07/12 sem nada com nota 18. 11/12 V1 e V2 ficaram abertas (nenhuma outra live fresca de GTA com nota 18) e 08/12 YT 16h (V1) também.
   - *Execução de 07/12 (grade de 2 por dia, rascunhos):* 09/12 V2 = **Facada** patinete (clipe de 27/11, nota 20; IG 12h · TT 18h · YT 16h; no YouTube o monstro do Cellbit passou para 14h, para não ter Cellbit seguido na virada para 10/12). 10/12 V1 = **Cellbit** orca (clipe de 02/12, nota 20; IG 10h · TT 10h · YT 16h): Bistecone sem live nova. 08/12 V1 e 10/12 V2 continuam abertas (Davy Jones ao vivo em 07/12 só com colecionáveis; Piuzinho sem nada com nota 18; Cellbit/Facada/Samira só depois de 08/12 20h). 07/12 V2 não preenchida (TT 10h já tinha passado e não daria tempo da aprovação do dono).
+
+## Execução de 09/12/2026 (grade de 2 por dia, rascunhos)
+- **11/12 (sex):** V1 = **Samira Close** detonou o carro na fuga (clipe de 23/11, nota 22; IG 10h · TT 10h · YT 16h) · V2 = **Gaules** caminhonete decolou (clipe de 08/12, nota 19; IG 12h · TT 12h · YT 10h). Nenhum Fixo com material de nota 18 (Paulinho 08/12 calmo; os outros Fixos fora do GTA), por isso 2 Novos.
+- **12/12 (sáb):** V1 e V2 abertas. Reserva: Samira "asdqwdqdwq" (nota ~20), mas Samira em dias seguidos e no YouTube ela fecharia 11/12 16h e abriria 12/12 16h (seguidos) se o V2 das 10h ficar vazio. Prefira a live do Paulinho de 09/12 à noite ou RP da noite.
 
 ## Cortes sensuais mais vistos no mês (levantamento de 01/12, clipes públicos da Twitch)
 - Alanzoka "que isso mandy?" (65 mil views) → usado em 02/12. Alanzoka "MEU DEUS O BAGOS" (16 mil, nudez masculina) → usado censurado em 03/12.
@@ -145,6 +149,8 @@ Fonte dos @: perfis que os próprios criadores colocaram na Kick, conferidos em 
 - Bistecone (Kick DIA 06, 01a20dbe): `"cam": [0, 203, 420, 282]` (canto superior esquerdo, com chat por cima), `game_cx 1000`. Ver pipeline/exemplo_bistecone_kick_dia06.json.
 - Facada (clipes públicos da Twitch, 1080p): `"cam": [0, 412, 484, 272]` (lado esquerdo, meio da tela). Ele tem um cronômetro "tempo jogado" à direita (x 1550-1910, y 480-650): borre antes de renderizar e use `game_cx 1056`. Ver pipeline/exemplo_facada_clipe.json.
 - Cellbit (clipes de dezembro): a live dele tem **legenda automática** embaixo, no centro (y 955-1040, faixa roxa com "****" nos palavrões). Borre a faixa `crop=1200:125:360:955,boxblur=30:3` antes de renderizar e use `game_cx 1040` (com 1000 aparece uma tira da caixa de missão). Ver pipeline/exemplo_cellbit_orca.json.
+- Samira Close (clipes públicos da Twitch, 1080p): `"cam": [0, 60, 456, 278]` (canto superior esquerdo; corta o topo do fundo para a cam não ficar alta demais), `game_cx 1080` (com 1030 aparece uma tira da cam na borda). A live tem **legenda automática** embaixo, no centro (y 960-1050): borre com `crop=1000:90:460:960,boxblur=20:3`. Ver pipeline/exemplo_samira_clipe.json.
+- Gaules (clipes públicos da Twitch, 1080p): `"cam": [1505, 365, 375, 210]` (direita, meio da tela; corta em cima e embaixo para a cam não passar de ~600 px), `game_cx 900`. Marca d'água "gaules" no topo (pode ficar). As legendas do jogo ficam em y 842-1017: borre quando tiver palavrão ou quando brigarem com as nossas. Alguns clipes têm o logo do patrocinador **Flexform** em cima da cam: não use esses. Ver pipeline/exemplo_gaules_clipe.json.
 - Sempre confira um quadro antes. A facecam pode mudar de lugar.
 
 ## Levantamento de fontes (09/12/2026) — quem ainda joga GTA
@@ -313,6 +319,10 @@ Dados de 30/11 a 02/12: no TikTok o público assistiu só 25% a 42% de cada víd
 - (07/12) Davy Jones 01a25095 (07/12, ao vivo, primeiros 52 min): colecionáveis/caça, calmo.
 - (07/12) faster-whisper: com o PyAV novo (19.x) o `decode_audio` quebra (`metadata_errors`). Os scripts que recebem arquivo direto precisam decodificar com ffmpeg (como o words.py já faz).
 - (08/12) Levantamento: Paulinho voltou ao GTA VI em 07/12 19h47 (01a252b1, "A SAGA CONTINUA", 4h10): usado o NPC que não largava (1:10:30); 50 picos vistos, resto fraco (ver registro). Cam nesta live: `[18, 18, 492, 274]`, `game_cx 1200`. Davy Jones 01a25095 (07/12) processado até o fim: calmo. **Cellbit zerou o GTA 6 em 07/12** ("O fim chegou. A última live de GTA 6."): sai do trio até voltar ao GTA; clipes da última live são da missão final (spoiler) ou cutscenes. Coringa e gabepeixe no Japão (IRL), Alanzoka no Thief, TcK10 no Valorant, Piuzinho sem live de GTA, Bistecone sem live desde 29/11, Facada sem GTA nas lives recentes (Inter, Marvel), Samira sem clipe de GTA na semana.
+- (09/12) Paulinho Kick 01a257e9 (08/12, "O GRANDE GOLPE", 4 h) e 01a258ca (7 min): 32 picos vistos; nada com nota 18 (missões de história com diálogo do jogo, Paulinho calmo; strip club em 1:15 e piscina de biquíni em 2:29 só com borrão). Não reprocessar.
+- (09/12) Gaules: clipes públicos de 7 e 30 dias vistos; usado "BATIDA" (caminhonete decolou). O Gaules reage pouco e sem som: só momentos com ação muito visual rendem. Os VODs atuais são reprises.
+- (09/12) Samira Close: clipes de 30 dias vistos; usado "DETONOU O CARRO KKK". Reserva: "asdqwdqdwq" (roubo no ferro-velho + polícia, 44 s, tela "se fodeu" no fim: borrar).
+- (09/12) A API de livestreams da Kick com `/pt` não filtra idioma: confira o campo de idioma do canal antes de contar como brasileiro. De manhã (10h) não havia brasileiro com 2 mil+ em GTA VI.
 - Dica: o disco da sessão é pequeno. Apague `audio.mp4`, `a16k.wav` e `v160.mp4` de cada live assim que terminar a varredura.
 
 ## Plano do Metricool
