@@ -1,0 +1,93 @@
+{
+ "id": "2026-12-19_free-fire-curiosidades",
+ "formato": "contagem_regressiva",
+ "tema": "5 curiosidades do Free Fire",
+ "seed": 29,
+ "scenes": [
+  {
+   "title": "5 curiosidades do",
+   "key": "Free Fire",
+   "art_icon": "🔥",
+   "art_label": "FREE FIRE",
+   "say": "O *número um* dessa lista vai te deixar de queixo caído. Cinco curiosidades do *Free Fire*!"
+  },
+  {
+   "tag": "5º lugar",
+   "n": 5,
+   "title": "Feito pra",
+   "key": "celular fraco",
+   "art_icon": "📱",
+   "art_label": "10 MINUTOS",
+   "say": "Em número cinco: o Free Fire foi feito pra rodar até em *celular fraco*. São *cinquenta jogadores* e a partida dura uns dez minutos."
+  },
+  {
+   "tag": "4º lugar",
+   "n": 4,
+   "title": "Nasceu no",
+   "key": "Vietnã",
+   "art_icon": "🇻🇳",
+   "art_label": "111DOTS STUDIO",
+   "say": "Em número quatro: muita gente acha que é chinês, mas o Free Fire foi criado no *Vietnã*, pelo estúdio 111dots, em dois mil e dezessete.",
+   "stat": "2017",
+   "stat_sub": "lançamento"
+  },
+  {
+   "tag": "3º lugar",
+   "n": 3,
+   "title": "Tem até o",
+   "key": "Cristiano Ronaldo",
+   "art_icon": "⚽",
+   "art_label": "CHRONO",
+   "say": "Em número três: o personagem *Chrono* é o *Cristiano Ronaldo*. E o DJ Alok, brasileiro, também virou personagem."
+  },
+  {
+   "tag": "2º lugar",
+   "n": 2,
+   "title": "O Brasil é",
+   "key": "campeão mundial",
+   "art_icon": "🏆",
+   "art_label": "MUNDIAL 2019",
+   "say": "Em número dois: o primeiro Mundial foi no *Rio de Janeiro*, em dois mil e dezenove, e quem levou foi o *Corinthians*, com o Nobru eleito o melhor jogador.",
+   "pin": "Rio de Janeiro, 2019"
+  },
+  {
+   "tag": "1º lugar",
+   "n": 1,
+   "title": "O mais baixado",
+   "key": "do mundo",
+   "art_icon": "🌍",
+   "art_label": "Nº 1 EM 2019",
+   "say": "E em número um: em dois mil e dezenove, o Free Fire foi o *jogo de celular mais baixado do mundo*, na frente até do PUBG!"
+  },
+  {
+   "type": "cta",
+   "title": "Qual você",
+   "key": "não sabia?",
+   "say": "E aí, qual dessas você não sabia? Manda pro parça que joga Free Fire. Segue o *Clipe Milk*!"
+  }
+ ],
+ "post": {
+  "titulo": "5 CURIOSIDADES DO FREE FIRE QUE VOCÊ NÃO SABIA 🔥 #FreeFire",
+  "legenda": "O nº 1 é absurdo 🤯\n\n5️⃣ Feito pra rodar em celular fraco: 50 jogadores e partidas de uns 10 minutos\n4️⃣ Não é chinês: foi criado no Vietnã pelo estúdio 111dots e lançado pela Garena em 2017\n3️⃣ O personagem Chrono é o Cristiano Ronaldo, e o DJ Alok também virou personagem\n2️⃣ O 1º Mundial (FFWS 2019) foi no Rio de Janeiro, e o Corinthians foi campeão, com o Nobru eleito melhor jogador\n1️⃣ Em 2019, o Free Fire foi o jogo de celular mais baixado do mundo, na frente do PUBG Mobile (dados da App Annie)\n\nManda pro parça que joga Free Fire 👀\nSegue o @clipemilk pra mais curiosidades de games!",
+  "hashtags": [
+   "#FreeFire",
+   "#FreeFireBrasil",
+   "#Garena",
+   "#Nobru",
+   "#Games",
+   "#Gamer",
+   "#Mobile"
+  ],
+  "marcar": [],
+  "primeiro_comentario": "Qual seu personagem favorito no Free Fire? 🔥",
+  "horario_sugerido": "19/12 10h (vídeo) e 18h (carrossel)",
+  "fontes": [
+   "https://tecnoblog.net/318488/afinal-quem-criou-o-free-fire/",
+   "https://forbes.com.br/colunas/2019/11/corinthians-e-campeao-do-mundial-de-free-fire-e-ganha-200-mil/",
+   "https://www.oneesports.gg/free-fire/corinthians-win-the-free-fire-world-series-2019/",
+   "https://www.thejakartapost.com/life/2019/12/17/free-fire-pubg-mobile-subway-surfers-most-downloaded-mobile-games-of-2019-report.html",
+   "https://sportskeeda.com/esports/dj-alok-vs-cr7-s-chrono-who-better-free-fire-character"
+  ],
+  "observacoes": "Mundial 2019: Arena Carioca 1, Parque Olímpico da Barra, 16/11/2019. Se quiser marcar o Nobru, confirmar o @ oficial antes."
+ }
+}

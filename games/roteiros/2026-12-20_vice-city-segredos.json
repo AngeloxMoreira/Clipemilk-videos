@@ -1,0 +1,89 @@
+{
+ "id": "2026-12-20_vice-city-segredos",
+ "formato": "contagem_regressiva",
+ "tema": "5 segredos de GTA Vice City",
+ "seed": 31,
+ "scenes": [
+  {
+   "title": "5 segredos de",
+   "key": "Vice City",
+   "art_icon": "🌴",
+   "art_label": "VICE CITY",
+   "say": "O *número um* dessa lista pouca gente percebeu. Cinco segredos do *GTA Vice City*!"
+  },
+  {
+   "tag": "5º lugar",
+   "n": 5,
+   "title": "Miami nos",
+   "key": "anos 80",
+   "art_icon": "🌴",
+   "art_label": "1986",
+   "say": "Em número cinco: Vice City é a *Miami* de mil novecentos e oitenta e seis, inspirada no filme *Scarface* e na série Miami Vice.",
+   "pin": "Vice City, 1986"
+  },
+  {
+   "tag": "4º lugar",
+   "n": 4,
+   "title": "Tommy tem a voz do",
+   "key": "Ray Liotta",
+   "art_icon": "🎙️",
+   "art_label": "TOMMY VERCETTI",
+   "say": "Em número quatro: a voz do Tommy Vercetti é do *Ray Liotta*, o ator de *Os Bons Companheiros*."
+  },
+  {
+   "tag": "3º lugar",
+   "n": 3,
+   "title": "Lance Vance veio de",
+   "key": "Miami Vice",
+   "art_icon": "🕶️",
+   "art_label": "LANCE VANCE",
+   "say": "Em número três: o Lance Vance é dublado pelo *Philip Michael Thomas*, que fazia o detetive Tubbs em *Miami Vice*."
+  },
+  {
+   "tag": "2º lugar",
+   "n": 2,
+   "title": "O banheiro da",
+   "key": "motosserra",
+   "art_icon": "🪚",
+   "art_label": "SCARFACE",
+   "say": "Em número dois: tem um apartamento com o *banheiro cheio de sangue e uma motosserra*, igualzinho à cena mais famosa de Scarface."
+  },
+  {
+   "tag": "1º lugar",
+   "n": 1,
+   "title": "A música que",
+   "key": "sumiu",
+   "art_icon": "📻",
+   "art_label": "FLASH FM",
+   "say": "E em número um: *Billie Jean*, do Michael Jackson, tocava na rádio Flash FM. Mas a licença venceu e ela *sumiu* das versões novas do jogo!",
+   "pin": "Flash FM"
+  },
+  {
+   "type": "cta",
+   "title": "Você jogou",
+   "key": "no PS2?",
+   "say": "E aí, você jogou Vice City no PS2? Salva e manda pro parça das antigas. Segue o *Clipe Milk*!"
+  }
+ ],
+ "post": {
+  "titulo": "5 SEGREDOS DE GTA VICE CITY 🌴 #GTAViceCity",
+  "legenda": "O nº 1 pouca gente percebeu 👀\n\n5️⃣ Vice City é a Miami de 1986, inspirada em Scarface e Miami Vice\n4️⃣ A voz do Tommy Vercetti é do Ray Liotta (Os Bons Companheiros)\n3️⃣ Lance Vance é dublado por Philip Michael Thomas, o Tubbs de Miami Vice\n2️⃣ Um apartamento tem o banheiro com sangue e motosserra, homenagem à cena de Scarface\n1️⃣ Billie Jean, do Michael Jackson, tocava na Flash FM, mas sumiu das versões digitais e da Trilogy porque a licença venceu\n\nE no GTA 6 ainda tem um portal secreto pro Vice City de 2002 😉\nManda pro parça das antigas e segue o @clipemilk!",
+  "hashtags": [
+   "#GTAViceCity",
+   "#ViceCity",
+   "#GTA",
+   "#TommyVercetti",
+   "#Rockstar",
+   "#PS2",
+   "#Games"
+  ],
+  "marcar": [],
+  "primeiro_comentario": "Qual era sua rádio favorita no Vice City? 📻",
+  "horario_sugerido": "20/12 10h (vídeo) e 18h (carrossel)",
+  "fontes": [
+   "https://www.pushsquare.com/news/2021/11/gta-trilogys-ps5-ps4-soundtracks-missing-songs-from-ps2-originals",
+   "https://nintendowire.com/guides/grand-theft-auto-the-trilogy-the-definitive-edition/missing-songs"
+  ],
+  "observacoes": "Gancho com o vídeo de easter eggs do GTA 6 (14/12), portal pro Vice City de 2002."
+ }
+}

@@ -1,0 +1,93 @@
+{
+ "id": "2026-12-16_rdr2-segredos",
+ "formato": "contagem_regressiva",
+ "tema": "5 segredos de Red Dead Redemption 2",
+ "seed": 17,
+ "scenes": [
+  {
+   "title": "5 segredos de",
+   "key": "Red Dead 2",
+   "art_icon": "🤠",
+   "art_label": "RED DEAD 2",
+   "say": "O *número um* dessa lista vai te deixar de queixo caído. Cinco segredos do *Red Dead Redemption 2*!"
+  },
+  {
+   "tag": "5º lugar",
+   "n": 5,
+   "title": "Cavalo sente",
+   "key": "o frio",
+   "art_icon": "🐴",
+   "art_label": "CAVALOS",
+   "say": "Em número cinco: o realismo é tão absurdo que, no frio, até os *testículos do cavalo encolhem*. Sério!"
+  },
+  {
+   "tag": "4º lugar",
+   "n": 4,
+   "title": "O trem",
+   "key": "fantasma",
+   "art_icon": "🚂",
+   "art_label": "TREM FANTASMA",
+   "say": "Em número quatro: de madrugada, nos trilhos de Lemoyne, passa um *trem fantasma* cheio de luzes.",
+   "pin": "Lemoyne, 3h"
+  },
+  {
+   "tag": "3º lugar",
+   "n": 3,
+   "title": "Um vampiro em",
+   "key": "Saint Denis",
+   "art_icon": "🧛",
+   "art_label": "VAMPIRO",
+   "say": "Em número três: siga as pichações de sangue em Saint Denis e, à noite, você encontra um *vampiro* de verdade.",
+   "pin": "Saint Denis"
+  },
+  {
+   "tag": "2º lugar",
+   "n": 2,
+   "title": "O retrato",
+   "key": "se pinta sozinho",
+   "art_icon": "🖼️",
+   "art_label": "HOMEM ESTRANHO",
+   "say": "Em número dois: numa cabana escondida tem um quadro que *vai se pintando sozinho*. Com cem por cento, aparece o rosto do *Homem Estranho*."
+  },
+  {
+   "tag": "1º lugar",
+   "n": 1,
+   "title": "Um OVNI e",
+   "key": "uma seita",
+   "art_icon": "🛸",
+   "art_label": "OVNI",
+   "say": "E em número um: numa cabana perto do Monte Shann tem uma *seita morta*. Volta às duas da manhã e aparece um *disco voador*!",
+   "pin": "Monte Shann, 2h"
+  },
+  {
+   "type": "cta",
+   "title": "Qual você",
+   "key": "já viu?",
+   "say": "E aí, qual desses você já viu? Salva e manda pro parça que ama Red Dead. Segue o *Clipe Milk*!"
+  }
+ ],
+ "post": {
+  "titulo": "5 SEGREDOS DE RED DEAD REDEMPTION 2 🤠 #RDR2",
+  "legenda": "O nº 1 é bizarro 🛸\n\n5️⃣ No frio, até os testículos do cavalo encolhem (sim, a Rockstar fez isso)\n4️⃣ Trem fantasma: de madrugada (depois das 3h), nos trilhos perto da placa de Lemoyne\n3️⃣ Vampiro em Saint Denis: ache as 5 pichações de sangue e volte à noite no beco perto da Doyle's Tavern\n2️⃣ O quadro que se pinta sozinho numa cabana escondida: com 100% do jogo, revela o Homem Estranho\n1️⃣ Uma cabana perto do Monte Shann com uma seita morta: volte às 2h da manhã e um OVNI aparece\n\nAlguns são aleatórios: se não rolar, tenta outra noite 😉\nSalva e manda pro parça que ama Red Dead! Segue o @clipemilk 🎮",
+  "hashtags": [
+   "#RDR2",
+   "#RedDeadRedemption2",
+   "#ArthurMorgan",
+   "#EasterEgg",
+   "#Rockstar",
+   "#Games",
+   "#Gamer"
+  ],
+  "marcar": [],
+  "primeiro_comentario": "Qual segredo do RDR2 te deu mais medo? 👀",
+  "horario_sugerido": "16/12 10h (vídeo) e 18h (carrossel)",
+  "fontes": [
+   "https://www.pcgamer.com/red-dead-redemption-2-rdr2-secrets-easter-eggs-ufo-vampire/",
+   "https://www.looper.com/286726/the-truth-about-red-read-redemption-2s-ghost-train",
+   "https://www.gamesradar.com/red-dead-redemption-2-vampire",
+   "https://www.gamingbible.com/news/red-dead-redemption-2-strange-man-249531-20240821",
+   "https://twinfinite.net/guides/red-dead-redemption-2-ufo-guide/"
+  ],
+  "observacoes": "Trem fantasma: aleatório, depois das 3h. Vampiro: horário mais confiável 0h-1h. Local da cabana do Homem Estranho varia entre guias, por isso sem pin."
+ }
+}

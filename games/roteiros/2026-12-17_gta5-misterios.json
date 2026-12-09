@@ -1,0 +1,90 @@
+{
+ "id": "2026-12-17_gta5-misterios",
+ "formato": "contagem_regressiva",
+ "tema": "5 mistérios do GTA 5",
+ "seed": 19,
+ "scenes": [
+  {
+   "title": "5 mistérios do",
+   "key": "GTA 5",
+   "art_icon": "🛸",
+   "art_label": "GTA 5",
+   "say": "O *número um* dessa lista ninguém conseguiu explicar até hoje. Cinco mistérios do *GTA 5*!"
+  },
+  {
+   "tag": "5º lugar",
+   "n": 5,
+   "title": "O fantasma do",
+   "key": "Monte Gordo",
+   "art_icon": "👻",
+   "art_label": "FANTASMA",
+   "say": "Em número cinco: todo dia, entre onze da noite e meia-noite, aparece uma *mulher fantasma* no Monte Gordo.",
+   "pin": "Monte Gordo, 23h"
+  },
+  {
+   "tag": "4º lugar",
+   "n": 4,
+   "title": "Um assassinato",
+   "key": "escondido",
+   "art_icon": "✉️",
+   "art_label": "50 CARTAS",
+   "say": "Em número quatro: espalhados pelo mapa tem *cinquenta pedaços de carta*. Junta todos e você descobre um *assassinato* e quem é o culpado."
+  },
+  {
+   "tag": "3º lugar",
+   "n": 3,
+   "title": "A caça ao",
+   "key": "Pé Grande",
+   "art_icon": "🦍",
+   "art_label": "PÉ GRANDE",
+   "say": "Em número três: no San Andreas o Pé Grande nunca existiu. Mas no GTA 5, depois de cem por cento, o Franklin vai *caçar o Pé Grande*!"
+  },
+  {
+   "tag": "2º lugar",
+   "n": 2,
+   "title": "Disco voador",
+   "key": "no fundo do mar",
+   "art_icon": "🌊",
+   "art_label": "OVNI SUBMERSO",
+   "say": "Em número dois: com um submarino, dá pra achar um *disco voador afundado* no fundo do mar."
+  },
+  {
+   "tag": "1º lugar",
+   "n": 1,
+   "title": "O mural do",
+   "key": "Monte Chiliad",
+   "art_icon": "⛰️",
+   "art_label": "MONTE CHILIAD",
+   "say": "E em número um: no topo do Monte Chiliad tem um *mural* com OVNI, ovo e jetpack. Com cem por cento, às três da manhã e com tempestade, o *OVNI aparece*. E o resto, ninguém decifrou!",
+   "pin": "Monte Chiliad, 3h"
+  },
+  {
+   "type": "cta",
+   "title": "Qual você",
+   "key": "vai testar?",
+   "say": "E aí, qual você vai testar hoje? Salva e manda pro parça que joga GTA. Segue o *Clipe Milk*!"
+  }
+ ],
+ "post": {
+  "titulo": "5 MISTÉRIOS DO GTA 5 QUE POUCA GENTE CONHECE 🛸 #GTA5",
+  "legenda": "O nº 1 ninguém decifrou até hoje 🤯\n\n5️⃣ Fantasma no Monte Gordo, todo dia entre 23h e meia-noite\n4️⃣ 50 pedaços de carta espalhados pelo mapa revelam um assassinato e o culpado\n3️⃣ Depois de 100%, o Franklin caça o Pé Grande (que no San Andreas nunca existiu)\n2️⃣ Um disco voador afundado no fundo do mar, só achável de submarino\n1️⃣ O mural do Monte Chiliad (OVNI, ovo e jetpack): com 100%, às 3h e com chuva ou tempestade, o OVNI aparece no topo\n\nManda pro parça que ainda joga GTA 5 👀\nSegue o @clipemilk pra mais curiosidades de games!",
+  "hashtags": [
+   "#GTA5",
+   "#GTAV",
+   "#MonteChiliad",
+   "#EasterEgg",
+   "#Rockstar",
+   "#Games",
+   "#Gamer"
+  ],
+  "marcar": [],
+  "primeiro_comentario": "Você já subiu o Monte Chiliad de madrugada? 👀",
+  "horario_sugerido": "17/12 10h (vídeo) e 18h (carrossel)",
+  "fontes": [
+   "https://gameinformer.com/b/features/archive/2013/09/25/how-to-find-the-ghost-in-grand-theft-auto-v",
+   "https://gta.wiki/w/Mount_Chiliad_Mystery",
+   "https://pcgamer.com/help-us-solve-gta-5s-huge-hidden-conspiracy/2"
+  ],
+  "observacoes": "Gancho com o vídeo de San Andreas (13/12): o Pé Grande que nunca existiu."
+ }
+}

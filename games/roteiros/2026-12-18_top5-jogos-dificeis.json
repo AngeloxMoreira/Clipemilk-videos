@@ -1,0 +1,87 @@
+{
+ "id": "2026-12-18_top5-jogos-dificeis",
+ "formato": "contagem_regressiva",
+ "tema": "Top 5 jogos mais difíceis da história",
+ "seed": 23,
+ "scenes": [
+  {
+   "title": "Os 5 jogos mais",
+   "key": "difíceis",
+   "art_icon": "💀",
+   "art_label": "TOP 5",
+   "say": "O *número um* dessa lista fez muita gente desistir. Os cinco jogos *mais difíceis* da história!"
+  },
+  {
+   "tag": "5º lugar",
+   "n": 5,
+   "title": "O pesadelo do",
+   "key": "Cuphead",
+   "art_icon": "☕",
+   "art_label": "CUPHEAD",
+   "say": "Em número cinco: *Cuphead*. Parece desenho dos anos trinta, todo animado à mão, mas cada chefe é um pesadelo."
+  },
+  {
+   "tag": "4º lugar",
+   "n": 4,
+   "title": "Prepare-se pra",
+   "key": "morrer",
+   "art_icon": "🗡️",
+   "art_label": "DARK SOULS",
+   "say": "Em número quatro: *Dark Souls*. A versão de PC se chamava literalmente *Prepare to Die*: prepare-se pra morrer."
+  },
+  {
+   "tag": "3º lugar",
+   "n": 3,
+   "title": "A fase maldita do",
+   "key": "Battletoads",
+   "art_icon": "🐸",
+   "art_label": "BATTLETOADS",
+   "say": "Em número três: *Battletoads*, de mil novecentos e noventa e um. A fase da moto, o *Turbo Tunnel*, fez muita criança chorar."
+  },
+  {
+   "tag": "2º lugar",
+   "n": 2,
+   "title": "Sem modo fácil:",
+   "key": "Sekiro",
+   "art_icon": "⚔️",
+   "art_label": "SEKIRO",
+   "say": "Em número dois: *Sekiro*. Não tem como escolher modo fácil, e mesmo assim foi eleito *Jogo do Ano* em dois mil e dezenove."
+  },
+  {
+   "tag": "1º lugar",
+   "n": 1,
+   "title": "Zere duas vezes:",
+   "key": "Ghosts 'n Goblins",
+   "art_icon": "👹",
+   "art_label": "GHOSTS 'N GOBLINS",
+   "say": "E em número um: *Ghosts 'n Goblins*, de oitenta e cinco. Depois de zerar, o jogo te manda *zerar de novo*, mais difícil, pra ver o final verdadeiro!"
+  },
+  {
+   "type": "cta",
+   "title": "Qual você",
+   "key": "zerou?",
+   "say": "E aí, qual desses você já zerou? Comenta aí e manda pro parça que se acha bom. Segue o *Clipe Milk*!"
+  }
+ ],
+ "post": {
+  "titulo": "OS 5 JOGOS MAIS DIFÍCEIS DA HISTÓRIA 💀 #Games",
+  "legenda": "O nº 1 é pura maldade 😈\n\n5️⃣ Cuphead (2017): visual de desenho dos anos 30, animado à mão, e chefes impiedosos\n4️⃣ Dark Souls (2011): a versão de PC se chamava \"Prepare to Die Edition\"\n3️⃣ Battletoads (1991): a fase Turbo Tunnel virou lenda\n2️⃣ Sekiro (2019): sem modo fácil e ainda assim Jogo do Ano no The Game Awards\n1️⃣ Ghosts 'n Goblins (1985): depois de zerar, você precisa zerar de novo pra ver o final verdadeiro\n\nQual desses você já zerou? Manda pro parça que se acha bom 👀\nSegue o @clipemilk pra mais tops de games!",
+  "hashtags": [
+   "#Games",
+   "#Gamer",
+   "#DarkSouls",
+   "#Sekiro",
+   "#Cuphead",
+   "#Retro",
+   "#TopGames"
+  ],
+  "marcar": [],
+  "primeiro_comentario": "Qual jogo te fez quebrar o controle? 🎮💥",
+  "horario_sugerido": "18/12 10h (vídeo) e 18h (carrossel)",
+  "fontes": [
+   "https://kotaku.com/the-meanest-thing-capcom-ever-did-5302454",
+   "https://strategywiki.org/wiki/Ghosts_%27N_Goblins"
+  ],
+  "observacoes": "Ranking é opinião (gera debate nos comentários). Fatos: Sekiro GOTY TGA 2019; Dark Souls Prepare to Die Edition (PC, 2012); GnG exige 2 loops pro final verdadeiro."
+ }
+}
