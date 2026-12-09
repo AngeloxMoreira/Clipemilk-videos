@@ -109,7 +109,7 @@ python3 engine/carousel.py roteiros/<id>.json
 
 ## 6. Agendamento no Metricool (marca clipemilk, blogId `8456090`, fuso `America/Sao_Paulo`)
 - Antes de agendar: `getScheduledPosts` dos próximos dias. **Pelo menos 2 h entre posts na mesma rede**,
-  incluindo os cortes de GTA da outra rotina (veja "Convivência" abaixo).
+  (os cortes de GTA estão pausados; veja o fim do arquivo).
 - Horários: use `getBestTimeToPostByNetwork` (últimos 7 dias, por rede) e escolha o melhor horário livre.
   Temas quentes saem no mesmo dia, no próximo horário bom (no mínimo daqui a 30 min).
 - **Vídeo = 3 posts separados**, um por rede, todos com `autoPublish: true` e `draft: false`:
@@ -132,8 +132,10 @@ Meta do dono: **1 vídeo + 1 carrossel por dia**. Não existe execução automá
 então trabalhe adiantado: roteiros de 2 ou 3 dias prontos, prévias enviadas, e um aviso claro do que falta o dono gravar.
 Conteúdo quente tem prioridade sobre o atemporal agendado (se precisar, mova o atemporal para outro dia).
 
-## Convivência com os cortes de GTA (rotina antiga, `PIPELINE.md`)
-O @clipemilk também posta cortes de streamers de GTA com narração do dono, numa rotina própria. Não altere
-`pipeline/`, `videos/`, `previas/` nem `registro_clipes.csv`. Na grade, respeite os horários que já estão agendados.
-O dono decide se os cortes continuam junto com o conteúdo de games ou se são substituídos. Até ele decidir,
-os dois formatos convivem, com no mínimo 2 h entre posts na mesma rede.
+## Cortes de GTA (rotina antiga, `PIPELINE.md`): PAUSADOS
+**09/12/2026, decisão do dono:** os cortes de streamers estão pausados e o @clipemilk segue só com o conteúdo de games
+desta skill. Os posts de cortes que já estavam agendados no Metricool viraram rascunho (`draft: true`, nada foi apagado),
+e as tarefas agendadas "Clipe Milk: abastecer fila de cortes GTA VI", "Revisão diária Clipe Milk" e
+"Clipe Milk: levantamento de GTA RP à noite" foram desativadas (não apagadas). Não reative nada disso nem publique
+rascunhos de cortes sem o dono pedir. Não altere `pipeline/`, `videos/` da raiz, `previas/` da raiz nem `registro_clipes.csv`.
+Antes de agendar, ignore os rascunhos de cortes no `getScheduledPosts`: eles não ocupam horário.
