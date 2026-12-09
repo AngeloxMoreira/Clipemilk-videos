@@ -7,7 +7,7 @@
   {
    "title": "Os 5 mais vendidos da",
    "key": "história",
-   "image": "",
+   "image": "../midia/yt/mk8_02.jpg",
    "say": "O número um dessa lista vai te deixar de *queixo caído*. Os cinco jogos mais vendidos da história!",
    "art_icon": "🏆",
    "art_label": "TOP 5"
@@ -17,24 +17,26 @@
    "n": 5,
    "title": "Mario Kart",
    "key": "8",
-   "image": "",
+   "image": "../midia/yt/mk8_03.jpg",
    "stat": "~80 MI",
    "stat_sub": "cópias",
    "say": "Número cinco: *Mario Kart 8*, com quase oitenta milhões de cópias somando o Wii U e Switch.",
    "art_icon": "🏎️",
-   "art_label": "MARIO KART 8"
+   "art_label": "MARIO KART 8",
+   "pin": "Rainbow Road"
   },
   {
    "tag": "4º lugar",
    "n": 4,
    "title": "Wii",
    "key": "Sports",
-   "image": "",
+   "image": "../midia/yt/wiisports_03.jpg",
    "stat": "~83 MI",
    "stat_sub": "cópias",
    "say": "Número quatro: *Wii Sports*, com quase oitenta e três milhões. E quase todo mundo ganhou ele junto com o Wii.",
    "art_icon": "🎾",
-   "art_label": "WII SPORTS"
+   "art_label": "WII SPORTS",
+   "pin": "Boliche"
   },
   {
    "tag": "3º lugar",
@@ -63,7 +65,7 @@
    "n": 1,
    "title": "O rei é o",
    "key": "Minecraft",
-   "image": "",
+   "image": "../midia/yt/mcgame_02.jpg",
    "stat": "+350 MI",
    "stat_sub": "cópias",
    "say": "E o número um: *Minecraft*, com mais de trezentos e cinquenta milhões de cópias. É mais do que a população inteira dos *Estados Unidos*!",

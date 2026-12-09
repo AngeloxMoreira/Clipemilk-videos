@@ -91,7 +91,7 @@ def main():
             tl = R.title_layer(sc.get("title", ""), sc.get("key", ""), sc.get("tag", ""))
             im.alpha_composite(tl, (0, 150))
             ty = 150 + tl.height
-            card = R.Card(img, sc.get("art_icon"), sc.get("art_label")).render(0.3)
+            card = R.Card(img, sc.get("art_icon"), sc.get("art_label"), sc.get("pin")).render(0.3)
             s = 0.86
             card = card.resize((int(card.width * s), int(card.height * s)), Image.LANCZOS)
             cy = max(ty - 40, 360)

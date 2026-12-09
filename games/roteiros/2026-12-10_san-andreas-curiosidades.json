@@ -40,7 +40,8 @@
    "icon": "🌉",
    "stat": "3",
    "stat_sub": "LA · SF · Las Vegas",
-   "say": "Terceiro: o mapa tem três cidades inspiradas em *Los Angeles*, *San Francisco* e *Las Vegas*."
+   "say": "Terceiro: o mapa tem três cidades inspiradas em *Los Angeles*, *San Francisco* e *Las Vegas*.",
+   "pin": "San Fierro"
   },
   {
    "tag": "Curiosidade 4",
@@ -58,7 +59,8 @@
    "key": "nunca existiu",
    "image": "../midia/gta-san-andreas/shot_05.jpg",
    "icon": "🦶",
-   "say": "E o quinto: o famoso *Pé Grande* do Monte Chiliad nunca existiu. A própria Rockstar confirmou."
+   "say": "E o quinto: o famoso *Pé Grande* do Monte Chiliad nunca existiu. A própria Rockstar confirmou.",
+   "pin": "Mount Chiliad"
   },
   {
    "type": "cta",

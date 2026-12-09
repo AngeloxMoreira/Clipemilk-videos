@@ -156,11 +156,25 @@ def synth_art(w, h, icon, label):
         d.text(((w - tw) / 2, int(h * 0.11)), label, font=f, fill=WHITE, stroke_width=6, stroke_fill=(30, 4, 60))
     return im
 
+def pin_layer(text):
+    """Etiqueta de local por cima da imagem: 📍 + nome, numa pílula escura com borda rosa."""
+    f = font(F_TITLE, 40)
+    ic = emoji_img("📍", 44)
+    tw = int(f.getlength(text))
+    w, h = 24 + ic.width + 12 + tw + 28, 70
+    lay = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(lay)
+    d.rounded_rectangle((0, 0, w - 1, h - 1), h // 2, fill=(14, 4, 28, 215), outline=PINK + (255,), width=3)
+    lay.alpha_composite(ic, (22, (h - ic.height) // 2))
+    d.text((24 + ic.width + 12, h // 2), text, font=f, fill=WHITE, anchor="lm")
+    return lay
+
 class Card:
     """Cartão com a imagem do jogo, borda neon e brilho."""
     PAD = 70
-    def __init__(self, path, icon=None, label=None):
+    def __init__(self, path, icon=None, label=None, pin=None):
         self.src = None
+        self.pin = pin_layer(pin) if pin else None
         BW, BH = int(CW * 1.12), int(CH * 1.12)
         if path and os.path.exists(path):
             im = Image.open(path).convert("RGB")
@@ -217,6 +231,8 @@ class Card:
         c = crop.convert("RGBA"); c.alpha_composite(shade)
         c.putalpha(self.mask)
         out.alpha_composite(c, (P, P))
+        if self.pin is not None:
+            out.alpha_composite(self.pin, (P + 26, P + 24))
         return out
 
 def perspective(img, tilt):
@@ -430,7 +446,7 @@ def render(spec, timing, out, preview=False):
         sc["_title"] = title_layer(sc.get("title", ""), sc.get("key", ""), sc.get("tag", ""))
         if sc.get("type") == "cta":
             continue
-        sc["_card"] = Card(sc.get("image"), sc.get("art_icon"), sc.get("art_label"))
+        sc["_card"] = Card(sc.get("image"), sc.get("art_icon"), sc.get("art_label"), sc.get("pin"))
         sc["_icon"] = emoji_img(sc["icon"], 150) if sc.get("icon") else None
         sc["_stat"] = stat_badge(sc["stat"], sc.get("stat_sub", "")) if sc.get("stat") else None
         sc["_plaque"] = plaque(sc["plaque"] if sc.get("plaque") else (f"Nº {sc['n']}" if sc.get("n") else "")) if (sc.get("plaque") or sc.get("n")) else None

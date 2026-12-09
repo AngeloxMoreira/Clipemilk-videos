@@ -9,7 +9,8 @@
       "key": "GTA 6",
       "art_icon": "🥚",
       "art_label": "EASTER EGGS",
-      "say": "Você não vai acreditar no *número um* dessa lista. Cinco easter eggs escondidos no *GTA 6*!"
+      "say": "Você não vai acreditar no *número um* dessa lista. Cinco easter eggs escondidos no *GTA 6*!",
+      "image": "../midia/gta-6-oficial/Vice_City_01.jpg"
     },
     {
       "tag": "5º lugar",
@@ -18,7 +19,9 @@
       "key": "Arthur Morgan",
       "art_icon": "🤠",
       "art_label": "RED DEAD 2",
-      "say": "Em número cinco: numa venda de garagem, dá pra comprar o *chapéu do Arthur Morgan*, do Red Dead Redemption 2."
+      "say": "Em número cinco: numa venda de garagem, dá pra comprar o *chapéu do Arthur Morgan*, do Red Dead Redemption 2.",
+      "image": "../midia/rdr2/shot_04.jpg",
+      "pin": "Port Gellhorn"
     },
     {
       "tag": "4º lugar",
@@ -27,7 +30,9 @@
       "key": "voltou",
       "art_icon": "🦍",
       "art_label": "SKUNK APE",
-      "say": "Em número quatro: o *Pé Grande* voltou! Nos pântanos ele se chama Skunk Ape, e dessa vez existe mesmo."
+      "say": "Em número quatro: o *Pé Grande* voltou! Nos pântanos ele se chama Skunk Ape, e dessa vez existe mesmo.",
+      "image": "../midia/gta-6-oficial/Grassrivers_04.jpg",
+      "pin": "Pântanos de Leonida"
     },
     {
       "tag": "3º lugar",
@@ -36,9 +41,9 @@
       "key": "um OVNI",
       "art_icon": "🛸",
       "art_label": "KELLY COUNTY",
-      "stat": "2H",
-      "stat_sub": "da manhã",
-      "say": "Em número três: se você dirige sozinho de madrugada no interior, pode ser *abduzido por um disco voador*."
+      "say": "Em número três: se você dirige sozinho de madrugada no interior, pode ser *abduzido por um disco voador*.",
+      "image": "../midia/gta-6-oficial/Port_Gellhorn_01.jpg",
+      "pin": "Starlet Motel, 2h"
     },
     {
       "tag": "2º lugar",
@@ -47,7 +52,9 @@
       "key": "Vice City",
       "art_icon": "📻",
       "art_label": "TORRE DE RÁDIO",
-      "say": "Em número dois: um pôster numa torre de rádio tem escrito *Lose Track of Time*, código de trapaça do Vice City."
+      "say": "Em número dois: um pôster numa torre de rádio tem escrito *Lose Track of Time*, código de trapaça do Vice City.",
+      "image": "../midia/gta-6-oficial/Leonida_Keys_01.jpg",
+      "pin": "Key Lento"
     },
     {
       "tag": "1º lugar",
@@ -56,7 +63,9 @@
       "key": "Vice City de 2002",
       "art_icon": "🌀",
       "art_label": "MALIBU CLUB",
-      "say": "E em número um: essa pista abre um *portal secreto* pra boate do Vice City de 2002, com gráfico de PlayStation 2!"
+      "say": "E em número um: essa pista abre um *portal secreto* pra boate do Vice City de 2002, com gráfico de PlayStation 2!",
+      "image": "../midia/gta-vice-city-de/shot_02.jpg",
+      "pin": "Vice City, 2002"
     },
     {
       "type": "cta",
@@ -67,7 +76,7 @@
   ],
   "post": {
     "titulo": "5 EASTER EGGS ESCONDIDOS NO GTA 6 🥚 #GTA6",
-    "legenda": "O nº 1 é surreal 🤯\n\n5️⃣ Chapéu do Arthur Morgan (RDR2) numa venda de garagem em Port Gellhorn (capítulo 2, com a Lucia)\n4️⃣ O Pé Grande existe: o Skunk Ape, nos pântanos ao sul de Cottonmouth Lake\n3️⃣ Abdução por OVNI de madrugada (depois das 2h) perto do Starlet Motel, em Kelly County, dirigindo sozinho\n2️⃣ Pôster \"Lose Track of Time\" na torre de rádio de Key Lento, código do Vice City\n1️⃣ A pista leva às 12 subestações da LPL e abre, à noite, um portal pra Malibu Club do Vice City de 2002 (recompensa: camisa havaiana e moto do Tommy Vercetti)\n\nAlguns aparecem aleatoriamente: se não rolar, volta outra noite 😉\nSalva e manda pro parça que tá jogando! Segue o @clipemilk 🎮",
+    "legenda": "O nº 1 é surreal 🤯\n\n5️⃣ Chapéu do Arthur Morgan (RDR2) numa venda de garagem em Port Gellhorn (capítulo 2, com a Lucia)\n4️⃣ O Pé Grande existe: o Skunk Ape, nos pântanos ao sul de Cottonmouth Lake\n3️⃣ Abdução por OVNI de madrugada (depois das 2h) perto do Starlet Motel, em Kelly County, dirigindo sozinho\n2️⃣ Pôster \"Lose Track of Time\" na torre de rádio de Key Lento, código do Vice City\n1️⃣ A pista leva às 12 subestações da LPL e abre, à noite, um portal pra Malibu Club do Vice City de 2002 (recompensa: camisa havaiana e moto do Tommy Vercetti)\n\nAlguns aparecem aleatoriamente: se não rolar, volta outra noite 😉\nSalva e manda pro parça que tá jogando! Segue o @clipemilk 🎮\n\n📸 Imagens: Rockstar Games (material oficial de GTA VI, Red Dead Redemption 2 e GTA Vice City)",
     "hashtags": [
       "#GTA6",
       "#GTAVI",

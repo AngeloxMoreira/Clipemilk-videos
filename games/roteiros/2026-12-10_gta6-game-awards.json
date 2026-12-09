@@ -1,97 +1,106 @@
 {
-  "id": "2026-12-10_gta6-game-awards",
-  "formato": "contagem_regressiva",
-  "tema": "GTA 6 no The Game Awards 2026 (postar ANTES da premiação, 10/12 até ~20h)",
-  "seed": 11,
-  "scenes": [
-    {
-      "title": "GTA 6 no",
-      "key": "Game Awards",
-      "art_icon": "🏆",
-      "art_label": "THE GAME AWARDS",
-      "say": "O número um dessa lista vai te deixar de *queixo caído*. Cinco coisas sobre o *GTA 6* no The Game Awards 2026!"
-    },
-    {
-      "tag": "5º lugar",
-      "n": 5,
-      "title": "Quando",
-      "key": "assistir",
-      "art_icon": "📺",
-      "art_label": "QUINTA, 21H30",
-      "stat": "21H30",
-      "stat_sub": "de Brasília",
-      "say": "Número cinco: a premiação é nessa quinta-feira, às *nove e meia da noite*, de graça no YouTube e na Twitch."
-    },
-    {
-      "tag": "4º lugar",
-      "n": 4,
-      "title": "Recordista de",
-      "key": "indicações",
-      "art_icon": "🎖️",
-      "art_label": "GTA 6",
-      "stat": "8",
-      "stat_sub": "indicações",
-      "say": "Número quatro: o GTA 6 tem *oito indicações*. Nenhum outro jogo tem mais."
-    },
-    {
-      "tag": "3º lugar",
-      "n": 3,
-      "title": "Lucia concorre a",
-      "key": "melhor atuação",
-      "art_icon": "🎭",
-      "art_label": "MANNI L. PEREZ",
-      "say": "Número três: a atriz Manni L. Perez, que faz *Lucia*, concorre a melhor atuação."
-    },
-    {
-      "tag": "2º lugar",
-      "n": 2,
-      "title": "Rivais",
-      "key": "pesados",
-      "art_icon": "⚔️",
-      "art_label": "JOGO DO ANO",
-      "say": "Número dois: na disputa de Jogo do Ano, ele enfrenta *Resident Evil Requiem*, *007 First Light* e até um *Zelda* refeito."
-    },
-    {
-      "tag": "1º lugar",
-      "n": 1,
-      "title": "Saiu há",
-      "key": "3 semanas",
-      "art_icon": "🤯",
-      "art_label": "GTA 6",
-      "stat": "19/11",
-      "stat_sub": "lançamento",
-      "say": "E o número um: o GTA 6 saiu só *três semanas* atrás e já tá concorrendo a Jogo do Ano!"
-    },
-    {
-      "type": "cta",
-      "title": "Leva ou",
-      "key": "não leva?",
-      "say": "E aí, ele leva ou não leva? Salva e manda pro amigo que tá zerando o GTA 6. Segue o *Clipe Milk*!"
-    }
-  ],
-  "post": {
-    "titulo": "GTA 6 NO THE GAME AWARDS: 8 INDICAÇÕES 🏆 #GTA6",
-    "legenda": "Hoje é dia de The Game Awards e o GTA 6 chega como recordista 🔥\n\n5️⃣ Quinta, 21h30 (Brasília), grátis no YouTube e na Twitch\n4️⃣ 8 indicações, mais do que qualquer outro jogo\n3️⃣ Manni L. Perez (Lucia) concorre a Melhor Atuação\n2️⃣ Rivais em Jogo do Ano: Resident Evil Requiem, 007 First Light, Control Resonant, Phantom Blade Zero e Zelda: Ocarina of Time\n1️⃣ Lançado em 19/11 e já concorrendo a Jogo do Ano\n\nEle leva ou não leva? 👀\nManda pro amigo que tá zerando o GTA 6 e segue o @clipemilk!",
-    "hashtags": [
-      "#GTA6",
-      "#GTAVI",
-      "#TheGameAwards",
-      "#TGA2026",
-      "#Rockstar",
-      "#Games",
-      "#JogoDoAno"
-    ],
-    "marcar": [],
-    "primeiro_comentario": "Aposta aí: quem leva o Jogo do Ano? 🏆",
-    "horario_sugerido": "10/12 entre 12h e 18h (antes da cerimônia das 21h30)",
-    "fontes": [
-      "https://www.trueachievements.com/news/gta-6-leads-the-game-awards-2026-with-eight-nominations",
-      "https://www.g2a.com/news/gta-6-news/gta-6-tga-nominations/",
-      "https://variety.com/2026/awards/news/game-awards-nominations-2026-list-1236949480/",
-      "https://www.gamespot.com/articles/the-game-awards-2026-winners-nominees/",
-      "https://www.forbes.com/sites/brianmazique/2026/12/07/gta-6-is-up-for-game-of-the-year-at-the-game-awards-and-one-of-its-5-rivals-retells-a-story-nintendo-first-told-in-1998/",
-      "https://olhardigital.com.br/curiosidades/2026/12/07/como-assistir-ao-the-game-awards-de-graca-no-brasil-na-quinta-feira-10-de-dezembro-a-cerimonia-e-transmitida-ao-vivo-no-youtube-e-na-twitch/"
-    ],
-    "observacoes": "Horário: transmissão começa 21h30 (pré-show) e a cerimônia principal ~22h; uso 21h30. 'Nenhum outro jogo tem mais' vale mesmo se algum rival empatar em 8 (uma fonte isolada fala em empate). Lançamento do GTA 6: 19/11/2026 (Variety: 'ahead of Thursday release' em 17/11)."
+ "id": "2026-12-10_gta6-game-awards",
+ "formato": "contagem_regressiva",
+ "tema": "GTA 6 no The Game Awards 2026 (postar ANTES da premiação, 10/12 até ~20h)",
+ "seed": 11,
+ "scenes": [
+  {
+   "title": "GTA 6 no",
+   "key": "Game Awards",
+   "art_icon": "🏆",
+   "art_label": "THE GAME AWARDS",
+   "say": "O número um dessa lista vai te deixar de *queixo caído*. Cinco coisas sobre o *GTA 6* no The Game Awards 2026!",
+   "image": "../midia/gta-6-oficial/Lucia_Caminos_02.jpg"
+  },
+  {
+   "tag": "5º lugar",
+   "n": 5,
+   "title": "Quando",
+   "key": "assistir",
+   "art_icon": "📺",
+   "art_label": "QUINTA, 21H30",
+   "stat": "21H30",
+   "stat_sub": "de Brasília",
+   "say": "Número cinco: a premiação é nessa quinta-feira, às *nove e meia da noite*, de graça no YouTube e na Twitch.",
+   "image": "../midia/gta-6-oficial/Vice_City_08.jpg",
+   "pin": "Quinta, 21h30"
+  },
+  {
+   "tag": "4º lugar",
+   "n": 4,
+   "title": "Recordista de",
+   "key": "indicações",
+   "art_icon": "🎖️",
+   "art_label": "GTA 6",
+   "stat": "8",
+   "stat_sub": "indicações",
+   "say": "Número quatro: o GTA 6 tem *oito indicações*. Nenhum outro jogo tem mais.",
+   "image": "../midia/gta-6-oficial/Jason_Duval_04.jpg"
+  },
+  {
+   "tag": "3º lugar",
+   "n": 3,
+   "title": "Lucia concorre a",
+   "key": "melhor atuação",
+   "art_icon": "🎭",
+   "art_label": "MANNI L. PEREZ",
+   "say": "Número três: a atriz Manni L. Perez, que faz *Lucia*, concorre a melhor atuação.",
+   "image": "../midia/gta-6-oficial/Lucia_Caminos_01.jpg",
+   "pin": "Lucia Caminos"
+  },
+  {
+   "tag": "2º lugar",
+   "n": 2,
+   "title": "Rivais",
+   "key": "pesados",
+   "art_icon": "⚔️",
+   "art_label": "JOGO DO ANO",
+   "say": "Número dois: na disputa de Jogo do Ano, ele enfrenta *Resident Evil Requiem*, *007 First Light* e até um *Zelda* refeito.",
+   "image": "../midia/gta-6-oficial/Jason_Duval_05.jpg"
+  },
+  {
+   "tag": "1º lugar",
+   "n": 1,
+   "title": "Saiu há",
+   "key": "3 semanas",
+   "art_icon": "🤯",
+   "art_label": "GTA 6",
+   "stat": "19/11",
+   "stat_sub": "lançamento",
+   "say": "E o número um: o GTA 6 saiu só *três semanas* atrás e já tá concorrendo a Jogo do Ano!",
+   "image": "../midia/gta-6-oficial/Leonida_Keys_05.jpg",
+   "pin": "Leonida"
+  },
+  {
+   "type": "cta",
+   "title": "Leva ou",
+   "key": "não leva?",
+   "say": "E aí, ele leva ou não leva? Salva e manda pro amigo que tá zerando o GTA 6. Segue o *Clipe Milk*!"
   }
+ ],
+ "post": {
+  "titulo": "GTA 6 NO THE GAME AWARDS: 8 INDICAÇÕES 🏆 #GTA6",
+  "legenda": "Hoje é dia de The Game Awards e o GTA 6 chega como recordista 🔥\n\n5️⃣ Quinta, 21h30 (Brasília), grátis no YouTube e na Twitch\n4️⃣ 8 indicações, mais do que qualquer outro jogo\n3️⃣ Manni L. Perez (Lucia) concorre a Melhor Atuação\n2️⃣ Rivais em Jogo do Ano: Resident Evil Requiem, 007 First Light, Control Resonant, Phantom Blade Zero e Zelda: Ocarina of Time\n1️⃣ Lançado em 19/11 e já concorrendo a Jogo do Ano\n\nEle leva ou não leva? 👀\nManda pro amigo que tá zerando o GTA 6 e segue o @clipemilk!\n\n📸 Imagens: Rockstar Games (material oficial de GTA VI)",
+  "hashtags": [
+   "#GTA6",
+   "#GTAVI",
+   "#TheGameAwards",
+   "#TGA2026",
+   "#Rockstar",
+   "#Games",
+   "#JogoDoAno"
+  ],
+  "marcar": [],
+  "primeiro_comentario": "Aposta aí: quem leva o Jogo do Ano? 🏆",
+  "horario_sugerido": "10/12 entre 12h e 18h (antes da cerimônia das 21h30)",
+  "fontes": [
+   "https://www.trueachievements.com/news/gta-6-leads-the-game-awards-2026-with-eight-nominations",
+   "https://www.g2a.com/news/gta-6-news/gta-6-tga-nominations/",
+   "https://variety.com/2026/awards/news/game-awards-nominations-2026-list-1236949480/",
+   "https://www.gamespot.com/articles/the-game-awards-2026-winners-nominees/",
+   "https://www.forbes.com/sites/brianmazique/2026/12/07/gta-6-is-up-for-game-of-the-year-at-the-game-awards-and-one-of-its-5-rivals-retells-a-story-nintendo-first-told-in-1998/",
+   "https://olhardigital.com.br/curiosidades/2026/12/07/como-assistir-ao-the-game-awards-de-graca-no-brasil-na-quinta-feira-10-de-dezembro-a-cerimonia-e-transmitida-ao-vivo-no-youtube-e-na-twitch/"
+  ],
+  "observacoes": "Horário: transmissão começa 21h30 (pré-show) e a cerimônia principal ~22h; uso 21h30. 'Nenhum outro jogo tem mais' vale mesmo se algum rival empatar em 8 (uma fonte isolada fala em empate). Lançamento do GTA 6: 19/11/2026 (Variety: 'ahead of Thursday release' em 17/11)."
+ }
 }
