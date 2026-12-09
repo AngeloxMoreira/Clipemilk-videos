@@ -12,7 +12,7 @@ sys.path.insert(0, HERE)
 import render as R
 
 CW_, CH_ = 1080, 1350
-ORD = r"^(e\s+)?(o\s+)?(n[uú]mero\s+(um|dois|tr[eê]s|quatro|cinco|seis|sete|oito|nove|dez)|primeiro|segundo|terceiro|quarto|quinto|sexto|s[eé]timo|oitavo|nono|d[eé]cimo|último|ultimo)\s*[:,]?\s*"
+ORD = r"^(e\s+)?(em\s+)?(o\s+)?(n[uú]mero\s+(um|dois|tr[eê]s|quatro|cinco|seis|sete|oito|nove|dez)|primeiro|segundo|terceiro|quarto|quinto|sexto|s[eé]timo|oitavo|nono|d[eé]cimo|último|ultimo)\s*[:,]?\s*"
 
 def body_text(sc):
     if sc.get("texto"): return sc["texto"]

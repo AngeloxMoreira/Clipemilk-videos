@@ -9,7 +9,7 @@
       "key": "GTA 6",
       "art_icon": "🥚",
       "art_label": "EASTER EGGS",
-      "say": "O número um dessa lista vai te deixar de *queixo caído*. Cinco easter eggs escondidos no *GTA 6*!"
+      "say": "Você não vai acreditar no *número um* dessa lista. Cinco easter eggs escondidos no *GTA 6*!"
     },
     {
       "tag": "5º lugar",
@@ -18,7 +18,7 @@
       "key": "Arthur Morgan",
       "art_icon": "🤠",
       "art_label": "RED DEAD 2",
-      "say": "Número cinco: numa venda de garagem, dá pra comprar o *chapéu do Arthur Morgan*, do Red Dead 2."
+      "say": "Em número cinco: numa venda de garagem, dá pra comprar o *chapéu do Arthur Morgan*, do Red Dead Redemption 2."
     },
     {
       "tag": "4º lugar",
@@ -27,7 +27,7 @@
       "key": "voltou",
       "art_icon": "🦍",
       "art_label": "SKUNK APE",
-      "say": "Número quatro: o *Pé Grande* voltou! Nos pântanos ele se chama Skunk Ape, e dessa vez existe mesmo."
+      "say": "Em número quatro: o *Pé Grande* voltou! Nos pântanos ele se chama Skunk Ape, e dessa vez existe mesmo."
     },
     {
       "tag": "3º lugar",
@@ -38,7 +38,7 @@
       "art_label": "KELLY COUNTY",
       "stat": "2H",
       "stat_sub": "da manhã",
-      "say": "Número três: dirige sozinho de madrugada no interior e você pode ser *abduzido por um disco voador*."
+      "say": "Em número três: se você dirige sozinho de madrugada no interior, pode ser *abduzido por um disco voador*."
     },
     {
       "tag": "2º lugar",
@@ -47,7 +47,7 @@
       "key": "Vice City",
       "art_icon": "📻",
       "art_label": "TORRE DE RÁDIO",
-      "say": "Número dois: um pôster numa torre de rádio tem escrito *Lose Track of Time*, código de trapaça do Vice City."
+      "say": "Em número dois: um pôster numa torre de rádio tem escrito *Lose Track of Time*, código de trapaça do Vice City."
     },
     {
       "tag": "1º lugar",
@@ -56,13 +56,13 @@
       "key": "Vice City de 2002",
       "art_icon": "🌀",
       "art_label": "MALIBU CLUB",
-      "say": "E o número um: essa pista abre um *portal secreto* pra boate do Vice City de 2002, com gráfico de PS2!"
+      "say": "E em número um: essa pista abre um *portal secreto* pra boate do Vice City de 2002, com gráfico de PlayStation 2!"
     },
     {
       "type": "cta",
       "title": "Qual você",
       "key": "vai caçar?",
-      "say": "Qual você vai caçar primeiro? Salva e manda pro parça que tá jogando. Segue o *Clipe Milk*!"
+      "say": "E aí, qual você vai caçar primeiro no GTA 6? Salva e manda pro seu parça que tá jogando. Segue o *Clipe Milk*!"
     }
   ],
   "post": {
