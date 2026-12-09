@@ -17,7 +17,8 @@ ORD = r"^(e\s+)?(o\s+)?(n[uú]mero\s+(um|dois|tr[eê]s|quatro|cinco|seis|sete|oi
 def body_text(sc):
     if sc.get("texto"): return sc["texto"]
     t = sc.get("say", "").replace("*", "")
-    t = re.sub(ORD, "", t, flags=re.I).strip()
+    if sc.get("n") is not None:
+        t = re.sub(ORD, "", t, flags=re.I).strip()
     return t[:1].upper() + t[1:]
 
 def wrap(d, text, f, maxw):
