@@ -39,10 +39,15 @@ diga qual host foi bloqueado. Não tente contornar.
 ## 2. Roteiro
 Crie `games/roteiros/AAAA-MM-DD_<slug>.json` (formato do exemplo). Regras:
 - **30 a 60 s de fala:** de 75 a 130 palavras no total. Tom informal, português do Brasil, "você", frases curtas.
-- **Gancho** (cena 1, sem "tag"): a promessa do vídeo em até 12 palavras ("Cinco coisas sobre X que quase ninguém sabe.").
+- **Padrão: CONTAGEM REGRESSIVA (decisão do dono, 09/12).** Listas e rankings vão do 5º ao 1º, com o item mais forte
+  no 1º (e o 5º ainda interessante, para ninguém sair no começo). Ordem normal só para passo a passo ("como fazer X").
+- **Gancho** (cena 1, sem "tag"): começa prometendo o 1º, no jeito do dono: "O número um dessa lista vai te deixar de
+  queixo caído." + o tema ("Os cinco jogos mais vendidos da história!"). Varie a frase de vez em quando.
+- Nos itens, `"tag": "5º lugar"` (ou "Curiosidade 5"...), `"n": 5` e a fala começa com "Número cinco:", "Número quatro:"...
+  e "E o número um:".
 - **Itens** (3 a 5): `"tag": "Curiosidade 1"` (ou "Dica 1", "Top 1"...), `"n": 1`, `"title"` + `"key"`
   (a palavra-chave aparece em itálico dentro da caixa de seleção), `"image"`, `"icon"` (1 emoji),
-  `"stat"`/`"stat_sub"` quando houver um número forte. A fala começa com "Primeiro:", "Segundo:"... (ajuda o espectador e o alinhamento).
+  `"stat"`/`"stat_sub"` quando houver um número forte. (na contagem regressiva, a fala começa com "Número cinco:"...).
 - **Final** (`"type": "cta"`): NADA de "comenta PALAVRA". Varie entre "Salva pra não esquecer", "Manda pro amigo que…"
   e "Segue o Clipe Milk pra mais…". O título da cena final é a chamada ("Salva e manda" + key "pro parça").
 - Palavras entre `*asteriscos*` na fala ficam rosa na legenda. Use em 1 ou 2 palavras por cena, no máximo.
