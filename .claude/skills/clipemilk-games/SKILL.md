@@ -41,8 +41,10 @@ Crie `games/roteiros/AAAA-MM-DD_<slug>.json` (formato do exemplo). Regras:
 - **30 a 60 s de fala:** de 75 a 130 palavras no total. Tom informal, português do Brasil, "você", frases curtas.
 - **Padrão: CONTAGEM REGRESSIVA (decisão do dono, 09/12).** Listas e rankings vão do 5º ao 1º, com o item mais forte
   no 1º (e o 5º ainda interessante, para ninguém sair no começo). Ordem normal só para passo a passo ("como fazer X").
-- **Gancho** (cena 1, sem "tag"): começa prometendo o 1º, no jeito do dono: "O número um dessa lista vai te deixar de
-  queixo caído." + o tema ("Os cinco jogos mais vendidos da história!"). Varie a frase de vez em quando.
+- **Gancho** (cena 1, sem "tag"): desafia ou provoca o público e promete o último item da lista + o tema. NUNCA repita a
+  mesma abertura entre vídeos próximos (o dono pediu em 10/12: "queixo caído" ficou repetitivo). Varie a estrutura:
+  desafio ("Se você zerou um desses, você é diferenciado"), aposta ("Aposto que você não sabia…"), segredo ("A Rockstar
+  escondeu…"), tempo ("Saiu há 20 anos e ainda…"). Confira as aberturas dos últimos roteiros antes de escrever.
 - Nos itens, `"tag": "5º lugar"` (ou "Curiosidade 5"...), `"n": 5` e a fala começa com "Número cinco:", "Número quatro:"...
   e "E o número um:".
 - **Itens** (3 a 5): `"tag": "Curiosidade 1"` (ou "Dica 1", "Top 1"...), `"n": 1`, `"title"` + `"key"`
