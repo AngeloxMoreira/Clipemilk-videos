@@ -9,7 +9,8 @@
    "key": "difíceis",
    "art_icon": "💀",
    "art_label": "TOP 5",
-   "say": "Se você zerou pelo menos um desses cinco jogos, você é *diferenciado*. O último fez muita gente *desistir*!"
+   "say": "Se você zerou pelo menos um desses cinco jogos, você é *diferenciado*. O último fez muita gente *desistir*!",
+   "image": "../midia/yt/darksouls_04.jpg"
   },
   {
    "tag": "5º lugar",
@@ -18,7 +19,8 @@
    "key": "Cuphead",
    "art_icon": "☕",
    "art_label": "CUPHEAD",
-   "say": "Em número cinco: *Cuphead*. Parece desenho dos anos trinta, todo animado à mão, mas cada chefe é um pesadelo."
+   "say": "Em número cinco: *Cuphead*. Parece desenho dos anos trinta, todo animado à mão, mas cada chefe é um pesadelo.",
+   "image": "../midia/yt/cuphead_04.jpg"
   },
   {
    "tag": "4º lugar",
@@ -27,7 +29,8 @@
    "key": "morrer",
    "art_icon": "🗡️",
    "art_label": "DARK SOULS",
-   "say": "Em número quatro: *Dark Souls*. A versão de PC se chamava literalmente *Prepare to Die*: prepare-se pra morrer."
+   "say": "Em número quatro: *Dark Souls*. A versão de PC se chamava literalmente *Prepare to Die*, ou prepare-se pra morrer.",
+   "image": "../midia/yt/darksouls_01.jpg"
   },
   {
    "tag": "3º lugar",
@@ -36,7 +39,8 @@
    "key": "Battletoads",
    "art_icon": "🐸",
    "art_label": "BATTLETOADS",
-   "say": "Em número três: *Battletoads*, de mil novecentos e noventa e um. A fase da moto, o *Turbo Tunnel*, fez muita criança chorar."
+   "say": "Em número três: *Battletoads*, de mil novecentos e noventa e um. A fase da moto, o *Turbo Tunnel*, fez muita criança chorar.",
+   "image": "../midia/yt/battletoads_03.jpg"
   },
   {
    "tag": "2º lugar",
@@ -45,7 +49,8 @@
    "key": "Sekiro",
    "art_icon": "⚔️",
    "art_label": "SEKIRO",
-   "say": "Em número dois: *Sekiro*. Não tem como escolher modo fácil, e mesmo assim foi eleito *Jogo do Ano* em dois mil e dezenove."
+   "say": "Em número dois: *Sekiro*. Não tem como escolher modo fácil, e mesmo assim foi eleito o *Jogo do Ano* em dois mil e dezenove.",
+   "image": "../midia/yt/sekiro_01.jpg"
   },
   {
    "tag": "1º lugar",
@@ -54,18 +59,19 @@
    "key": "Ghosts 'n Goblins",
    "art_icon": "👹",
    "art_label": "GHOSTS 'N GOBLINS",
-   "say": "E em número um: *Ghosts 'n Goblins*, de oitenta e cinco. Depois de zerar, o jogo te manda *zerar de novo*, mais difícil, pra ver o final verdadeiro!"
+   "say": "E em número um: *Ghosts 'n Goblins*, de oitenta e cinco. Depois de zerar o jogo, te manda *zerar de novo*, mais difícil, pra ver o final verdadeiro!",
+   "image": "../midia/yt/gng_04.jpg"
   },
   {
    "type": "cta",
    "title": "Qual você",
    "key": "zerou?",
-   "say": "E aí, qual desses você já zerou? Comenta aí e manda pro parça que se acha bom. Segue o *Clipe Milk*!"
+   "say": "E aí, qual desses jogos você já zerou? Comenta aí e manda pro seu parça que se acha bom. Segue o *Clipe Milk*!"
   }
  ],
  "post": {
   "titulo": "OS 5 JOGOS MAIS DIFÍCEIS DA HISTÓRIA 💀 #Games",
-  "legenda": "O nº 1 é pura maldade 😈\n\n5️⃣ Cuphead (2017): visual de desenho dos anos 30, animado à mão, e chefes impiedosos\n4️⃣ Dark Souls (2011): a versão de PC se chamava \"Prepare to Die Edition\"\n3️⃣ Battletoads (1991): a fase Turbo Tunnel virou lenda\n2️⃣ Sekiro (2019): sem modo fácil e ainda assim Jogo do Ano no The Game Awards\n1️⃣ Ghosts 'n Goblins (1985): depois de zerar, você precisa zerar de novo pra ver o final verdadeiro\n\nQual desses você já zerou? Manda pro parça que se acha bom 👀\nSegue o @clipemilk pra mais tops de games!",
+  "legenda": "O nº 1 é pura maldade 😈\n\n5️⃣ Cuphead (2017): visual de desenho dos anos 30, animado à mão, e chefes impiedosos\n4️⃣ Dark Souls (2011): a versão de PC se chamava \"Prepare to Die Edition\"\n3️⃣ Battletoads (1991): a fase Turbo Tunnel virou lenda\n2️⃣ Sekiro (2019): sem modo fácil e ainda assim Jogo do Ano no The Game Awards\n1️⃣ Ghosts 'n Goblins (1985): depois de zerar, você precisa zerar de novo pra ver o final verdadeiro\n\nQual desses você já zerou? Manda pro parça que se acha bom 👀\nSegue o @clipemilk pra mais tops de games!\n\n📸 Imagens: Shirrako, Boss Fight Database, Ultronator, Fennec, NintendoComplete (YouTube)",
   "hashtags": [
    "#Games",
    "#Gamer",
