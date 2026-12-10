@@ -45,6 +45,12 @@ Crie `games/roteiros/AAAA-MM-DD_<slug>.json` (formato do exemplo). Regras:
   mesma abertura entre vídeos próximos (o dono pediu em 10/12: "queixo caído" ficou repetitivo). Varie a estrutura:
   desafio ("Se você zerou um desses, você é diferenciado"), aposta ("Aposto que você não sabia…"), segredo ("A Rockstar
   escondeu…"), tempo ("Saiu há 20 anos e ainda…"). Confira as aberturas dos últimos roteiros antes de escrever.
+- **Capa** (campo `"capa"` do roteiro; o dono pediu em 10/12): `engine/capa.py roteiro.json --out capas/<id>.jpg` gera a
+  capa 1080x1920 (tudo importante entre y=240 e 1680, recorte do grid 3:4). Gancho da capa = `linha` (branca, 2–5 palavras)
+  + `destaque` (faixa rosa, 1–3 palavras) que abre uma lacuna de curiosidade SEM entregar a resposta (ex.: "O JOGO MAIS
+  VENDIDO / NÃO É O GTA", "O CREEPER ERA / UM PORCO?!"). Nada de dado inventado. `image` = a imagem mais forte e legível
+  do item que o gancho cita; `sub` = "+4 segredos…". Varie os ganchos entre capas. Ao agendar o vídeo, use
+  `videoThumbnailUrl` = raw do GitHub de `games/capas/<id>.jpg` (no lugar de `videoCoverMilliseconds`).
 - Nos itens, `"tag": "5º lugar"` (ou "Curiosidade 5"...), `"n": 5` e a fala começa com "Número cinco:", "Número quatro:"...
   e "E o número um:".
 - **Itens** (3 a 5): `"tag": "Curiosidade 1"` (ou "Dica 1", "Top 1"...), `"n": 1`, `"title"` + `"key"`

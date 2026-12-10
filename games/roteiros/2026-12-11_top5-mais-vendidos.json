@@ -99,5 +99,12 @@
    "https://datapointnews.com/best-selling-video-games-of-all-time/"
   ],
   "observacoes": "Números arredondados ('mais de'/'quase') porque as fontes divergem; Tetris fora por somar versões. GTA V e RDR2 com imagens oficiais da Steam; Mario Kart 8, Wii Sports e Minecraft com arte própria (Wikipédia respondeu 429 nesta sessão)."
+ },
+ "capa": {
+  "topo": "TOP 5",
+  "linha": "O JOGO MAIS VENDIDO",
+  "destaque": "NÃO É O GTA",
+  "sub": "os 5 mais vendidos da história",
+  "image": "../midia/yt/mk8_02.jpg"
  }
 }
