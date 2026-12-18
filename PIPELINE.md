@@ -1,5 +1,7 @@
 # Clipe Milk: processo diário de cortes (GTA VI)
 
+> **18/12/2026: o canal virou Morerixz.** Leia primeiro o `MORERIXZ.md`, que vale acima deste manual (quantidades, aprovação, visual e cortes das lives do dono). Este manual continua valendo para os cortes de GTA de outros streamers.
+
 Manual que a tarefa agendada segue. Cada execução começa do zero: clone este repositório, siga os passos e faça push no fim.
 
 ## FORMATO HÍBRIDO (decisão do dono em 09/12/2026, 11:19; vale acima de TODAS as seções abaixo sobre formato, narração, aprovação e publicação)
