@@ -146,7 +146,7 @@ def main():
     src, spec, outdir = sys.argv[1], sys.argv[2], sys.argv[3]
     still = "--still" in sys.argv
     os.makedirs(outdir, exist_ok=True)
-    for c in json.load(open(spec)):
+    for c in json.load(open(spec, encoding="utf-8")):
         ov = os.path.join(outdir, f".{c['name']}_overlay.png")
         adir = make_anim(outdir)
         anim = ["-stream_loop", "-1", "-framerate", str(FPS), "-i", os.path.join(adir, "%04d.png")]
