@@ -40,6 +40,8 @@ Exemplo: `morerixz/exemplo/modelo_aprovado_2026-12-18.mp4`. Gerador: `morerixz/m
 - **Padrão para as lives do dono: câmera ampliada** (aprovado em 21/12). Cada corte leva `"cam": [x,y,w,h]`, o recorte da facecam na gravação, e fica: jogo 1080x608 no meio-alto e a câmera 1080x610 embaixo, entre faixas amarelas. Na cena de LoL do OBS: `"cam": [40, 830, 443, 250]`. Se a cena do OBS mudar, confira a prévia (`--still`) e ajuste o recorte. Sem `cam`, o layout é o original (para lives de outras pessoas).
 - Embaixo: foto do dono num círculo amarelo, "MORERIXZ", etiqueta animada que passa pelas 5 redes a cada 2 s (Instagram, TikTok, Twitch, Kick, YouTube, cada uma com a sua cor e o seu @, sem logotipos) e "● LIVE SEG · QUA · SEX · 20H" (`LIVE_SCHEDULE` no script; atualize quando a programação mudar).
 - Cores do banner: amarelo `#FFCE32`, rosa `#FF2D87`, ciano `#3EE8FF`, fundo `#0C0A17`, roxo `#330C53`.
+- **Legenda palavra por palavra em todo corte** (aprovada em 21/12): campo `words` no clips.json, com os tempos de cada palavra relativos ao corte. Transcreva os trechos com faster-whisper **large-v3** (o small erra nomes de campeões), com initial_prompt citando os campeões e termos do jogo, e revise nomes estranhos antes de renderizar. Grupos de até 3 palavras, a palavra falada em amarelo, sobre o peito na área da câmera.
+- **Título = frase que o dono realmente fala no corte** (aprovado em 21/12), em até 2 linhas, ex.: "NÃO É NEM BRONZE...\nÉ MADEIRA NO PAPELÃO". Nunca um título com uma fala que não aparece no corte.
 - Os cortes das lives do dono são conteúdo original dele: não precisam do formato híbrido com narração.
 
 ## Crédito de convidados
