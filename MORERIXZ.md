@@ -9,7 +9,7 @@ O canal que era o Clipe Milk virou **Morerixz**, com a identidade visual do dono
 
 ## Lives e material
 - Seg, qua e sex das 20h às 23h; às vezes domingo das 15h às 20h (domingo 20/12 sem live). Os horários podem mudar. Primeira live prevista: segunda 21/12.
-- O dono grava cada live e deixa o arquivo numa pasta do PC dele. O acesso é pelo app Claude para desktop ("Adicionar pasta"). **Caminho da pasta: PENDENTE.**
+- O dono grava cada live e deixa o arquivo numa pasta do PC dele. O acesso é pelo app Claude para desktop ("Adicionar pasta"). **Pasta: `C:\Users\Pichau\Videos\Lives Morerixz` no PC PICHAUP-IMLNH74** (conectada em 21/12; o PC não tem ffmpeg). Os cortes são feitos a partir da gravação da Twitch (twitch.tv/morerixz, já liberada na rede); o arquivo na pasta serve de sinal de que a live acabou e de reserva. OBS gravando em MKV.
 - Ele joga vários jogos (GTA, LoL, CS2, Minecraft e outros).
 
 ## O que sai por dia
