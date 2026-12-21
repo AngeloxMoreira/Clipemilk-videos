@@ -1,6 +1,6 @@
 """Cortes verticais no visual Morerixz.
 Uso: morerixz_clips.py <src.mp4> <clips.json> <outdir> [--still]
-clips.json: [{"name":..., "start":s, "end":s, "title":"LINHA 1\\nLINHA 2", "tag":"CORTES DA LIVE"}]
+clips.json: [{"name":..., "start":s, "end":s, "title":"LINHA 1\\nLINHA 2", "tag":"CORTES DA LIVE", "cam":[x,y,w,h] (opcional: câmera ampliada)}]
 --still: gera só um quadro de prévia (jpg) de cada clipe."""
 import json, os, subprocess, sys
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
@@ -89,6 +89,67 @@ def make_overlay(title, tag, path):
     img.save(path)
 
 
+# ---- layout com câmera ampliada ("cam": [x, y, w, h] na fonte 1920x1080) ----
+C_GAME_Y, C_GAME_H = 440, 608
+C_CAM_Y = 1070
+C_CAM_H = 610
+C_ANIM_X, C_ANIM_Y = 215, 1785
+
+
+def make_overlay_cam(title, tag, path):
+    img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    grad = Image.new("RGBA", (W, H))
+    gd = ImageDraw.Draw(grad)
+    top, bot = (51, 12, 83), INK
+    for y in range(H):
+        t = y / H
+        c = tuple(int(top[i] * (1 - t) + bot[i] * t) for i in range(3))
+        gd.line([(0, y), (W, y)], fill=c + (150,))
+    gd.rectangle([0, C_GAME_Y, W, C_GAME_Y + C_GAME_H], fill=(0, 0, 0, 0))
+    gd.rectangle([0, C_CAM_Y, W, C_CAM_Y + C_CAM_H], fill=(0, 0, 0, 0))
+    img = Image.alpha_composite(img, grad)
+    d = ImageDraw.Draw(img)
+    # programação da live no topo
+    fs = ImageFont.truetype(SUB_FONT, 30)
+    tw = d.textlength(LIVE_SCHEDULE, font=fs)
+    x0 = (W - tw - 34) / 2
+    d.ellipse([x0, 52 - 9, x0 + 18, 52 + 9], fill=(255, 40, 40))
+    d.text((x0 + 34, 52), LIVE_SCHEDULE, font=fs, fill=YELLOW, anchor="lm")
+    # painel do título
+    panel = [(85, 95), (1035, 95), (1000, 410), (50, 410)]
+    d.polygon(panel, fill=INK + (240,))
+    d.line(panel + [panel[0]], fill=YELLOW, width=9, joint="curve")
+    spaced(d, (W / 2, 125), tag, ImageFont.truetype(SUB_FONT, 32), YELLOW, 7)
+    lines = title.split("\n")
+    size = 82
+    while size > 40:
+        f = ImageFont.truetype(TITLE_FONT, size)
+        if max(d.textlength(l, font=f) for l in lines) <= 860:
+            break
+        size -= 2
+    f = ImageFont.truetype(TITLE_FONT, size)
+    lh = int(size * 1.12)
+    y0 = 180 + (215 - lh * len(lines)) // 2
+    for i, l in enumerate(lines):
+        shadow_text(d, (W / 2, y0 + i * lh), l, f, off=max(4, size // 14), anchor="ma")
+    # faixas amarelas do jogo e da câmera
+    for y in (C_GAME_Y - 8, C_GAME_Y + C_GAME_H, C_CAM_Y - 8, C_CAM_Y + C_CAM_H):
+        d.rectangle([0, y, W, y + 7], fill=YELLOW)
+    # rodapé: avatar + nome (a etiqueta das redes entra animada ao lado)
+    av = Image.open(f"{BRAND}/avatar.jpg").convert("RGB")
+    s = min(av.size)
+    av = av.crop(((av.width - s) // 2, int(av.height * 0.12), (av.width - s) // 2 + s, int(av.height * 0.12) + s))
+    av = av.resize((130, 130), Image.LANCZOS)
+    mask = Image.new("L", (520, 520), 0)
+    ImageDraw.Draw(mask).ellipse([0, 0, 519, 519], fill=255)
+    mask = mask.resize((130, 130), Image.LANCZOS)
+    ax, ay = 55, 1725
+    d.ellipse([ax - 7, ay - 7, ax + 137, ay + 137], fill=YELLOW)
+    img.paste(av, (ax, ay), mask)
+    shadow_text(d, (C_ANIM_X, 1712), "MORERIXZ", ImageFont.truetype(TITLE_FONT, 52), off=5)
+    img.save(path)
+
+
 NETWORKS = [  # (nome, cor da etiqueta, cor do texto, @)
     ("INSTAGRAM", (225, 48, 108), "white", "@morerixzz"),
     ("TIKTOK", (16, 16, 20), "white", "@clipemilk"),
@@ -146,18 +207,30 @@ def main():
     src, spec, outdir = sys.argv[1], sys.argv[2], sys.argv[3]
     still = "--still" in sys.argv
     os.makedirs(outdir, exist_ok=True)
-    for c in json.load(open(spec)):
+    for c in json.load(open(spec, encoding="utf-8")):
         ov = os.path.join(outdir, f".{c['name']}_overlay.png")
         adir = make_anim(outdir)
         anim = ["-stream_loop", "-1", "-framerate", str(FPS), "-i", os.path.join(adir, "%04d.png")]
-        make_overlay(c["title"], c.get("tag", "CORTES DA LIVE"), ov)
         dur = c["end"] - c["start"]
-        fc = (
-            f"[0:v]split[a][b];"
-            f"[a]scale=-2:{H},crop={W}:{H},boxblur=30:2,eq=brightness=-0.1[bg];"
-            f"[b]scale={W}:{VID_H}[fg];"
-            f"[bg][fg]overlay=0:{VID_Y}[base];[base][1:v]overlay=0:0:shortest=1[o1];[o1][2:v]overlay={ANIM_X}:{ANIM_Y}:shortest=1,format=yuv420p"
-        )
+        if c.get("cam"):
+            cx, cy, cw, ch = c["cam"]
+            make_overlay_cam(c["title"], c.get("tag", "CORTES DA LIVE"), ov)
+            fc = (
+                f"[0:v]split=3[a][b][k];"
+                f"[a]scale=-2:{H},crop={W}:{H},boxblur=30:2,eq=brightness=-0.1[bg];"
+                f"[b]scale={W}:{C_GAME_H}[fg];"
+                f"[k]crop={cw}:{ch}:{cx}:{cy},scale={W}:{C_CAM_H}:flags=lanczos[cam];"
+                f"[bg][fg]overlay=0:{C_GAME_Y}[b1];[b1][cam]overlay=0:{C_CAM_Y}[base];"
+                f"[base][1:v]overlay=0:0:shortest=1[o1];[o1][2:v]overlay={C_ANIM_X}:{C_ANIM_Y}:shortest=1,format=yuv420p"
+            )
+        else:
+            make_overlay(c["title"], c.get("tag", "CORTES DA LIVE"), ov)
+            fc = (
+                f"[0:v]split[a][b];"
+                f"[a]scale=-2:{H},crop={W}:{H},boxblur=30:2,eq=brightness=-0.1[bg];"
+                f"[b]scale={W}:{VID_H}[fg];"
+                f"[bg][fg]overlay=0:{VID_Y}[base];[base][1:v]overlay=0:0:shortest=1[o1];[o1][2:v]overlay={ANIM_X}:{ANIM_Y}:shortest=1,format=yuv420p"
+            )
         if still:
             t = c["start"] + dur * c.get("still_at", 0.4)
             subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(t), "-i", src, "-loop", "1", "-i", ov, *anim,
