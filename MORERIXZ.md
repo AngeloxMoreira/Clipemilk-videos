@@ -9,7 +9,8 @@ O canal que era o Clipe Milk virou **Morerixz**, com a identidade visual do dono
 
 ## Lives e material
 - Seg, qua e sex das 20h às 23h; às vezes domingo das 15h às 20h (domingo 20/12 sem live). Os horários podem mudar. Primeira live prevista: segunda 21/12.
-- O dono grava cada live e deixa o arquivo numa pasta do PC dele. O acesso é pelo app Claude para desktop ("Adicionar pasta"). **Pasta: `C:\Users\Pichau\Videos\Lives Morerixz` no PC PICHAUP-IMLNH74** (conectada em 21/12; o PC não tem ffmpeg). Os cortes são feitos a partir da gravação da Twitch (twitch.tv/morerixz, já liberada na rede); o arquivo na pasta serve de sinal de que a live acabou e de reserva. OBS gravando em MKV.
+- O dono grava cada live e deixa o arquivo numa pasta do PC dele. **Pasta: `C:\Users\Pichau\Videos\Lives Morerixz` no PC PICHAUP-IMLNH74**, conectada a sessões na nuvem pelo Remote Control. Os cortes saem **do arquivo original do OBS** (MP4 1080p60), não do VOD da Twitch (pedido do dono em 21/12, por qualidade).
+- Fluxo (testado em 21/12): no PC, extrair um áudio leve (ogg mono 16 kHz) e mandar pela branch `trabalho-live` do repositório; transcrever na nuvem e escolher os momentos; renderizar **no PC** com `PYTHONUTF8=1 python _ferramentas/morerixz/morerixz_clips.py <live.mp4> clips.json <saida>` (o PC tem ffmpeg, Python 3.8, pillow e numpy; `_ferramentas` é um clone esparso do repositório, use `git add --sparse`); depois mandar os mp4 pela `trabalho-live` para enviar ao dono. Sem `PYTHONUTF8=1` os acentos dos títulos quebram.
 - Ele joga vários jogos (GTA, LoL, CS2, Minecraft e outros).
 
 ## O que sai por dia
@@ -36,6 +37,7 @@ Exemplo: `morerixz/exemplo/modelo_aprovado_2026-12-18.mp4`. Gerador: `morerixz/m
 - Fundo: o próprio vídeo desfocado com um tom roxo por cima.
 - Topo: painel escuro inclinado com borda amarela (igual ao banner), "CORTES DA LIVE" em amarelo e o título em Bungee branco com sombra rosa (até 3 linhas).
 - Meio: vídeo inteiro 1080x608, entre duas faixas amarelas.
+- **Padrão para as lives do dono: câmera ampliada** (aprovado em 21/12). Cada corte leva `"cam": [x,y,w,h]`, o recorte da facecam na gravação, e fica: jogo 1080x608 no meio-alto e a câmera 1080x610 embaixo, entre faixas amarelas. Na cena de LoL do OBS: `"cam": [40, 830, 443, 250]`. Se a cena do OBS mudar, confira a prévia (`--still`) e ajuste o recorte. Sem `cam`, o layout é o original (para lives de outras pessoas).
 - Embaixo: foto do dono num círculo amarelo, "MORERIXZ", etiqueta animada que passa pelas 5 redes a cada 2 s (Instagram, TikTok, Twitch, Kick, YouTube, cada uma com a sua cor e o seu @, sem logotipos) e "● LIVE SEG · QUA · SEX · 20H" (`LIVE_SCHEDULE` no script; atualize quando a programação mudar).
 - Cores do banner: amarelo `#FFCE32`, rosa `#FF2D87`, ciano `#3EE8FF`, fundo `#0C0A17`, roxo `#330C53`.
 - Os cortes das lives do dono são conteúdo original dele: não precisam do formato híbrido com narração.
