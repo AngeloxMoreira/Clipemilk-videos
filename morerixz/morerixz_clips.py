@@ -1,6 +1,7 @@
 """Cortes verticais no visual Morerixz.
 Uso: morerixz_clips.py <src.mp4> <clips.json> <outdir> [--still]
-clips.json: [{"name":..., "start":s, "end":s, "title":"LINHA 1\\nLINHA 2", "tag":"CORTES DA LIVE", "cam":[x,y,w,h] (opcional: câmera ampliada)}]
+clips.json: [{"name":..., "start":s, "end":s, "title":"LINHA 1\\nLINHA 2", "tag":"CORTES DA LIVE", "cam":[x,y,w,h] (opcional: câmera ampliada),
+             "words":[[início,fim,"palavra"],...] (opcional: legenda palavra por palavra, tempos relativos ao corte)}]
 --still: gera só um quadro de prévia (jpg) de cada clipe."""
 import json, os, subprocess, sys
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
@@ -203,6 +204,57 @@ def make_anim(outdir):
     return adir
 
 
+def ass_time(t):
+    t = max(0.0, t)
+    return f"{int(t // 3600)}:{int(t % 3600 // 60):02d}:{t % 60:05.2f}"
+
+
+def make_captions(words, path, center_y):
+    """Legenda palavra por palavra (ASS): grupos de até 3 palavras, a palavra falada em amarelo e maior.
+    words: [[início, fim, "palavra"], ...] em segundos relativos ao começo do corte."""
+    meas = ImageFont.truetype(TITLE_FONT, 100)
+    clean = []
+    for s, e, w in words:
+        raw = w.strip()
+        w = raw.strip(",.;:…").replace("...", "").upper()
+        if w:
+            clean.append((s, e, w, raw[-1:] in ",.;:…!?"))
+    groups, cur = [], []
+    for s, e, w, pausa in clean:
+        if cur and (len(cur) == 3 or s - cur[-1][1] > 0.6 or cur[-1][3]
+                    or meas.getlength(" ".join(x[2] for x in cur + [(s, e, w)])) > 1250):
+            groups.append(cur)
+            cur = []
+        cur.append((s, e, w, pausa))
+    if cur:
+        groups.append(cur)
+    ev = []
+    for gi, g in enumerate(groups):
+        nxt = groups[gi + 1][0][0] if gi + 1 < len(groups) else 1e9
+        g_end = min(g[-1][1] + 0.35, nxt)
+        for wi, (s, e, w, _) in enumerate(g):
+            end = g[wi + 1][0] if wi + 1 < len(g) else g_end
+            txt = " ".join(
+                (r"{\c&H32CEFF&\fscx112\fscy112}" + x[2] + r"{\r}") if k == wi else x[2] for k, x in enumerate(g))
+            ev.append(f"Dialogue: 0,{ass_time(s)},{ass_time(end)},Cap,,0,0,0,,{txt}")
+    margin = H - center_y - 40  # center_y ~ meio da linha
+    hdr = (
+        "[Script Info]\nScriptType: v4.00+\nPlayResX: 1080\nPlayResY: 1920\nWrapStyle: 0\n\n"
+        "[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, "
+        "Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, "
+        "Alignment, MarginL, MarginR, MarginV, Encoding\n"
+        f"Style: Cap,Bungee,160,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,0,0,0,0,100,100,0,0,1,9,5,2,30,30,{margin},1\n\n"
+        "[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n")
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(hdr + "\n".join(ev) + "\n")
+
+
+def ff_path(p):
+    """Caminho seguro dentro de um filtro do ffmpeg (Windows incluso)."""
+    p = os.path.relpath(p).replace("\\", "/")
+    return "'" + p.replace(":", "\\:").replace("'", "\\'") + "'"
+
+
 def main():
     src, spec, outdir = sys.argv[1], sys.argv[2], sys.argv[3]
     still = "--still" in sys.argv
@@ -231,6 +283,12 @@ def main():
                 f"[b]scale={W}:{VID_H}[fg];"
                 f"[bg][fg]overlay=0:{VID_Y}[base];[base][1:v]overlay=0:0:shortest=1[o1];[o1][2:v]overlay={ANIM_X}:{ANIM_Y}:shortest=1,format=yuv420p"
             )
+        if c.get("words"):
+            ass = os.path.join(outdir, f".{c['name']}.ass")
+            ts = dur * c.get("still_at", 0.4) if still else 0
+            make_captions([[s - ts, e - ts, w] for s, e, w in c["words"]], ass,
+                          C_CAM_Y + C_CAM_H - 110 if c.get("cam") else VID_Y + VID_H - 90)
+            fc = fc.replace(",format=yuv420p", f",subtitles={ff_path(ass)}:fontsdir={ff_path(BRAND)},format=yuv420p")
         if still:
             t = c["start"] + dur * c.get("still_at", 0.4)
             subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(t), "-i", src, "-loop", "1", "-i", ov, *anim,
