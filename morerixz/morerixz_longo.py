@@ -236,7 +236,8 @@ def main():
         if p.get("end_card"):
             vf_end += f",fade=t=out:st={dur - 0.6:.2f}:d=0.6"
         fb, alab = filtro_bipe(bipes, dur)
-        fc += f"[{last}]{vf_end}[v];{fb}[{alab}]afade=t=in:st=0:d=0.12,afade=t=out:st={dur - 0.2:.2f}:d=0.2[aout]"
+        fc += f"[{last}]{vf_end}[v]"
+        fa = f";{fb}[{alab}]afade=t=in:st=0:d=0.12,afade=t=out:st={dur - 0.2:.2f}:d=0.2[aout]"  # só no vídeo
         if still:
             mid = next(((za + zb) / 2 for za, zb in zs), dur * 0.5)
             subprocess.run(["ffmpeg", "-v", "error", "-y", *inputs, "-filter_complex", fc, "-map", "[v]",
@@ -250,7 +251,7 @@ def main():
                 print(f"parcial: {novos} trechos renderizados nesta rodada; rode de novo para continuar")
                 return
             tmp = out[:-4] + ".tmp.mp4"  # só vira .pNN.mp4 quando termina inteiro
-            subprocess.run(["ffmpeg", "-v", "error", "-y", *inputs, "-filter_complex", fc, "-map", "[v]", "-map", "[aout]",
+            subprocess.run(["ffmpeg", "-v", "error", "-y", *inputs, "-filter_complex", fc + fa, "-map", "[v]", "-map", "[aout]",
                             "-c:v", "libx264", "-preset", "veryfast", "-crf", "18" if r.get("resolucao", 1080) == 1440 else "19",
                             "-r", str(FPS), "-g", str(FPS * 2), "-profile:v", "high", "-c:a", "aac", "-b:a", "192k",
                             "-ar", "48000", tmp], check=True)
