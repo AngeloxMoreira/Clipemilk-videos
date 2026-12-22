@@ -2,6 +2,8 @@
 Uso: morerixz_longo.py <live.mp4> <roteiro.json> <palavras.json> <saida> [--still] [--capa T1,T2,...]
 roteiro.json: {"title": "LINHA 1\\nLINHA 2",
                "resolucao": 1440,                       saída em 2560x1440 (o YouTube comprime melhor); padrão 1080
+               "kbps": 5600,                            taxa fixa em duas passadas, para caber num limite de tamanho
+                                                         (Metricool aceita até 500 MB no YouTube); sem ela, CRF
                "cam": [x,y,w,h],                       recorte da facecam na gravação (padrão: cena de LoL)
                "hook": {"start":s, "end":s} ou [{...}, ...], abertura (o melhor momento, antes de voltar pro começo)
                "zoom": [[s,e], ...],                    momentos de reação: a câmera cresce (tempo da live)
@@ -265,10 +267,22 @@ def main():
                 print(f"parcial: {novos} trechos renderizados nesta rodada; rode de novo para continuar")
                 return
             tmp = out[:-4] + ".tmp.mp4"  # só vira .pNN.mp4 quando termina inteiro
-            subprocess.run(["ffmpeg", "-v", "error", "-y", *inputs, "-filter_complex", fc + fa, "-map", "[v]", "-map", "[aout]",
-                            "-c:v", "libx264", "-preset", "veryfast", "-crf", "18" if r.get("resolucao", 1080) == 1440 else "19",
-                            "-r", str(FPS), "-g", str(FPS * 2), "-profile:v", "high", "-c:a", "aac", "-b:a", "192k",
-                            "-ar", "48000", tmp], check=True)
+            comum = ["-r", str(FPS), "-g", str(FPS * 2), "-profile:v", "high"]
+            if r.get("kbps"):  # duas passadas: a 1ª mede o vídeo, a 2ª distribui a taxa onde precisa
+                k = int(r["kbps"])
+                log = os.path.join(outdir, f".p{i:02d}_2pass")
+                taxa = ["-c:v", "libx264", "-preset", "medium", "-b:v", f"{k}k", "-maxrate", f"{int(k * 1.6)}k",
+                        "-bufsize", f"{k * 3}k", "-passlogfile", log]
+                subprocess.run(["ffmpeg", "-v", "error", "-y", *inputs, "-filter_complex", fc, "-map", "[v]", *taxa,
+                                *comum, "-pass", "1", "-an", "-f", "null", "-"], check=True)
+                subprocess.run(["ffmpeg", "-v", "error", "-y", *inputs, "-filter_complex", fc + fa, "-map", "[v]",
+                                "-map", "[aout]", *taxa, *comum, "-pass", "2", "-c:a", "aac", "-b:a", "160k",
+                                "-ar", "48000", tmp], check=True)
+            else:
+                subprocess.run(["ffmpeg", "-v", "error", "-y", *inputs, "-filter_complex", fc + fa, "-map", "[v]",
+                                "-map", "[aout]", "-c:v", "libx264", "-preset", "veryfast",
+                                "-crf", "18" if r.get("resolucao", 1080) == 1440 else "19", *comum,
+                                "-c:a", "aac", "-b:a", "192k", "-ar", "48000", tmp], check=True)
             os.replace(tmp, out)
             novos += 1
         lista.append(out)
@@ -284,9 +298,18 @@ def main():
     final = os.path.join(outdir, "video_longo.mp4")
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy",
                     "-movflags", "+faststart", final], check=True)
+    # YouTube: capítulos começam em 0:00 e cada um dura pelo menos 10 s; um capítulo curto entra no anterior
+    caps = [(round(t), c) for t, c in caps]
+    juntos = []
+    for k, (t, c) in enumerate(caps):
+        fim = caps[k + 1][0] if k + 1 < len(caps) else round(t_acc)
+        if juntos and fim - t < 10:
+            juntos[-1] = (juntos[-1][0], juntos[-1][1] + " e " + c[0].lower() + c[1:])
+        else:
+            juntos.append((t, c))
     with open(os.path.join(outdir, "capitulos.txt"), "w", encoding="utf-8") as f:
-        for t, c in caps:
-            f.write(f"{int(t // 60)}:{int(t % 60):02d} {c}\n")
+        for t, c in juntos:
+            f.write(f"{t // 60}:{t % 60:02d} {c}\n")
     print("final", final, f"{t_acc / 60:.1f} min")
 
 
