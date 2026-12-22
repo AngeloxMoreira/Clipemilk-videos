@@ -1,6 +1,7 @@
 """Vídeo longo (YouTube, horizontal) com os melhores momentos de uma partida da live.
 Uso: morerixz_longo.py <live.mp4> <roteiro.json> <palavras.json> <saida> [--still] [--capa T1,T2,...]
 roteiro.json: {"title": "LINHA 1\\nLINHA 2",
+               "resolucao": 1440,                       saída em 2560x1440 (o YouTube comprime melhor); padrão 1080
                "cam": [x,y,w,h],                       recorte da facecam na gravação (padrão: cena de LoL)
                "hook": {"start":s, "end":s},            abertura (o melhor momento, antes de voltar pro começo)
                "zoom": [[s,e], ...],                    momentos de reação: a câmera cresce (tempo da live)
@@ -223,6 +224,8 @@ def main():
             fc += f"[{last}]subtitles={ffp(ass)}:fontsdir={ffp(BRAND)}[v3];"
             last = "v3"
         vf_end = "format=yuv420p"
+        if r.get("resolucao", 1080) == 1440:  # edição em 1080p, ampliada só no fim (uma única compressão)
+            vf_end = "scale=2560:1440:flags=lanczos," + vf_end
         if i == 1:
             vf_end = "fade=t=in:st=0:d=0.25," + vf_end
         if p.get("end_card"):
@@ -238,7 +241,7 @@ def main():
             continue
         out = os.path.join(outdir, f".p{i:02d}.mp4")
         subprocess.run(["ffmpeg", "-v", "error", "-y", *inputs, "-filter_complex", fc, "-map", "[v]", "-map", "[aout]",
-                        "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-r", str(FPS), "-g", str(FPS * 2),
+                        "-c:v", "libx264", "-preset", "veryfast", "-crf", "18" if r.get("resolucao", 1080) == 1440 else "19", "-r", str(FPS), "-g", str(FPS * 2),
                         "-profile:v", "high", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", out], check=True)
         lista.append(out)
         if p.get("cap"):  # trecho sem "cap" continua o capítulo anterior
