@@ -1,0 +1,135 @@
+{
+ "title": "JOGUEI COM 4 BOTS...\nATÉ ELES LIGAREM O MONITOR",
+ "hook": {
+  "start": 1742.6,
+  "end": 1758.0
+ },
+ "zoom": [
+  [
+   341.0,
+   346.0
+  ],
+  [
+   489.0,
+   497.0
+  ],
+  [
+   592.0,
+   600.0
+  ],
+  [
+   609.5,
+   614.0
+  ],
+  [
+   760.0,
+   768.0
+  ],
+  [
+   823.0,
+   829.0
+  ],
+  [
+   911.0,
+   916.0
+  ],
+  [
+   1068.5,
+   1078.0
+  ],
+  [
+   1241.5,
+   1247.0
+  ],
+  [
+   1467.5,
+   1477.0
+  ],
+  [
+   1544.5,
+   1550.5
+  ],
+  [
+   1738.0,
+   1751.0
+  ]
+ ],
+ "segments": [
+  {
+   "start": 100.0,
+   "end": 118.0,
+   "cap": "Começo da partida",
+   "banner": "VOLTANDO PRO COMEÇO..."
+  },
+  {
+   "start": 276.4,
+   "end": 290.0,
+   "cap": "Comparando os times"
+  },
+  {
+   "start": 336.0,
+   "end": 344.0,
+   "cap": "Primeiro abate"
+  },
+  {
+   "start": 478.0,
+   "end": 516.0,
+   "cap": "Essa Katarina..."
+  },
+  {
+   "start": 556.0,
+   "end": 650.0,
+   "cap": "Madeira no papelão"
+  },
+  {
+   "start": 708.0,
+   "end": 776.0,
+   "cap": "Eu levo tudo"
+  },
+  {
+   "start": 790.0,
+   "end": 830.0,
+   "cap": "Jogando com 4 bots"
+  },
+  {
+   "start": 872.0,
+   "end": 921.0,
+   "cap": "Os 4 patetas"
+  },
+  {
+   "start": 1025.0,
+   "end": 1035.5,
+   "cap": "Ligaram o monitor?"
+  },
+  {
+   "start": 1038.5,
+   "end": 1079.0
+  },
+  {
+   "start": 1205.0,
+   "end": 1267.0,
+   "cap": "Agora é resolver o jogo"
+  },
+  {
+   "start": 1330.0,
+   "end": 1360.0,
+   "cap": "O dragão"
+  },
+  {
+   "start": 1455.0,
+   "end": 1492.0,
+   "cap": "Quase morri do coração"
+  },
+  {
+   "start": 1540.0,
+   "end": 1597.0,
+   "cap": "Aí é foda"
+  },
+  {
+   "start": 1700.0,
+   "end": 1768.0,
+   "cap": "Final da partida",
+   "end_card": true
+  }
+ ]
+}
