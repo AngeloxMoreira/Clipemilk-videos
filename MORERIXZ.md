@@ -50,6 +50,8 @@ Exemplo: `morerixz/exemplo/modelo_aprovado_2026-12-18.mp4`. Gerador: `morerixz/m
 - Gerador: `morerixz/morerixz_longo.py` (1080p60). Abertura com o melhor momento e o título, faixa "VOLTANDO PRO COMEÇO...", trechos em ordem com cortes secos, câmera 2x no canto nas reações (`zoom`), legenda palavra por palavra, tela final "SE INSCREVE!", `capitulos.txt` para a descrição e capa 1280x720 (`--capa T`).
 - Fluxo: escolher os trechos pela transcrição e pelos picos de som da live, transcrever os trechos com large-v3 (palavras em tempo da live), renderizar no PC a partir do arquivo original.
 
+- **Entrega do vídeo longo** (pedido de 22/12): só depois do aval do dono, salvar o vídeo final numa pasta do PC que ele vai criar (**caminho: PENDENTE**). O arquivo chegando nessa pasta aciona outro chat do dono, que confere o vídeo e cria o banner (capa) para o YouTube. Copie primeiro com um nome temporário (`.part`) e renomeie para `.mp4` só no fim, para o outro chat não pegar um arquivo pela metade.
+
 ## Crédito de convidados
 - Cortes de lives de outras pessoas em que o dono aparece levam o crédito do dono da live. Gordox: Instagram **@gordox** (com carouselTags); no TikTok e no YouTube, só o nome "Gordox" (perfil não confirmado). Tag do topo do vídeo: "LIVE COM O GORDOX".
 - Legenda: gancho de 1 linha + "🎥 Créditos: <@ ou nome> · live completa no canal do Gordox" + chamada da live do dono + hashtags (#leagueoflegends #lolbrasil #gordox #morerixz #humor).
