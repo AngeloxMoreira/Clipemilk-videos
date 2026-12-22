@@ -4,7 +4,7 @@ roteiro.json: {"title": "LINHA 1\\nLINHA 2",
                "cam": [x,y,w,h],                       recorte da facecam na gravação (padrão: cena de LoL)
                "hook": {"start":s, "end":s},            abertura (o melhor momento, antes de voltar pro começo)
                "zoom": [[s,e], ...],                    momentos de reação: a câmera cresce (tempo da live)
-               "segments": [{"start":s, "end":s, "cap":"nome do capítulo",
+               "segments": [{"start":s, "end":s, "cap":"nome do capítulo" (sem cap: continua o capítulo anterior),
                              "banner":"TEXTO" (opcional, faixa nos primeiros 3 s),
                              "end_card": true (opcional, tela final nos últimos 6 s)}]}
 palavras.json: [[início, fim, "palavra"], ...] em tempo da live (legenda palavra por palavra).
@@ -220,16 +220,17 @@ def main():
             subprocess.run(["ffmpeg", "-v", "error", "-y", *inputs, "-filter_complex", fc, "-map", "[v]",
                             "-ss", f"{mid:.2f}", "-frames:v", "1", "-q:v", "3",
                             os.path.join(outdir, f"previa_{i:02d}.jpg")], check=True)
-            print("still", i, p["cap"])
+            print("still", i, p.get("cap", "(continuação)"))
             continue
         out = os.path.join(outdir, f".p{i:02d}.mp4")
         subprocess.run(["ffmpeg", "-v", "error", "-y", *inputs, "-filter_complex", fc, "-map", "[v]", "-map", "[aout]",
                         "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-r", str(FPS), "-g", str(FPS * 2),
                         "-profile:v", "high", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", out], check=True)
         lista.append(out)
-        caps.append((t_acc, p["cap"]))
+        if p.get("cap"):  # trecho sem "cap" continua o capítulo anterior
+            caps.append((t_acc, p["cap"]))
         t_acc += dur
-        print("ok", i, p["cap"], flush=True)
+        print("ok", i, p.get("cap", "(continuação)"), flush=True)
     if still:
         return
     lst = os.path.join(outdir, ".lista.txt")
