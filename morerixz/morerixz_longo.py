@@ -235,6 +235,8 @@ def main():
         pw, bipes = censurar([[s - a, e - a, wd] for s, e, wd in words if a <= s < b - 0.2])
         if r.get("legenda") is not None:  # legenda só nas cenas de emoção; o PIIII vale para o trecho todo
             pw = [x for x in pw if any(la <= x[0] + a <= lb for la, lb in r["legenda"])]
+        if p.get("end_card"):  # a tela final não divide espaço com legenda
+            pw = [x for x in pw if x[0] < dur - 6.3]
         if pw:
             ass = os.path.join(outdir, f".p{i:02d}.ass")
             make_captions(pw, zs, ass)
