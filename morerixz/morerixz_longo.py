@@ -3,13 +3,15 @@ Uso: morerixz_longo.py <live.mp4> <roteiro.json> <palavras.json> <saida> [--stil
 roteiro.json: {"title": "LINHA 1\\nLINHA 2",
                "resolucao": 1440,                       saída em 2560x1440 (o YouTube comprime melhor); padrão 1080
                "cam": [x,y,w,h],                       recorte da facecam na gravação (padrão: cena de LoL)
-               "hook": {"start":s, "end":s},            abertura (o melhor momento, antes de voltar pro começo)
+               "hook": {"start":s, "end":s} ou [{...}, ...], abertura (o melhor momento, antes de voltar pro começo)
                "zoom": [[s,e], ...],                    momentos de reação: a câmera cresce (tempo da live)
                "legenda": [[s,e], ...],                 cenas de emoção (gritos, reações, frases fortes): só nelas
                                                          aparece a legenda; sem esta chave, legenda no vídeo todo
                "segments": [{"start":s, "end":s, "cap":"nome do capítulo" (sem cap: continua o capítulo anterior),
                              "banner":"TEXTO" (opcional, faixa nos primeiros 3 s),
-                             "end_card": true (opcional, tela final nos últimos 6 s)}]}
+                             "end_card": true (opcional, tela final nos últimos 6 s),
+                             "congelar": t (opcional, jogo parado no quadro t da live, ex. a tela de VITÓRIA
+                                         depois que o jogo fecha; áudio e câmera ampliada seguem ao vivo)}]}
 palavras.json: [[início, fim, "palavra"], ...] em tempo da live (legenda palavra por palavra;
                palavrões levam PIIII no áudio e aparecem como "P****" na legenda, ver censura.py).
 --still: só um quadro de prévia de cada trecho.  --capa: só as capas (1280x720) nos tempos dados.
@@ -184,7 +186,9 @@ def main():
             make_thumb(src, float(t), cam, r["title"], out)
             print("capa", out)
         return
-    pieces = [dict(r["hook"], cap="Abertura", hook=True)] + r["segments"]
+    hooks = r["hook"] if isinstance(r["hook"], list) else [r["hook"]]
+    hooks = [dict(h, hook=True, cap="Abertura") if k == 0 else dict(h, hook=True) for k, h in enumerate(hooks)]
+    pieces = hooks + r["segments"]
     end_png = os.path.join(outdir, ".end.png")
     end_card_png(end_png)
     lista, caps, t_acc = [], [], 0.0
@@ -194,7 +198,16 @@ def main():
         zs = [(max(za, a) - a, min(zb, b) - a) for za, zb in r.get("zoom", []) if za < b and zb > a]
         inputs = ["-ss", str(a), "-to", str(b), "-i", src]
         x, y, w, h = cam
-        fc = "[0:v]split[m][k];"
+        n_in = 1
+        if p.get("congelar") is not None:  # jogo parado nesse quadro (ex.: tela de VITÓRIA), áudio e câmera ao vivo
+            png = os.path.join(outdir, f".c{i:02d}.png")
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(p["congelar"]), "-i", src, "-frames:v", "1", png],
+                           check=True)
+            inputs += ["-loop", "1", "-framerate", str(FPS), "-t", f"{dur:.2f}", "-i", png]
+            fc = "[1:v]format=yuv420p,setsar=1[m];[0:v]null[k];"
+            n_in = 2
+        else:
+            fc = "[0:v]split[m][k];"
         fc += f"[k]crop={w}:{h}:{x}:{y},scale={ZW - 12}:{ZH - 12}:flags=lanczos,pad={ZW}:{ZH}:6:6:color=0xFFCE32[cz];"
         if zs:
             en = "+".join(f"between(t,{za:.2f},{zb:.2f})" for za, zb in zs)
@@ -202,7 +215,6 @@ def main():
         else:
             fc += "[cz]nullsink;[m]null[v0];"
         last = "v0"
-        n_in = 1
         ov = None
         if p.get("hook"):
             ov = os.path.join(outdir, f".p{i:02d}.png")
@@ -231,7 +243,7 @@ def main():
         vf_end = "format=yuv420p"
         if r.get("resolucao", 1080) == 1440:  # edição em 1080p, ampliada só no fim (uma única compressão)
             vf_end = "scale=2560:1440:flags=lanczos," + vf_end
-        if i == 1:
+        if i == len(hooks):  # entrada do primeiro trecho depois da abertura
             vf_end = "fade=t=in:st=0:d=0.25," + vf_end
         if p.get("end_card"):
             vf_end += f",fade=t=out:st={dur - 0.6:.2f}:d=0.6"
