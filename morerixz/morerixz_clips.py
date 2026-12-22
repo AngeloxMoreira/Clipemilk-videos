@@ -1,10 +1,12 @@
 """Cortes verticais no visual Morerixz.
 Uso: morerixz_clips.py <src.mp4> <clips.json> <outdir> [--still]
 clips.json: [{"name":..., "start":s, "end":s, "title":"LINHA 1\\nLINHA 2", "tag":"CORTES DA LIVE", "cam":[x,y,w,h] (opcional: câmera ampliada),
-             "words":[[início,fim,"palavra"],...] (opcional: legenda palavra por palavra, tempos relativos ao corte)}]
+             "words":[[início,fim,"palavra"],...] (opcional: legenda palavra por palavra, tempos relativos ao corte;
+             palavrões levam PIIII no áudio e aparecem como "P****" na legenda, ver censura.py)}]
 --still: gera só um quadro de prévia (jpg) de cada clipe."""
 import json, os, subprocess, sys
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
+from censura import censurar, filtro_bipe
 
 BRAND = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets")
 TITLE_FONT = f"{BRAND}/Bungee-Regular.ttf"
@@ -209,6 +211,13 @@ def ass_time(t):
     return f"{int(t // 3600)}:{int(t % 3600 // 60):02d}:{t % 60:05.2f}"
 
 
+def estilo_palavra(w, atual):
+    """Palavra falada em amarelo e maior; palavrão censurado ("P****") em rosa."""
+    if "*" in w:
+        return r"{\c&H872DFF&" + (r"\fscx112\fscy112}" if atual else "}") + w + r"{\r}"
+    return (r"{\c&H32CEFF&\fscx112\fscy112}" + w + r"{\r}") if atual else w
+
+
 def make_captions(words, path, center_y):
     """Legenda palavra por palavra (ASS): grupos de até 3 palavras, a palavra falada em amarelo e maior.
     words: [[início, fim, "palavra"], ...] em segundos relativos ao começo do corte."""
@@ -234,8 +243,7 @@ def make_captions(words, path, center_y):
         g_end = min(g[-1][1] + 0.35, nxt)
         for wi, (s, e, w, _) in enumerate(g):
             end = g[wi + 1][0] if wi + 1 < len(g) else g_end
-            txt = " ".join(
-                (r"{\c&H32CEFF&\fscx112\fscy112}" + x[2] + r"{\r}") if k == wi else x[2] for k, x in enumerate(g))
+            txt = " ".join(estilo_palavra(x[2], k == wi) for k, x in enumerate(g))
             ev.append(f"Dialogue: 0,{ass_time(s)},{ass_time(end)},Cap,,0,0,0,,{txt}")
     margin = H - center_y - 40  # center_y ~ meio da linha
     hdr = (
@@ -283,10 +291,11 @@ def main():
                 f"[b]scale={W}:{VID_H}[fg];"
                 f"[bg][fg]overlay=0:{VID_Y}[base];[base][1:v]overlay=0:0:shortest=1[o1];[o1][2:v]overlay={ANIM_X}:{ANIM_Y}:shortest=1,format=yuv420p"
             )
-        if c.get("words"):
+        words, bipes = censurar(c.get("words", []))
+        if words:
             ass = os.path.join(outdir, f".{c['name']}.ass")
             ts = dur * c.get("still_at", 0.4) if still else 0
-            make_captions([[s - ts, e - ts, w] for s, e, w in c["words"]], ass,
+            make_captions([[s - ts, e - ts, w] for s, e, w in words], ass,
                           C_CAM_Y + C_CAM_H - 110 if c.get("cam") else VID_Y + VID_H - 90)
             fc = fc.replace(",format=yuv420p", f",subtitles={ff_path(ass)}:fontsdir={ff_path(BRAND)},format=yuv420p")
         if still:
@@ -296,7 +305,8 @@ def main():
                             os.path.join(outdir, c["name"] + "_previa.jpg")], check=True)
             print("still", c["name"])
             continue
-        fc += f",fade=t=in:st=0:d=0.3[v];[0:a]afade=t=in:st=0:d=0.2,afade=t=out:st={dur-0.4:.2f}:d=0.4[aout]"
+        fb, alab = filtro_bipe(bipes, dur)
+        fc += f",fade=t=in:st=0:d=0.3[v];{fb}[{alab}]afade=t=in:st=0:d=0.2,afade=t=out:st={dur-0.4:.2f}:d=0.4[aout]"
         fc = fc.replace(",format=yuv420p,fade", ",format=yuv420p,fade")
         out = os.path.join(outdir, c["name"] + ".mp4")
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(c["start"]), "-to", str(c["end"]), "-i", src,

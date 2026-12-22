@@ -41,8 +41,14 @@ Exemplo: `morerixz/exemplo/modelo_aprovado_2026-12-18.mp4`. Gerador: `morerixz/m
 - Embaixo: foto do dono num círculo amarelo, "MORERIXZ", etiqueta animada que passa pelas 5 redes a cada 2 s (Instagram, TikTok, Twitch, Kick, YouTube, cada uma com a sua cor e o seu @, sem logotipos) e "● LIVE SEG · QUA · SEX · 20H" (`LIVE_SCHEDULE` no script; atualize quando a programação mudar).
 - Cores do banner: amarelo `#FFCE32`, rosa `#FF2D87`, ciano `#3EE8FF`, fundo `#0C0A17`, roxo `#330C53`.
 - **Legenda palavra por palavra em todo corte** (aprovada em 21/12): campo `words` no clips.json, com os tempos de cada palavra relativos ao corte. Transcreva os trechos com faster-whisper **large-v3** (o small erra nomes de campeões), com initial_prompt citando os campeões e termos do jogo, e revise nomes estranhos antes de renderizar. Grupos de até 3 palavras, a palavra falada em amarelo, sobre o peito na área da câmera.
+- **Palavrões com PIIII** (pedido do dono em 22/12): xingamentos, ofensas e termos que as plataformas punem ficam no vídeo, mas com um PIIII de 1 kHz no lugar da fala, e aparecem mascarados em rosa na legenda ("P****"). É automático pela lista de `morerixz/censura.py`, usado pelos dois geradores; amplie a lista quando aparecer um termo novo. Não use palavrão no título, na capa nem no nome do capítulo.
 - **Título = frase que o dono realmente fala no corte** (aprovado em 21/12), em até 2 linhas, ex.: "NÃO É NEM BRONZE...\nÉ MADEIRA NO PAPELÃO". Nunca um título com uma fala que não aparece no corte.
 - Os cortes das lives do dono são conteúdo original dele: não precisam do formato híbrido com narração.
+
+## Vídeo longo no YouTube (teste de 22/12)
+- Ideia do dono: cada partida boa (principalmente de LoL) vira um vídeo horizontal de uns 10 a 12 min com os melhores momentos. Nem toda partida: só as que têm história. Sugestão: 1 a 2 por semana.
+- Gerador: `morerixz/morerixz_longo.py` (1080p60). Abertura com o melhor momento e o título, faixa "VOLTANDO PRO COMEÇO...", trechos em ordem com cortes secos, câmera 2x no canto nas reações (`zoom`), legenda palavra por palavra, tela final "SE INSCREVE!", `capitulos.txt` para a descrição e capa 1280x720 (`--capa T`).
+- Fluxo: escolher os trechos pela transcrição e pelos picos de som da live, transcrever os trechos com large-v3 (palavras em tempo da live), renderizar no PC a partir do arquivo original.
 
 ## Crédito de convidados
 - Cortes de lives de outras pessoas em que o dono aparece levam o crédito do dono da live. Gordox: Instagram **@gordox** (com carouselTags); no TikTok e no YouTube, só o nome "Gordox" (perfil não confirmado). Tag do topo do vídeo: "LIVE COM O GORDOX".

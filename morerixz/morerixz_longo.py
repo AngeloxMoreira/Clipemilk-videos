@@ -7,11 +7,13 @@ roteiro.json: {"title": "LINHA 1\\nLINHA 2",
                "segments": [{"start":s, "end":s, "cap":"nome do capítulo" (sem cap: continua o capítulo anterior),
                              "banner":"TEXTO" (opcional, faixa nos primeiros 3 s),
                              "end_card": true (opcional, tela final nos últimos 6 s)}]}
-palavras.json: [[início, fim, "palavra"], ...] em tempo da live (legenda palavra por palavra).
+palavras.json: [[início, fim, "palavra"], ...] em tempo da live (legenda palavra por palavra;
+               palavrões levam PIIII no áudio e aparecem como "P****" na legenda, ver censura.py).
 --still: só um quadro de prévia de cada trecho.  --capa: só as capas (1280x720) nos tempos dados.
 Saída: video_longo.mp4 e capitulos.txt (para a descrição do YouTube)."""
 import json, os, subprocess, sys
 from PIL import Image, ImageDraw, ImageFont
+from censura import censurar, filtro_bipe
 
 BRAND = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets")
 TITLE_FONT = f"{BRAND}/Bungee-Regular.ttf"
@@ -80,6 +82,13 @@ def ass_time(t):
     return f"{int(t // 3600)}:{int(t % 3600 // 60):02d}:{t % 60:05.2f}"
 
 
+def estilo_palavra(w, atual):
+    """Palavra falada em amarelo e maior; palavrão censurado ("P****") em rosa."""
+    if "*" in w:
+        return r"{\c&H872DFF&" + (r"\fscx112\fscy112}" if atual else "}") + w + r"{\r}"
+    return (r"{\c&H32CEFF&\fscx112\fscy112}" + w + r"{\r}") if atual else w
+
+
 def make_captions(words, zooms, path):
     """words/zooms em tempo do trecho. Grupos de até 3 palavras, palavra falada em amarelo.
     Com a câmera ampliada na esquerda, a legenda vai para a direita."""
@@ -107,8 +116,7 @@ def make_captions(words, zooms, path):
         pos = r"{\an2\pos(1400,925)}" if side else ""
         for wi, (s, e, w, _) in enumerate(g):
             end = g[wi + 1][0] if wi + 1 < len(g) else g_end
-            txt = " ".join((r"{\c&H32CEFF&\fscx112\fscy112}" + x[2] + r"{\r}") if k == wi else x[2]
-                           for k, x in enumerate(g))
+            txt = " ".join(estilo_palavra(x[2], k == wi) for k, x in enumerate(g))
             ev.append(f"Dialogue: 0,{ass_time(s)},{ass_time(end)},Cap,,0,0,0,,{pos}{txt}")
     hdr = (
         f"[Script Info]\nScriptType: v4.00+\nPlayResX: {W}\nPlayResY: {H}\nWrapStyle: 0\n\n"
@@ -203,7 +211,7 @@ def main():
             inputs += ["-loop", "1", "-framerate", str(FPS), "-t", f"{dur:.2f}", "-i", end_png]
             fc += f"[{n_in}:v]fade=t=in:st={dur - 6:.2f}:d=0.5:alpha=1[ec];[{last}][ec]overlay=0:0:enable='gte(t,{dur - 6:.2f})'[v2];"
             last, n_in = "v2", n_in + 1
-        pw = [[s - a, e - a, wd] for s, e, wd in words if a <= s < b - 0.2]
+        pw, bipes = censurar([[s - a, e - a, wd] for s, e, wd in words if a <= s < b - 0.2])
         if pw:
             ass = os.path.join(outdir, f".p{i:02d}.ass")
             make_captions(pw, zs, ass)
@@ -214,7 +222,8 @@ def main():
             vf_end = "fade=t=in:st=0:d=0.25," + vf_end
         if p.get("end_card"):
             vf_end += f",fade=t=out:st={dur - 0.6:.2f}:d=0.6"
-        fc += f"[{last}]{vf_end}[v];[0:a]afade=t=in:st=0:d=0.12,afade=t=out:st={dur - 0.2:.2f}:d=0.2[aout]"
+        fb, alab = filtro_bipe(bipes, dur)
+        fc += f"[{last}]{vf_end}[v];{fb}[{alab}]afade=t=in:st=0:d=0.12,afade=t=out:st={dur - 0.2:.2f}:d=0.2[aout]"
         if still:
             mid = next(((za + zb) / 2 for za, zb in zs), dur * 0.5)
             subprocess.run(["ffmpeg", "-v", "error", "-y", *inputs, "-filter_complex", fc, "-map", "[v]",
