@@ -4,6 +4,8 @@ roteiro.json: {"title": "LINHA 1\\nLINHA 2",
                "cam": [x,y,w,h],                       recorte da facecam na gravação (padrão: cena de LoL)
                "hook": {"start":s, "end":s},            abertura (o melhor momento, antes de voltar pro começo)
                "zoom": [[s,e], ...],                    momentos de reação: a câmera cresce (tempo da live)
+               "legenda": [[s,e], ...],                 cenas de emoção (gritos, reações, frases fortes): só nelas
+                                                         aparece a legenda; sem esta chave, legenda no vídeo todo
                "segments": [{"start":s, "end":s, "cap":"nome do capítulo" (sem cap: continua o capítulo anterior),
                              "banner":"TEXTO" (opcional, faixa nos primeiros 3 s),
                              "end_card": true (opcional, tela final nos últimos 6 s)}]}
@@ -24,7 +26,7 @@ HANDLE = "@Morerixzz"
 CAM = [40, 830, 443, 250]
 ZW, ZH = 886, 500          # câmera ampliada (2x), canto inferior esquerdo
 ZX, ZY = 18, H - ZH - 18
-CAP_SIZE = 150             # o libass desenha a Bungee a ~41% do tamanho nominal
+CAP_SIZE = 175             # legenda de impacto; o libass desenha a Bungee a ~41% do tamanho nominal
 
 
 def ffp(p):
@@ -117,7 +119,8 @@ def make_captions(words, zooms, path):
         for wi, (s, e, w, _) in enumerate(g):
             end = g[wi + 1][0] if wi + 1 < len(g) else g_end
             txt = " ".join(estilo_palavra(x[2], k == wi) for k, x in enumerate(g))
-            ev.append(f"Dialogue: 0,{ass_time(s)},{ass_time(end)},Cap,,0,0,0,,{pos}{txt}")
+            pop = r"{\fscx75\fscy75\t(0,110,\fscx100\fscy100)}" if wi == 0 else ""
+            ev.append(f"Dialogue: 0,{ass_time(s)},{ass_time(end)},Cap,,0,0,0,,{pos}{pop}{txt}")
     hdr = (
         f"[Script Info]\nScriptType: v4.00+\nPlayResX: {W}\nPlayResY: {H}\nWrapStyle: 0\n\n"
         "[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, "
@@ -212,6 +215,8 @@ def main():
             fc += f"[{n_in}:v]fade=t=in:st={dur - 6:.2f}:d=0.5:alpha=1[ec];[{last}][ec]overlay=0:0:enable='gte(t,{dur - 6:.2f})'[v2];"
             last, n_in = "v2", n_in + 1
         pw, bipes = censurar([[s - a, e - a, wd] for s, e, wd in words if a <= s < b - 0.2])
+        if r.get("legenda") is not None:  # legenda só nas cenas de emoção; o PIIII vale para o trecho todo
+            pw = [x for x in pw if any(la <= x[0] + a <= lb for la, lb in r["legenda"])]
         if pw:
             ass = os.path.join(outdir, f".p{i:02d}.ass")
             make_captions(pw, zs, ass)
