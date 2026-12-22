@@ -13,6 +13,8 @@ roteiro.json: {"title": "LINHA 1\\nLINHA 2",
 palavras.json: [[início, fim, "palavra"], ...] em tempo da live (legenda palavra por palavra;
                palavrões levam PIIII no áudio e aparecem como "P****" na legenda, ver censura.py).
 --still: só um quadro de prévia de cada trecho.  --capa: só as capas (1280x720) nos tempos dados.
+--max N: renderiza no máximo N trechos novos e para (rode de novo para continuar; trechos prontos são
+         reaproveitados, e o vídeo final é montado quando todos existem).  --refazer: renderiza tudo de novo.
 Saída: video_longo.mp4 e capitulos.txt (para a descrição do YouTube)."""
 import json, os, subprocess, sys
 from PIL import Image, ImageDraw, ImageFont
@@ -169,6 +171,9 @@ def make_thumb(src, t, cam, title, path):
 def main():
     src, spec, words_path, outdir = sys.argv[1:5]
     still = "--still" in sys.argv
+    refazer = "--refazer" in sys.argv
+    limite = int(sys.argv[sys.argv.index("--max") + 1]) if "--max" in sys.argv else 10 ** 6
+    novos = 0
     os.makedirs(outdir, exist_ok=True)
     r = json.load(open(spec, encoding="utf-8"))
     cam = r.get("cam", CAM)
@@ -240,9 +245,17 @@ def main():
             print("still", i, p.get("cap", "(continuação)"))
             continue
         out = os.path.join(outdir, f".p{i:02d}.mp4")
-        subprocess.run(["ffmpeg", "-v", "error", "-y", *inputs, "-filter_complex", fc, "-map", "[v]", "-map", "[aout]",
-                        "-c:v", "libx264", "-preset", "veryfast", "-crf", "18" if r.get("resolucao", 1080) == 1440 else "19", "-r", str(FPS), "-g", str(FPS * 2),
-                        "-profile:v", "high", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", out], check=True)
+        if refazer or not os.path.exists(out):
+            if novos >= limite:
+                print(f"parcial: {novos} trechos renderizados nesta rodada; rode de novo para continuar")
+                return
+            tmp = out[:-4] + ".tmp.mp4"  # só vira .pNN.mp4 quando termina inteiro
+            subprocess.run(["ffmpeg", "-v", "error", "-y", *inputs, "-filter_complex", fc, "-map", "[v]", "-map", "[aout]",
+                            "-c:v", "libx264", "-preset", "veryfast", "-crf", "18" if r.get("resolucao", 1080) == 1440 else "19",
+                            "-r", str(FPS), "-g", str(FPS * 2), "-profile:v", "high", "-c:a", "aac", "-b:a", "192k",
+                            "-ar", "48000", tmp], check=True)
+            os.replace(tmp, out)
+            novos += 1
         lista.append(out)
         if p.get("cap"):  # trecho sem "cap" continua o capítulo anterior
             caps.append((t_acc, p["cap"]))
